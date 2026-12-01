@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-01",
+  "note": "First measured baselines. IMPORTANT: evaluated on a FLEURS test build inside notebook 02 (ne_np test + en_us test), NOT the SLR54 test manifest, because notebook 01 Version 2 (Quick Save) persisted 0 output files, so its outputs could not be attached. Raw jiwer scoring, no text normalisation: punctuation, case and digit forms count as errors. CPU session (Kaggle GPU queue did not move in 45 min).",
+  "eval_set": {"source": "google/fleurs test splits", "rows_attempted": 500, "rows_scored_whisper": 223},
+  "whisper_small": {
+    "model": "openai/whisper-small via HF transformers",
+    "overall": {"n": 223, "wer": 1.1944, "cer": 0.5885},
+    "ne": {"n": 200, "wer": 1.3278, "cer": 0.6499},
+    "en": {"n": 23, "wer": 0.2126, "cer": 0.0596},
+    "phone": {"n": 0, "note": "not reached before the run was stopped"},
+    "rtf_cpu": 3.179,
+    "wall_s_for_2508s_audio": 7974.7
+  },
+  "kriti_telephony": {
+    "status": "failed to load",
+    "error": "NeMo from_pretrained: FileNotFoundError model_config.yaml in NeMo hf_hub cache path for Aarjan/kriti-telephony",
+    "note": "948 MB checkpoint downloaded. Fix path: fetch the .nemo/config files directly and load locally. Reference-only model, not on the critical path."
+  },
+  "sraavaani_0_5_live": {
+    "status": "skipped",
+    "reason": "HF-gated; needs a Hugging Face account, an approved access request, and an HF_TOKEN Kaggle secret. No account exists yet."
+  }
+}

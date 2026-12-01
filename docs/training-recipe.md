@@ -119,3 +119,90 @@ masks width 30, no time warp initially).
   augmentation 1h, pilot 2h, then main runs). One active training
   experiment at a time. Never start a 10 h job without a verified
   resume path. Weekly split: 27 h allocated + 3 h reserve.
+
+---
+
+# v2 Merged Corrections (Gemini cross-check, 2026-12-01)
+
+Gemini (Auto, guest) scored the ChatGPT recipe 5.5/10 "rethink" and
+landed real hits. Verified by hand before adopting: the parameter
+math checks out (a d=512 Conformer block is ~5.8M params, so 16
+blocks is ~96-105M total, NOT 80M). Adopted corrections:
+
+## Architecture (corrected)
+- Primary: 18 blocks, d=448, 7 heads, FFN 1792, kernel 15, 4x
+  subsampling = ~76M true params. Fallback: 16 blocks d=448 (~68M).
+- Left context 1280 ms (2 chunks), chunk 640 ms, lookahead 160 ms,
+  algorithmic latency 800 ms; explicit right-padding flush on VAD
+  end-of-speech so final words are never truncated.
+- Vocabulary: NFC Unicode CODEPOINTS + Latin + digits (0-9 and
+  Devanagari digits), ~160-220 tokens. NOT grapheme clusters
+  (akshara vocab explodes into thousands of rare units). Virama is
+  an explicit token so conjuncts compose.
+
+## Training horizon (corrected)
+- 3 epochs from scratch is far too few for CTC Conformer alignment.
+  New plan: ~35 epochs (~45k steps), LR peak 6e-4, 3000-step linear
+  warmup, cosine to 1e-5, clip 1.0, grad accum 2 x 120 s/GPU.
+- Curriculum: epochs 1-12 full-context (alignment locks in fast),
+  epochs 13-35 dynamic chunk sizes [320, 640, 960] ms.
+- English floor: add LibriSpeech train-clean-100 (CC BY 4.0, 100 h).
+  Mix: SLR54 65% / English (LibriSpeech + FLEURS en) 25% /
+  FLEURS ne 10%. 10 h of English upsampled forever just memorises.
+
+## Augmentation (corrected to two stages)
+- Stage B: clean >= 50%. Only speed p=0.30, noise p=0.25 at SNR
+  15-30 dB, mild SpecAugment. NO codec or 8 kHz degradation (it
+  destroys the 3.5-7 kHz cues for Nepali aspiration/retroflex
+  contrasts while alignment is still forming).
+- Stage D: telephony as ONE coherent chain on 50% of examples
+  (8 kHz -> G.711/AMR-NB -> noise SNR 5-20 -> 16 kHz), 8-10 epochs
+  at LR 1e-4. Independent coin-flip stacking is dropped.
+
+## Distillation (corrected)
+- Frame-level KD is dropped entirely: ill-posed across 8x BPE
+  teacher vs 4x codepoint student. Sequence-level KD only.
+- Teacher runs OFFLINE (full-context) after LoRA adaptation.
+  Pseudo-label filters: length-normalised logprob > -0.35, EXCLUDE
+  any utterance containing digits (teacher tokenizer cannot
+  represent them), NFC/script sanity check.
+- Student loss: pure CTC, 0.85 main head + 0.15 intermediate CTC
+  head (layer ~half depth). Stage C mix: 80% human + 20% SeqKD.
+
+## Text hygiene (new, both reviewers missed it first round)
+- Canonicalisation before vocab AND before scoring: NFC, strip
+  ZWJ/ZWNJ, canonicalise nukta (precomposed vs decomposed) and
+  chandrabindu/anusvara variants. Skipping this inflates WER 3-5%.
+- Loanword script policy: a written lexicon rule for naturalised
+  loanwords (stay Devanagari) vs non-assimilated English and
+  technical terms (stay Latin), enforced identically in training
+  text, synthetic generation and scoring. Contradictory supervision
+  on identical acoustics causes script-flipping.
+- CER is tracked beside WER everywhere (Nepali word-spacing
+  variants swing WER 10-15% with identical meaning). Composite
+  score J = 0.45 NE_CER + 0.25 EN_WER + 0.30 mixed error rate
+  (CER on Devanagari words, WER on English words).
+
+## Gates (recalibrated, still provisional until baselines land)
+- Stage B: SLR54 test WER <= 14% and CER <= 4.5% (Gemini's claim;
+  treated as a stretch target - published fine-tunes of much larger
+  models sit near 16% on their own sets, so this gate is reviewed
+  against the Notebook 02 baseline numbers before it binds),
+  FLEURS ne <= 22%, FLEURS en <= 22% (with LibriSpeech in the mix),
+  script preservation >= 98.5%.
+- Deployment: Dynamic INT8 (weights INT8, activations/LayerNorm/
+  attention FP32) instead of full static INT8; expected regression
+  <= 0.6 points and RTF < 0.15 on 2 vCPU (to be measured, not
+  assumed).
+
+## Kaggle engineering (adopted)
+- Pack audio into WebDataset tar shards (1000 utts/shard) in a
+  private Kaggle Dataset: /kaggle/input mounts do not consume the
+  20 GB working disk, and shard streaming fixes the 158k-tiny-file
+  I/O bottleneck.
+- Checkpoints: keep last + best only; best stored without optimizer
+  state (~320 MB vs ~960 MB). Push to HF Hub every 2 epochs once an
+  HF account exists (account still to be created).
+- Gemini's epoch-time optimism (~14 min/epoch with torch.compile)
+  is UNVERIFIED; the pilot run measures the real number and the
+  schedule is rebuilt from it.

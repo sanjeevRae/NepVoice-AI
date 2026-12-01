@@ -1,7 +1,7 @@
 # Kaggle Notebooks
 
-- 01 - dataset preparation
-- 02 - ASR baseline comparison
+- 01 - dataset preparation: `01_dataset_preparation.ipynb`
+- 02 - ASR baseline comparison: `02_asr_baselines.ipynb`
 - 03 - bilingual ASR fine-tuning
 - 04 - knowledge distillation
 - 05 - brain fine-tuning (Qwen3 LoRA)

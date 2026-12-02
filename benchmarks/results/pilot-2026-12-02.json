@@ -1,0 +1,46 @@
+{
+ "run": "student pilot (notebook 03, recipe v2 PILOT config)",
+ "date": "2026-12-02",
+ "device": "1x Tesla T4 (of T4 x2 session)",
+ "config": {
+  "blocks": 12,
+  "d_model": 384,
+  "params": 41800000,
+  "vocab": 77,
+  "batch": 16,
+  "train_rows": 12000,
+  "val_rows": 800,
+  "epochs": 2,
+  "data": "SLR54 subset only"
+ },
+ "timing": {
+  "train_seconds": 1695,
+  "sec_per_step": 1.13,
+  "steps": 1500,
+  "peak_gpu_gb": 6.45
+ },
+ "loss": {
+  "step100": 3.682,
+  "step500": 3.137,
+  "step1000": 3.016,
+  "step1500": 2.947
+ },
+ "val": [
+  {
+   "epoch": 0,
+   "cer": 0.8441,
+   "wer": 0.9991
+  },
+  {
+   "epoch": 1,
+   "cer": 0.7906,
+   "wer": 1.0311
+  }
+ ],
+ "notes": [
+  "Raw jiwer-style scoring via notebook eval, no text normalisation beyond canonicalisation.",
+  "CER 0.79 after 2 epochs is expected early-training behaviour for from-scratch CTC; not a quality signal yet.",
+  "Full-data epoch at batch 16 extrapolates to ~2.8 h; batch 32 + resume-chunked committed runs required to fit 30 h/week quota.",
+  "Fixes folded back into repo notebook: jiwer pip install, subsample length ceil(L/4), evaluate() flens device."
+ ]
+}

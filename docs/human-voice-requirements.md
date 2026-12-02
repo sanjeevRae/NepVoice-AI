@@ -13,3 +13,12 @@ The NepVoice voice must sound human, not robotic. Required natural features:
 ## Acceptance test (Phase E)
 - Listening panel: 10 generated replies with fillers vs 10 without, rated blind for naturalness.
 - Filler rate target: roughly 1 per 2-4 sentences in casual replies, near zero in formal confirmations (numbers, addresses read back cleanly, no fillers inside a phone number or price).
+
+## Refinements (ChatGPT Thinking review, 2026-12-02, 9.0/10)
+- Conversational fillers and waiting sounds are separate systems with separate triggers and limits.
+- A policy engine decides; the LLM only hints. Protected spans come from structured business data.
+- Frequency: 2-4 per minute, ceiling 5, cooldown 8-12 s, max 1 per ordinary turn.
+- Waiting sound only after 500-800 ms of tool delay, once per lookup, instantly cancellable.
+- Pauses are scheduled ranges (phrase 80-160 ms, clause 150-280 ms, sentence 250-450 ms), never one fixed value.
+- Every filler must pass a pronunciation test on the real cloned voice; fallback order: TTS -> recorded clip -> SSML/phoneme -> silence.
+- Release gates: >=70% blind preference over no-filler baseline, naturalness >=4.0/5, annoyance <=2.0/5, zero protected-span errors, plus a 30-question repetition test.

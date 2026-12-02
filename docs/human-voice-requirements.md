@@ -1,0 +1,15 @@
+# Human-voice requirements (Meena, 2026-12-02)
+
+The NepVoice voice must sound human, not robotic. Required natural features:
+- Fillers and hesitations where a human would naturally pause: "hmmm", "umm", "ehhh", "laaa" (Nepali: हम्म, अँ, ए, ल).
+- Natural pauses: before answering, before giving a number or price, while "checking" something (tool calls), between thoughts.
+- No overuse: fillers at natural decision points only. A filler in every sentence sounds fake in the opposite direction.
+
+## How it will be built
+1. Brain layer (text): the response generator inserts fillers and pause markers at natural points (answer start, pre-number, pre-tool-call, topic change). Deterministic rules around tool calls + LLM instruction for the rest. Frequency capped.
+2. Mouth layer (TTS): fillers are written in the text the TTS speaks, so the cloned voice (Sarita sample) renders them in her voice. Pauses via punctuation and explicit break markers if the TTS honours them. Must be verified by listening tests in Phase E: does PAWP/Swar pronounce Devanagari fillers naturally, or do they come out spelled/ robotic? If spelled out, fall back to recorded real filler clips from the voice sample, spliced at pause points.
+3. The voice sample itself: Sarita source recording is 3 min 42 s, so real filler moments can be harvested from it as genuine clips if synthesis sounds wrong.
+
+## Acceptance test (Phase E)
+- Listening panel: 10 generated replies with fillers vs 10 without, rated blind for naturalness.
+- Filler rate target: roughly 1 per 2-4 sentences in casual replies, near zero in formal confirmations (numbers, addresses read back cleanly, no fillers inside a phone number or price).

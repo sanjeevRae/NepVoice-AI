@@ -1,0 +1,25 @@
+{
+ "run": "notebook04 RUN 1 (baseline, recipe v3)",
+ "launched": "2026-12-02 08:54 NPT, committed Save & Run All, T4 x2 (single GPU used)",
+ "data": {
+  "ne_train": 141852,
+  "en_train": 28539,
+  "items": 170391,
+  "steps_per_epoch": 5325,
+  "vocab": 127,
+  "params_M": 45.2
+ },
+ "setup_cost": "LibriSpeech download took ~2.5 h at ~0.7 MB/s inside the run",
+ "measured_step_time_s": 5.14,
+ "loss_trace": {
+  "step100": 11.641,
+  "step500": 3.841,
+  "step1000": 3.55,
+  "step2000": 4.108,
+  "step3000": 4.227
+ },
+ "loss_note": "plateau ~3.5-5.1 after step 500; LR reached peak 4e-4 only at step 2500; epoch-0 CER is the real judge",
+ "projection": "epoch ~7.6 h; 12 h cap hits during epoch 1 (~step 6400); failed commit expected to persist NO checkpoints",
+ "fixes_shipped": "b57e966: notebook 06 persists LibriSpeech as shards (attach, no re-download); DataLoader num_workers=4 + persistent + pin_memory; RUN_EPOCHS=1 per commit so each run completes inside the cap and checkpoints persist",
+ "status_at_record": "run still going server-side; final status + epoch-0 eval being collected by a fresh browser check"
+}

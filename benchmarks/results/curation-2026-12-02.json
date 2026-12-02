@@ -1,0 +1,13 @@
+{
+  "run": "data curation (notebook 05, committed v1, CPU, 592.7 s)",
+  "date": "2026-12-02",
+  "ne": {"input": 141852, "kept": 137555, "dropped_total": 4297,
+         "drops": {"near_silent": 1592, "speaker_cap": 1450, "speaking_rate": 850,
+                   "clipped": 204, "duplicate": 141, "duration": 56, "script": 4}},
+  "en": {"input": 0, "kept": 0, "note": "en_train.jsonl not yet available; EN curation runs inside the quality training notebook"},
+  "notes": [
+    "SLR54 is already a fairly clean corpus: only 3.0% removed. The quality advantage will be modest, not dramatic.",
+    "Largest real defect found: 1,592 near-silent files (1.1% of the corpus) - dead audio with transcripts, actively harmful for CTC alignment.",
+    "Val/test manifests untouched."
+  ]
+}

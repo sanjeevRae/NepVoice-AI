@@ -21,5 +21,24 @@
  "loss_note": "plateau ~3.5-5.1 after step 500; LR reached peak 4e-4 only at step 2500; epoch-0 CER is the real judge",
  "projection": "epoch ~7.6 h; 12 h cap hits during epoch 1 (~step 6400); failed commit expected to persist NO checkpoints",
  "fixes_shipped": "b57e966: notebook 06 persists LibriSpeech as shards (attach, no re-download); DataLoader num_workers=4 + persistent + pin_memory; RUN_EPOCHS=1 per commit so each run completes inside the cap and checkpoints persist",
- "status_at_record": "run still going server-side; final status + epoch-0 eval being collected by a fresh browser check"
+ "status_at_record": "run still going server-side; final status + epoch-0 eval being collected by a fresh browser check",
+ "final_status": "canceled by Kaggle 12 h cap at 43214.3 s (exit 137, no code error)",
+ "progress": "step 8700 of 15975 planned (epoch 0 complete + 3375 steps of epoch 1)",
+ "checkpoints_persisted": "YES - output 14.8 GB incl. ckpt/last.pt + ckpt/best.pt (543 MB each). Earlier expectation of total loss was WRONG; Kaggle persisted the canceled version's output.",
+ "epoch0_eval": {
+  "NE": {
+   "CER": 0.9141,
+   "WER": 1.0,
+   "pred_ref_ratio": 0.23
+  },
+  "EN": {
+   "CER": 1.0,
+   "WER": 1.0,
+   "pred_ref_ratio": 0.04
+  },
+  "note": "model collapses to single token '\u092a\u093e\u094d' for every sample after epoch 0"
+ },
+ "step_time": "epoch 0 ~4.9 s/step; epoch 1 ~2.15 s/step (OS cache warm) - steady-state epoch ~3.2 h",
+ "gpu_quota": "~10 h of the weekly 30 h consumed; ~17 h remained at 21:13 NPT check",
+ "next": "Run 2 resumes from last.pt (step 8700); recipe-v3 gate: ep2 NE CER must be < 0.65 or the recipe gets rethought before more GPU is spent"
 }

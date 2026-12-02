@@ -22,3 +22,8 @@ The NepVoice voice must sound human, not robotic. Required natural features:
 - Pauses are scheduled ranges (phrase 80-160 ms, clause 150-280 ms, sentence 250-450 ms), never one fixed value.
 - Every filler must pass a pronunciation test on the real cloned voice; fallback order: TTS -> recorded clip -> SSML/phoneme -> silence.
 - Release gates: >=70% blind preference over no-filler baseline, naturalness >=4.0/5, annoyance <=2.0/5, zero protected-span errors, plus a 30-question repetition test.
+
+## Refinements (Gemini review, 2026-12-02, 7.5/10)
+- Cooldown: at least 2 turns or 15-20 s between fillers; fillers in ~15-25% of turns only.
+- No fillers in short turns, greetings, or closings. Nepali fillers in Nepali clauses, neutral hums in English ones.
+- Filler tests are done at phone bandwidth (8 kHz). Clips are loudness-matched with 10-20 ms crossfades; seam quality is a release gate.

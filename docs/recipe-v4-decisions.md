@@ -1,0 +1,17 @@
+# Recipe v4 - merged decisions (2026-12-03)
+Reviews: docs/review-collapse-chatgpt.md (Think), docs/review-collapse-gemini.md (Auto), docs/review-collapse-claude-sonnet.md (Sonnet, Extra). All three agree on the core; Claude adds the BatchNorm mechanism, ChatGPT the CTC-feasibility audit, Gemini the EN-oversample option (NOT adopted - keep natural mixture per ChatGPT).
+
+ADOPTED for v4:
+- Features: per-utterance CMVN on log-mel (mean/var per bin over time); SpecAugment fill 0 only AFTER CMVN. Padding value 0 (= mean after CMVN).
+- SpecAugment: OFF until step 2,000, then mild: 2 freq masks F<=10, 2 time masks T<=25 with 5%-of-length cap. Speed/tempo perturb OFF until step 2,000, then 0.9/1.1 at 30% with feasibility recheck.
+- Blank bias: 0 in diagnostics; +1.0 in the v4 run (never negative).
+- Optimizer: AdamW betas (0.9, 0.98), wd 1e-2, clip 1.0 (after unscale), peak LR 3e-4, warmup 1,000, cosine to 1e-5 over the planned run; FP32 log-softmax + CTC.
+- Batching: pools of 2,048 mixed items sorted by AUDIO duration, batches of 32, batch order shuffled. No text-length sorting. Natural 83:17 mixture (no oversampling in v4; revisit if EN lags after epoch 3).
+- Curriculum: NE+EN from step 0 but augmentation delayed (above). NE-only phase NOT adopted initially - the P4 sampler race decides; if bilingual-shuffle also stalls, adopt Claude's NE-first curriculum.
+- BatchNorm: test use_group_norm=True availability in diagnostics; P1 train/eval loss gap decides whether v4 switches to GroupNorm.
+- Intermediate CTC (block 6, 0.3): fallback only, if v4 stalls past step 2,000 (loss > 3.0).
+- Data audit gates before any v4 run: CTC feasibility T_out >= U + repeats (+2 margin) computed for all items at 1.0x; infeasible items filtered and counted; vocab coverage zero unknowns; NFC normalisation confirmed.
+- Eval every 1,000 steps on fixed NE+EN val subsets; abort rule: step 1,000 loss > 3.7 or pred/ref ratio < 0.20 with < 8 distinct predicted chars -> stop.
+- Sanity band (merged, conservative - ChatGPT/Claude over Gemini): step 500 loss 3.2-3.8; step 2,000 loss 2.5-3.3 with diverse tokens; epoch 1 NE CER 0.55-0.85; healthy escape = loss clearly below the ~3.4 bilingual floor by step 2,000.
+
+DIAGNOSTICS FIRST (notebook 10, < ~1 GPU-hour): P0 audits (feasibility, feature stats, sampler simulation, entropy floors, torchaudio BN/GroupNorm check) -> P1 autopsy of Run 1 checkpoint (label-roll gap, train/eval gap, histograms) -> P2 overfit ladder (clean vs production path) -> P3/P4 short races only if P1/P2 leave doubt. No long run until the overfit test passes and the autopsy names the mechanism.

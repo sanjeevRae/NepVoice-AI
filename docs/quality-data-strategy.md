@@ -23,3 +23,6 @@ Chosen over initialising from the baseline checkpoint. Reason: the comparison mu
 
 ## Adoption gate
 Compare NE CER and EN CER on the unchanged test manifests (SLR54 test 7,853 + FLEURS/LibriSpeech EN eval as in run 1 reporting). Adopt the quality model only if it beats the baseline on Nepali CER without a material English regression. Otherwise keep the baseline and report the numbers honestly.
+
+## Update 2026-12-04 — superseded by the cooldown swap
+The three-AI plan review (docs/review-plan-round-2026-12-04.md) unanimously judged a full from-scratch quality run low value: curation removed only 4,297 rows (3.0%), so a second ~26 GPU-hour run would mostly measure seed noise. Meena chose the alternative: the main recipe v4 run (notebook 11) trains on full data and switches NE items to the curated subset from epoch 8 (CURATED_FROM_EPOCH, LR cooldown zone). Notebook 07 stays built but on hold; the adoption-gate A/B above no longer applies. Rules 2 (unchanged val/test) still holds for all comparisons.

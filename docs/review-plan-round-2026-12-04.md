@@ -38,5 +38,5 @@ Modes that actually ran (Meena's Chrome, free accounts):
 - Teacher stage stays after the baseline; sequence-level pseudo-labels on new unlabeled audio only.
 - LM + beam-search decoding added to Phase E scope.
 
-## Open decision (Meena's call)
-Quality-data directive vs the unanimous reviewer pushback: (a) keep the original plan — full from-scratch quality run (NB07 ready) + adoption gate, ~26 GPU-h; (b) paired continuation A/B from the best v4 checkpoint, ~4–5 GPU-h; (c) no A/B — train full data, switch to curated rows for the final cooldown epochs only (Gemini). Muse's recommendation: (c) for the main run, (b) later only if a decision is still needed. NB07 stays built either way.
+## Decision (Meena, 2026-12-04)
+Quality-data directive vs the unanimous reviewer pushback: (a) keep the original plan — full from-scratch quality run (NB07 ready) + adoption gate, ~26 GPU-h; (b) paired continuation A/B from the best v4 checkpoint, ~4–5 GPU-h; (c) no A/B — train full data, switch to curated rows for the final cooldown epochs only (Gemini). Meena chose (c) the cooldown swap, and wired into notebook 11 the same day (CURATED_FROM_EPOCH = 8; the epoch 8+ runs attach notebook 05's output). NB07 is on hold. Meena also gave standing authority: make the good calls without asking each time, and use the browser AIs whenever a review is needed.

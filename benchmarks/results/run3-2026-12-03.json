@@ -1,0 +1,29 @@
+{
+ "run": "notebook04 RUN 3 (baseline resume, recipe v3)",
+ "committed": "2026-12-03 07:23 NPT; resumed Run 1 ckpt last.pt step 8000; RUN_EPOCHS=2",
+ "epoch_evals": {
+  "ep0 (Run 1)": {
+   "NE_CER": 0.9141,
+   "NE_WER": 1.0,
+   "NE_pred_ref_ratio": 0.23,
+   "EN_CER": 1.0,
+   "EN_WER": 1.0,
+   "EN_pred_ref_ratio": 0.04,
+   "hyp": "\u092a\u093e\u094d"
+  },
+  "ep1 (Run 3, ~11:00 NPT)": {
+   "NE_CER": 0.8705,
+   "NE_WER": 1.0,
+   "NE_pred_ref_ratio": 0.34,
+   "EN_CER": 1.0,
+   "EN_WER": 1.0,
+   "EN_pred_ref_ratio": 0.06,
+   "hyp": "\u092a\u093e\u094d\u0915\u093e",
+   "elapsed_s": 8604
+  }
+ },
+ "loss": "still ~3.8-4.2 at step 17200 (epoch 2)",
+ "gate": "ep2 NE CER must be < 0.65; ep1 at 0.8705 makes a pass very unlikely on trend",
+ "gpu_quota": "~10h07m of 30h weekly remaining at 11:00 NPT",
+ "status": "RUN 3 still running, epoch 2; ep2 eval expected ~11:30 NPT"
+}

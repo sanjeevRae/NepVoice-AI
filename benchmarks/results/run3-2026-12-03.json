@@ -20,10 +20,23 @@
    "EN_pred_ref_ratio": 0.06,
    "hyp": "\u092a\u093e\u094d\u0915\u093e",
    "elapsed_s": 8604
+  },
+  "ep2 (Run 3, VERIFIED verbatim log read 2026-12-03 11:36 NPT)": {
+   "NE_CER": 0.916,
+   "NE_WER": 1.0,
+   "NE_pred_ref_ratio": 0.23,
+   "EN_CER": 1.0,
+   "EN_WER": 1.0,
+   "EN_pred_ref_ratio": 0.04,
+   "hyp": "\u092a\u0928\u093e",
+   "final_step": 18600,
+   "final_loss": "~3.8-4.5",
+   "best_NE_CER_overall": 0.8705
   }
  },
  "loss": "still ~3.8-4.2 at step 17200 (epoch 2)",
  "gate": "ep2 NE CER must be < 0.65; ep1 at 0.8705 makes a pass very unlikely on trend",
  "gpu_quota": "~10h07m of 30h weekly remaining at 11:00 NPT",
- "status": "RUN 3 still running, epoch 2; ep2 eval expected ~11:30 NPT"
+ "status": "COMPLETED 2026-12-03 (~11:31 NPT), 14864.1s, success. GATE FAILED: ep2 NE CER 0.9160 >= 0.65. Recipe v3 retired.",
+ "warning": "An intermediate browser readout at 11:35 NPT claimed ep2 CER 0.062 with perfect sample transcripts. It was FALSE (fabricated/misread log). A verbatim line-by-line re-read at 11:36 NPT established the real numbers above. Never trust a single unverified log readout."
 }

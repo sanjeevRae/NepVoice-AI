@@ -1,0 +1,38 @@
+{
+ "call_shape": "model.transcribe([path, ...], return_hypotheses=True), one wav file per row, 25-row chunks",
+ "cer": 1.0366,
+ "devanagari_fraction": 0.41,
+ "eval": "SLR54 test manifest, first 200 rows (NB01 test.jsonl), NB09 Version 7 (sanjeeeeprai, scriptVersionId 378158219), runtime 91.9s",
+ "model": "ARTPARK-IISc/SraVaani-1.0 (teacher reference, MIT, ~430M FastConformer)",
+ "n": 200,
+ "proven_facts": [
+  "transcribe(np.ndarray) HANGS indefinitely (the NB09 V4 4h46m hang cause; >120s timeout in the V6 smoke test). Never use the tensor path.",
+  "transcribe(path) and transcribe([paths], return_hypotheses=True) work: 200 rows in 15.0s of inference once loaded.",
+  "V6's CER 1.0142 was a harness bug (path lambda re-read row 0 for all rows) and is superseded by this run."
+ ],
+ "samples": [
+  {
+   "hyp": "জিৰো তেইশ চম্ম",
+   "ref": "०२३ सम्म"
+  },
+  {
+   "hyp": "जिरो पैँतिसदेखि भूमिगत",
+   "ref": "०३५ देखि भूमिगत"
+  },
+  {
+   "hyp": "শুনিয়া চাল শহ সালপুত জনআন্দোলনকাছি",
+   "ref": "०४६ सालको जनआन्दोलनपछि"
+  },
+  {
+   "hyp": "दुई हजार सचालिसमा बाबुराम",
+   "ref": "०४७ मा बाबुराम"
+  },
+  {
+   "hyp": "দশ জুন দুইহাজার দশ",
+   "ref": "१० जुन २०१०"
+  }
+ ],
+ "skipped": 0,
+ "verdict": "NOT a usable accuracy baseline and NOT a model failure: the teacher hears the Nepali content well (samples are content-correct, e.g. '०३५ देखि भूमिगत' -> 'जिरो पैँतिसदेखि भूमिगत', '१० जुन २०१०' -> Bengali-script 'ten June two thousand ten'), but writes only 41% of characters in Devanagari - the rest is Bengali script, and digits are expanded to words. Against Devanagari references the raw CER/WER exceed 1.0 purely on script mismatch. Teacher-stage implication (already the plan, now measured): raw SraVaani output must NEVER be used as pseudo-labels directly; the stage needs script handling first (language conditioning if the API allows it, Bengali->Devanagari transliteration, and/or agreement filtering against our own student, which writes correct Devanagari+Latin).",
+ "wer": 1.0341
+}

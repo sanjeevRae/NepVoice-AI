@@ -1,0 +1,7 @@
+{
+  "run": "NB13 Version 2 (sanjeebrae, CPU, failed at 986.2s in the KenLM build step)",
+  "checkpoint": "NB11 V4 output best.pt (step 15975, epoch 2) - Kaggle attached the LATEST NB11 version output, not the pinned V2",
+  "greedy_sanity": {"NE": {"cer": 0.1631, "wer": 0.5353}, "EN": {"cer": 0.2246, "wer": 0.6166}, "nb11_eval_same_ckpt": {"NE_cer": 0.1617, "EN_cer": 0.2205}, "reading": "greedy decode path validated (within ~0.002-0.004 of NB11's own eval; NB13 EN used 500 rows vs NB11's 1000)"},
+  "lm_corpus_lines": 454095,
+  "failure": "lmplz build failed (AssertionError in cell 6); cmake/make logs were inside the ephemeral container and are lost. Fix in NB13: try pip kenlm binaries first, print apt/clone/cmake/make log tails into the notebook output on failure."
+}

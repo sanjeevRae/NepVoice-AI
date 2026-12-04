@@ -1,0 +1,12 @@
+{
+  "run": "NB11 Version 4 (sudeepshresth), epoch 2, committed 2026-12-04 09:12:05 NPT, runtime 9673.1s, T4 x2",
+  "code": "a202423 (resume-label fix; FIRST_AUG_EPOCH=2: mild SpecAugment 50%, no speed, no telephony yet)",
+  "resume": "from V2 output ckpt/last.pt | epoch 2 (true, from step) | step 10650",
+  "NE": {"cer": 0.1617, "wer": 0.5281, "ratio": 0.98},
+  "EN": {"cer": 0.2205, "wer": 0.6138, "ratio": 0.95},
+  "final_loss_band": "0.51-0.55 (steps 15500-15900); first loss after aug on: 0.390 at step 10700",
+  "progression_NE_CER": [0.3347, 0.2063, 0.1617],
+  "progression_EN_CER": [0.4176, 0.2850, 0.2205],
+  "reading": "First augmented epoch IMPROVED both languages - mild SpecAugment is safe at this strength. Augmentation-safety check passed (no early loss spike beyond band, val CER improved). Next: epoch 3 on sanjeebrae with the latest code (24-epoch schedule, full SpecAugment + speed perturb + telephony aug, manifest.json).",
+  "account1_gpu_quota_after": "29:07 / 30 hrs used (53 min left) - epoch 3 cannot run on account 1 this week"
+}

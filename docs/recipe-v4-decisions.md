@@ -53,3 +53,9 @@ anyway) and ChatGPT leaned the same way. `CURATED_FROM_EPOCH` is now 99
 (disabled): epochs 20-23 train on the full mix like every other epoch,
 telephony augmentation stays on to the end, and the NB05 output no
 longer needs attaching to cooldown runs. NB07 stays on hold.
+
+## Epoch-7 revision: code-switched mixing (branch cs-mix, commit cd43f62)
+- NB14 output (10,000 CS train rows, 31.78 h) joins the pool: each row seen twice per epoch (CS_REPEAT=2) -> ~10.5% of the mix (target 10-15%). CS items get the same SpecAugment/speed/telephone treatment as NE/EN (one change at a time: CS mixing is the epoch-7 change; concatenation waits for epoch 8+).
+- Filters at load: drop CS rows with >250 chars (proxy for the 22 clips >15 s; NB14's jsonl has no duration column) and any row with a character outside the vocab (encode() would silently map it to <unk>).
+- steps_per_epoch FROZEN at 5325: the epoch consumes the first 5325 batches of the shuffled order and the tail (~20k items) rotates out next epoch. This keeps resume math (global_step // 5325) and the cosine schedule (total 127,800 steps) exact across the CS boundary — verified by local simulation (37275 -> ep7, 42600 -> ep8, CS frac in epoch 0.1052).
+- CS audio reads from cs_shards/cs_train-*.tar, members {row:08d}.flac — same pattern as the NE/EN shard readers. NB16 (16_cs_smoke.ipynb) runs NB11's loader cells verbatim on CPU to prove the path before the GPU run.

@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-04",
+  "notebook": "13 Beam LM, Version 8 (sanjeebrae), ran 1844.4s on CPU",
+  "checkpoint": "NB11 epoch-2 best.pt, step 15975, saved best NE CER 0.1617",
+  "engine": "builtin-arpa-backoff (own ARPA parser + CTC prefix beam search; kenlm module cannot build on Kaggle Python 3.13)",
+  "lm": "char 5-gram, corpus = NE train transcripts x3 + EN train x1 (454095 lines), lm.bin 11.3 MB, 566006 n-grams loaded",
+  "eval_sets": {"NE": "val 1000 (tune grid on 300 subset)", "EN": "val 500"},
+  "greedy": {"NE_CER": 0.1631, "NE_WER": 0.5353, "EN_CER": 0.2246, "EN_WER": 0.6166},
+  "beam_best": {"alpha": 0.6, "beta": 1.5,
+    "NE_CER": 0.1165, "NE_WER": 0.3316, "EN_CER": 0.1979, "EN_WER": 0.4602},
+  "relative_gain": {"NE_CER": "-28.6%", "NE_WER": "-38.1%", "EN_CER": "-11.9%", "EN_WER": "-25.4%"},
+  "status": "MEASURED WIN on NE and EN val. Before shipping: validate alpha/beta on the code-mixed eval set (NB14 cs_eval) per the no-regression rule, and re-tune on later checkpoints."
+}

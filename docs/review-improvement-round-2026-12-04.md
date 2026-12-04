@@ -98,3 +98,89 @@ this satisfies Gemini's condition and most of ChatGPT's concern.
 
 Not adopted: gradient accumulation (unproven need, added complexity);
 InterCTC restart; anything CC BY-NC.
+
+## Claude addendum (2026-12-04 ~15:07 NPT, Sonnet + Extra, same chat as round 2)
+
+Claude's answer arrived after its free-plan limit reset. Chat:
+https://claude.ai/chat/7d5fccc9-44bd-47f5-a48b-cc8c504a1dc9
+Headlines, in its order:
+
+1. **Throughput first.** ~1.9 s/step for ~170 s of audio is a small
+   fraction of two T4s; likely input-bound, single-GPU, or padding-bound.
+   Profile (~0.3 GPU-h): nvidia-smi, dataloader wait, DDP over
+   DataParallel, GPU-side mel/SpecAugment, duration-bucketed batches of
+   300-400 s/GPU, fused AdamW. Target 1.0-1.5 h/epoch.
+2. **Schedule:** replace the cosine with constant LR (3e-4) + a short
+   1-sqrt cooldown decided from the dev curve; snapshot every ~1,000
+   steps for averaging; 12 epochs is under-trained, aim ~28 if
+   throughput lands, else 16-18.
+3. **Do NOT finish on the clean subset** (dissent from the cooldown
+   swap): 97% retention is nearly a no-op and it locks in clean
+   conditions while production is telephone audio.
+4. **Language/length confound:** NE clips average 3.9 s, EN 12.6 s; the
+   model has never seen Nepali longer than ~5 s but phone turns run
+   5-15 s. Fix with concatenation augmentation (join NE+NE, NE+EN,
+   EN+NE with joined transcripts, p~0.15) and test on concatenated
+   10/20/30 s Nepali.
+5. **Test-set honesty:** SLR54 has no official split; if the split were
+   random by utterance, speakers and repeated phrases would leak.
+   Report seen vs unseen test text separately.
+6. **KenLM:** expect 12-25% relative WER gain on Nepali with
+   domain-matched text, but only 0-8% on code-mixed with real downside
+   risk; a synthetic code-mixed LM RAISED WER 48.7 -> 57.0 in one
+   published zero-shot case. Word 3-gram over char 5-gram; business
+   text (catalogues, FAQs, templated number/date sentences) is the
+   winning LM source; Lamsal corpus is non-commercial, out.
+7. **Vaani (ARTPARK-IISc, CC BY 4.0):** spontaneous image-prompted
+   phone speech with code-switching tags; Nepali transcribed hours
+   unclear (a slide reads "420h total / 38h transcribed"?) - verify.
+8. **Richer telephone chain:** add MUSAN noise (CC BY 4.0), AMR-NB
+   ~30%, packet loss 1-5% of frames, silence padding at clip ends,
+   identical resampler in training and production. Current chain is
+   only 8 kHz + mu-law.
+9. **InterCTC:** yes, mildly (+3% step time, est. 2-5% relative).
+10. **Teacher:** agreement-filtered pseudo-labels only (keep where
+    teacher/student CER < 10%), Nepali-only segments; never SraVaani
+    as an SLR54 label filter.
+
+### Muse's fact-checks (2026-12-04)
+
+- **Throughput: CONFIRMED and stronger than Claude knew.** NB11 puts
+  the model on a single `cuda` device - no DataParallel, no DDP. One
+  of the two T4s sits idle. (Autocast + GradScaler ARE on; Claude's
+  fp32 guess was wrong. DataLoader: num_workers 4, pin memory on;
+  duration-proxy pooling already limits padding.)
+- **Split leakage: does NOT apply.** NB01's SLR54 split is
+  speaker-disjoint by construction (527 speakers partitioned). The
+  seen/unseen TEXT point still stands (phrases repeat across
+  speakers) and is adopted for reporting.
+- **Vaani: REAL.** HF API: ARTPARK-IISc/Vaani, licence tag cc-by-4.0,
+  gated auto, language:ne present. Nepali transcribed hours still
+  unverified - backlog item.
+- Claude's calibration anchors (NepConformer 6.01% CER etc.) are
+  fine-tuned pretrained models; not comparable to a from-scratch run.
+
+### Decisions after the addendum
+
+- **ADOPT - two-GPU smoke test before epoch 4.** Add DataParallel
+  behind a flag in NB11 (save unwrapped state_dict so checkpoint keys
+  stay identical). After epoch 3 lands, run a ~200-step resume smoke
+  test: proceed only if step time improves materially AND the loss
+  stays in the epoch-3 band. Otherwise epoch 4 launches on the proven
+  single-GPU code. Effective-batch/LR effects get reported with the
+  smoke result before the full epoch commits.
+- **ADOPT - concatenation augmentation** in the epoch-5 NB11 revision
+  (after code-mixed mixing lands in epoch 4; one change per epoch).
+- **ADOPT - LM cautions:** no LM setting ships unless it also holds
+  on the code-mixed eval set; no synthetic code-mixed LM unvalidated;
+  business-text generation queued for a later word-LM revision.
+- **ADOPT - eval backlog:** FLEURS-ne + Common Voice-ne scoring
+  (NB15), seen/unseen text reporting, concatenated long-utterance
+  test, non-speech false-insertion test.
+- **ADOPT - Vaani verification** (Nepali hours, tag convention).
+- **KEPT despite dissent:** the 24-epoch cosine (two of three AIs +
+  adopted round-2 decision) and the epoch-20 curated cooldown swap
+  (Meena's decision; telephony stays ON through it, which blunts
+  Claude's main objection). InterCTC stays fallback-only; recipe v4
+  is not stalling. Richer telephone chain goes on the roadmap behind
+  concatenation, not stacked into the same epoch.

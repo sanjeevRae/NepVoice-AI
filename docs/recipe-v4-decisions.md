@@ -15,3 +15,13 @@ ADOPTED for v4:
 - Sanity band (merged, conservative - ChatGPT/Claude over Gemini): step 500 loss 3.2-3.8; step 2,000 loss 2.5-3.3 with diverse tokens; epoch 1 NE CER 0.55-0.85; healthy escape = loss clearly below the ~3.4 bilingual floor by step 2,000.
 
 DIAGNOSTICS FIRST (notebook 10, < ~1 GPU-hour): P0 audits (feasibility, feature stats, sampler simulation, entropy floors, torchaudio BN/GroupNorm check) -> P1 autopsy of Run 1 checkpoint (label-roll gap, train/eval gap, histograms) -> P2 overfit ladder (clean vs production path) -> P3/P4 short races only if P1/P2 leave doubt. No long run until the overfit test passes and the autopsy names the mechanism.
+
+## Amendment 2026-12-04: resume-label bug (found after epoch 1)
+
+**Bug:** `save_ckpt` stored the training-loop epoch, which was 0 in every resumed run (the checkpoint's saved epoch was 0, so `start_epoch` was always 0). The per-epoch augmentation gates (`epoch >= 1`, `epoch >= 2`) therefore NEVER fired. Epochs 0 and 1 both ran clean, with no augmentation at all — epoch 1 still improved (NE CER 0.3347 → 0.2063), but the planned mild-SpecAugment ramp never happened.
+
+**Fix (NB11):**
+- Resume now derives the true epoch from the step count: `start_epoch = global_step // steps_per_epoch` (5,325 steps/epoch). The step count is the only honest epoch counter.
+- Augmentation is keyed to `FIRST_AUG_EPOCH = 2`: true epoch 2 = first aug epoch (mild SpecAugment, 50% of utterances, no speed perturb); true epoch 3 = full SpecAugment + speed perturb. One change per epoch, as the reviewers required.
+- The curated swap (`CURATED_FROM_EPOCH = 8`) still keys off the true epoch, so it now lands at true epoch 8 as decided.
+- LR schedule was never affected (it keys off `global_step`).

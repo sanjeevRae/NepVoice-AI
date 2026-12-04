@@ -1,0 +1,15 @@
+{
+  "notebook": "11 Recipe V4 Training - Epoch 6 (sanjeebrae, V1, scriptVersionId 378214257)",
+  "date": "2026-12-05",
+  "epoch": 6,
+  "resumed_from": "/kaggle/input/notebooks/sanjeebrae/11-recipe-v4-training/ckpt/last.pt",
+  "resumed_step": 31950,
+  "aug": "aug ep6: spec=True mild=False prob=1.0 speed=True tele=True",
+  "runtime_s": 10046.6,
+  "NE": {"cer": 0.1115, "wer": 0.30431, "ratio": 0.986},
+  "EN": {"cer": 0.1381, "wer": 0.33905, "ratio": 0.989},
+  "final_loss": "ep 6 step 37200 | loss 0.318 | 9256s",
+  "manifest_best_pt": {"file": "best.pt", "step": 37275, "sha256_16": "f587abee629c4397"},
+  "manifest_last_pt": {"file": "last.pt", "step": 37275, "sha256_16": "4fbac5b27eaec2e2"},
+  "note": "Epoch 6 improved both languages again (NE 0.1176 -> 0.1115, EN 0.1578 -> 0.1381). CER progression NE 0.3347 -> 0.2063 -> 0.1617 -> 0.1477 -> 0.1312 -> 0.1176 -> 0.1115; EN 0.4176 -> 0.2850 -> 0.2205 -> 0.1964 -> 0.1727 -> 0.1578 -> 0.1381. Verified by the 2-hour watcher cron (04:56 run), verbatim log lines cross-checked against launch-verified lines. Sanjeebrae GPU quota after the run: 21h 28m of 30h."
+}

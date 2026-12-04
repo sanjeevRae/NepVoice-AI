@@ -1,0 +1,10 @@
+{
+  "phase": "D - CPU feasibility (NB08 Version 4, committed 2026-12-04 10:59 NPT, ran 190.8s, CPU session)",
+  "checkpoint": "NB11 Version 2 output ckpt/best.pt (epoch 1, step 10650, saved best NE val CER 0.2063)",
+  "eval_set": "200 SLR54 test rows, greedy decode, ONNX Runtime, 2 threads",
+  "fp32": {"onnx_mb_graph_only": 1.8, "weights": "external sidecar file (dynamo exporter); total FP32 ~181.6 MB as measured in V3", "rtf": 0.038, "cer": 0.2809},
+  "int8": {"onnx_mb": 47.3, "rtf": 0.081, "cer": 0.2799},
+  "gates": {"rtf_below_0.5": "PASS", "int8_faster_than_fp32": "FAIL", "int8_cer_within_5pct_relative": "PASS"},
+  "decision": "FP32 ONNX is the production format: RTF 0.038 is ~13x inside the gate and INT8 dynamic quantisation is 2.1x SLOWER on this CPU shape (0.081) at equal CER, so INT8 stays only as a size fallback (47.3 MB). For the service build, ship the FP32 graph with its weights sidecar or re-export single-file.",
+  "notes": "CER here is the SLR54 TEST split (n=200), not the NE val-1000 used in training evals (0.2063) - different sets, do not compare directly. Dynamo export emitted non-fatal guard warnings but completed."
+}

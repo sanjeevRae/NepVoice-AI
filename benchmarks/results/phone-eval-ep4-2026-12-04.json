@@ -1,0 +1,21 @@
+{
+  "notebook": "12_phone_eval (sanjeeeeprai import 12_phone_evald737983100, V2, scriptVersionId 378165809)",
+  "date": "2026-12-04",
+  "checkpoint": "/kaggle/input/notebooks/sudeepshresth/11-recipe-v4-training/ckpt/best.pt",
+  "checkpoint_step": 26625,
+  "checkpoint_true_epoch": 4,
+  "checkpoint_best_cer_saved": 0.131171702284451,
+  "n_ne": 300,
+  "n_en": 300,
+  "NE_clean": {"cer": 0.12444285968978427, "wer": 0.44469525959367945, "ratio": 0.9714744161169548},
+  "NE_tele": {"cer": 0.13513995364592618, "wer": 0.46275395033860045, "ratio": 0.9711178463184168},
+  "EN_clean": {"cer": 0.16848683231661954, "wer": 0.49874015748031497, "ratio": 0.9666716262460944},
+  "EN_tele": {"cer": 0.18158012200565393, "wer": 0.5192125984251968, "ratio": 0.9688439220354114},
+  "NE_tele_delta": 0.010697093956141907,
+  "EN_tele_delta": 0.013093289689034393,
+  "gate_bar": 0.05,
+  "gate_ne": "PASS",
+  "gate_en": "PASS",
+  "seconds": 428.7,
+  "note": "Eval rows: NE = 300 evenly spaced from the held-out TEST split (7853), EN = 300 from val (2703). Telephone gap vs epoch-3 checkpoint (NE +0.0212, EN +0.0144): both deltas shrank again at epoch 4 (NE +0.0107, EN +0.0131)."
+}

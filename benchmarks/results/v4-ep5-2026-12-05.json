@@ -1,0 +1,16 @@
+{
+  "notebook": "11 Recipe V4 Training (sanjeebrae, V2, scriptVersionId 378117166)",
+  "date": "2026-12-05",
+  "epoch": 5,
+  "resumed_from": "/kaggle/input/notebooks/sudeepshresth/11-recipe-v4-training/ckpt/last.pt",
+  "resumed_step": 26625,
+  "aug": "aug ep5: spec=True mild=False prob=1.0 speed=True tele=True",
+  "runtime_s": 9695.5,
+  "NE": {"cer": 0.1176, "wer": 0.4057, "ratio": 1.0},
+  "EN": {"cer": 0.1578, "wer": 0.4705, "ratio": 0.97},
+  "final_loss": "ep 5 step 31900 | loss 0.413 | 9020s",
+  "step_27600_loss": 0.436,
+  "manifest_best_pt": {"file": "best.pt", "step": 31950, "sha256_16": "4542f035589e74d5"},
+  "manifest_last_pt": {"file": "last.pt", "step": 31950, "sha256_16": "cfc176e624172a86"},
+  "note": "Epoch 5 improved both languages again (NE 0.1312 -> 0.1176, EN 0.1727 -> 0.1578). CER progression NE 0.3347 -> 0.2063 -> 0.1617 -> 0.1477 -> 0.1312 -> 0.1176; EN 0.4176 -> 0.2850 -> 0.2205 -> 0.1964 -> 0.1727 -> 0.1578. Verified by the 2-hour watcher cron (00:56 run), verbatim log lines cross-checked against launch-verified lines."
+}

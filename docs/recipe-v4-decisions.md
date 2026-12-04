@@ -43,3 +43,13 @@ Gemini Auto; Claude paused on the free-plan limit, answer pending).
   Telephony stays ON through the curated cooldown (no narrowband forgetting).
 - Epoch 3+ is judged on clean CER AND a phone-degraded eval set (to be built
   on the epoch-2 checkpoint, CPU-only).
+
+## Amendment 2026-12-04 ~15:11 NPT — curated cooldown swap DROPPED
+Meena reversed his 2026-12-04 cooldown-swap decision ("what is the best
+case scenario, do that") after the full AI panel was in: Claude advised
+against finishing on the clean subset (pushes the model away from
+production telephone conditions; 97% retention made it nearly a no-op
+anyway) and ChatGPT leaned the same way. `CURATED_FROM_EPOCH` is now 99
+(disabled): epochs 20-23 train on the full mix like every other epoch,
+telephony augmentation stays on to the end, and the NB05 output no
+longer needs attaching to cooldown runs. NB07 stays on hold.

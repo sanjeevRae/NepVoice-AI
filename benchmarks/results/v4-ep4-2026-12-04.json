@@ -1,0 +1,48 @@
+{
+ "EN": {
+  "cer": 0.1727,
+  "ratio": 0.97,
+  "wer": 0.5013
+ },
+ "NE": {
+  "cer": 0.1312,
+  "ratio": 0.99,
+  "wer": 0.4558
+ },
+ "aug_line": "aug ep4: spec=True mild=False prob=1.0 speed=True tele=True",
+ "code": "473793d-era main (USE_DP default OFF after the measured no-gain DP verdict; trim + pad fixes in file, unused; CURATED_FROM_EPOCH=99; FIRST_AUG_EPOCH=2)",
+ "final_loss_band": "0.491-0.545 over the last 1,000 steps (step 26600 loss 0.534)",
+ "manifest": {
+  "best.pt": {
+   "best_cer": 0.131171702284451,
+   "bytes": 543338995,
+   "sha256_16": "1e234f0226952251",
+   "step": 26625,
+   "true_epoch": 4
+  },
+  "last.pt": {
+   "best_cer": 0.131171702284451,
+   "bytes": 543338995,
+   "sha256_16": "40839839decb60d1",
+   "step": 26625,
+   "true_epoch": 4
+  }
+ },
+ "progression_EN_CER": [
+  0.4176,
+  0.285,
+  0.2205,
+  0.1964,
+  0.1727
+ ],
+ "progression_NE_CER": [
+  0.3347,
+  0.2063,
+  0.1617,
+  0.1477,
+  0.1312
+ ],
+ "reading": "Epoch 4 COMPLETED on sudeepshresth despite the ~52-min quota reading: the planned partial 'banking' run (V5 crashed on the predicted DP gather error; V6 relaunched on the final DP-off code) ran the full epoch in 9658.4s. Both languages improved again on clean eval (NE CER 0.1477 -> 0.1312, EN 0.1964 -> 0.1727). Mid-run saves banked at steps 22000/23000/24000/25000/26000 exactly as designed. The Kaggle quota display under-read the remaining quota by hours; trust run behaviour over the display. Next: epoch 5 on sanjeebrae, same recipe (CS mixing waits for NB14 verification).",
+ "resume": "from sanjeebrae V1 output ckpt/last.pt | epoch 4 (true, from step) | step 21300",
+ "run": "NB11 Version 6 (sudeepshresth), epoch 4, committed 2026-12-04 ~17:24 NPT after V5's DP-gather crash, runtime 9658.4s, T4 x2 selected (single GPU used by code)"
+}

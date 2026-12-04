@@ -1,0 +1,14 @@
+{
+  "notebook": "14 Codeswitch Shard (sanjeebrae, V1, scriptVersionId 378014064)",
+  "date": "2026-12-04",
+  "started": "2026-12-04T15:01:15+05:45",
+  "runtime_s": 8416.1,
+  "status": "successful",
+  "train_rows": 10000,
+  "train_tars": 10,
+  "total_hours": 31.78,
+  "duration_hist": {"<=15s": 9978, "15-30s": 20, "30-60s": 1, ">60s": 1},
+  "eval_rows": 300,
+  "outputs": ["cs_train.jsonl (4.03 MB)", "cs_eval.jsonl (114.4 kB)", "cs_shards/cs_train-0000.tar .. cs_train-0009.tar", "cs_eval_shards/cs_eval-0000.tar"],
+  "note": "Finished ~17:21 NPT 2026-12-04, 8 hours before anyone checked. The long-clip worry was unfounded: 99.8% of clips are already <=15 s, so NO segmentation is needed at mix time — the 22 clips over 15 s can simply be dropped. Next: share this output to sudeepshresth + sanjeeeeprai, wire CS items into NB11 at 10-15% (epoch-7 revision, one change at a time), and validate the beam setting on cs_eval."
+}

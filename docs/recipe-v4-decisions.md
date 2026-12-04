@@ -25,3 +25,21 @@ DIAGNOSTICS FIRST (notebook 10, < ~1 GPU-hour): P0 audits (feasibility, feature 
 - Augmentation is keyed to `FIRST_AUG_EPOCH = 2`: true epoch 2 = first aug epoch (mild SpecAugment, 50% of utterances, no speed perturb); true epoch 3 = full SpecAugment + speed perturb. One change per epoch, as the reviewers required.
 - The curated swap (`CURATED_FROM_EPOCH = 8`) still keys off the true epoch, so it now lands at true epoch 8 as decided.
 - LR schedule was never affected (it keys off `global_step`).
+
+## Amendment 2026-12-04 (improvement review): 24 epochs + telephony augmentation
+
+Source: docs/review-improvement-round-2026-12-04.md (ChatGPT Deep Research +
+Gemini Auto; Claude paused on the free-plan limit, answer pending).
+
+- **EPOCHS 12 → 24.** 12 epochs = ~64k updates, which under-trains a 45M
+  Conformer with augmentation (reviewers: 120k–180k updates typical). The
+  cosine re-anchors on resume: LR ~1.5e-4 at epoch 12, 1e-5 at epoch 24.
+  CURATED_FROM_EPOCH moves 8 → 20 (cooldown = final epochs of 24).
+- **Telephony augmentation from true epoch 3** (same epoch full SpecAugment
+  + speed perturb start): `telephony()` degrades 50% of utterances
+  (16k → 8k resample, µ-law quantise, → 16k) so the model sees band-limited
+  phone audio in training. Both reviewers ranked this the #1 fix: the model
+  has seen zero telephone audio, and the deployment is phone calls.
+  Telephony stays ON through the curated cooldown (no narrowband forgetting).
+- Epoch 3+ is judged on clean CER AND a phone-degraded eval set (to be built
+  on the epoch-2 checkpoint, CPU-only).

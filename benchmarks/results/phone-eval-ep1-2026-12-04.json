@@ -1,0 +1,7 @@
+{
+  "eval": "NB12 phone eval Version 4 (sanjeebrae, CPU, 513.6s), epoch-1 checkpoint (NB11 V2 best.pt, step 10650)",
+  "sets": "300 NE test rows (held-out test split) + 300 EN val rows, greedy decode",
+  "NE": {"clean_cer": 0.1881, "clean_wer": 0.5971, "tele_cer": 0.3539, "tele_wer": 0.8296, "tele_delta": 0.1658, "gate_le_0.05": "FAIL"},
+  "EN": {"clean_cer": 0.2842, "clean_wer": 0.7309, "tele_cer": 0.4055, "tele_wer": 0.8843, "tele_delta": 0.1213, "gate_le_0.05": "FAIL"},
+  "reading": "Baseline BEFORE any telephone training (telephony aug starts at epoch 3): telephone degradation multiplies NE CER by 1.88x and EN CER by 1.43x, inside the reviewers' predicted 1.5-2.5x band. This is the gap epoch 3+ must close; judge epoch 3 by how far its tele delta falls from +0.166/+0.121 toward the +0.05 bar. NE clean CER on the test split (0.1881) is not comparable to the training val-1000 number (0.2063) - different sets."
+}

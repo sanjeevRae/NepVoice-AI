@@ -1,0 +1,11 @@
+{
+  "job": "NB11 epoch 7 V2 (sanjeebrae, scriptVersionId 378278650) - FAILED after 4881.8s",
+  "date": "2026-12-05",
+  "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 15.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 11.33 GiB is free.",
+  "last_step_line": "ep 7 step 39800 | loss 0.601 | 4313s",
+  "loss_band_39100_39800": "0.597-0.635",
+  "aug_check": "ep 7 step 38300 | loss 0.626 - augmentation safe, not the cause",
+  "last_checkpoint": {"step": 39000, "sha256_16": "2b9a188fe2575ebc", "bytes": 543338995},
+  "no_eval_produced": true,
+  "fix": "MAX_FRAMES=2000 chunked step + expandable_segments (cs-mix 9a4ba0b); NB23 GPU smoke before resume; resume = V3 from step-39000 last.pt"
+}

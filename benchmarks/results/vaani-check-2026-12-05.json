@@ -1,0 +1,21 @@
+{
+  "job": "NB15 vaani check V2 (sudeepshresth, CPU, 62.1s, scriptVersionId 378284666)",
+  "date": "2026-12-05",
+  "dataset": "ARTPARK-IISc/Vaani",
+  "access": "GRANTED to Suuudip on 2026-12-05 ~06:39 NPT (terms form: name/country Nepal/company Chitra Tech/use Research); the earlier 403 GatedRepoError is gone",
+  "license": "cc-by-4.0",
+  "gated": "auto",
+  "nepali_config": {"shards": 96, "path_pattern": "audio/Nepali/train-%05d-of-00096.parquet", "total_size_gb": 48.1, "viewer_rows": 386000},
+  "shard0": {
+    "rows": 4024,
+    "columns": ["audio", "language", "duration", "speakerID", "languagesKnown", "gender", "state", "district", "pincode", "stay(years)", "isTranscriptionAvailable", "transcript", "referenceImage", "speakerImageHash", "UtteranceSequenceID"],
+    "fill_rate_isTranscriptionAvailable": 1.0,
+    "fill_rate_transcript": 0.5892,
+    "transcribed_rows_derived": 2371
+  },
+  "caveats": [
+    "Only shard 0 of 96 measured; fill rate may vary by shard.",
+    "Transcript TEXT was not printed by NB15 (sample rows show only the first six non-audio columns), so transcript script/quality is NOT yet verified - NB18 checks Devanagari fraction + verbatim samples across shards 0/32/64/95.",
+    "speakerID reads 'NA' in shard-0 samples; state values are Indian states (Vaani collected in India; the config is by language)."
+  ]
+}

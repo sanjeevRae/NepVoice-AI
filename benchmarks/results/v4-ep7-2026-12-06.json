@@ -1,0 +1,14 @@
+{
+  "job": "NB11 recipe v4 epoch 7 RESUME (sudeepshresth, \"11 Recipe V4 Training - Epoch 7 (Resume)\" V2, scriptVersionId 378455614) - COMPLETED",
+  "date": "2026-12-06",
+  "runtime_s": 8887.2,
+  "resume_from": {"notebook": "sanjeebrae 11-recipe-v4-training-epoch-7-fixed V2", "step": 39000, "verified": true},
+  "eval": {
+    "NE": {"CER": 0.0974, "WER": 0.3657, "ratio": 0.99},
+    "EN": {"CER": 0.1345, "WER": 0.4066, "ratio": 0.98}
+  },
+  "final_loss": "ep 7 step 44300 | loss 0.654 | 8250s",
+  "manifest": {"best_pt": {"step": 44325, "sha256_16": "b3abdf6e0bbbe7c8"}, "last_pt": {"step": 44325, "sha256_16": "a5f8b5eb7e1d8f96"}, "best_cer": 0.09738676945751375, "bytes": 543338995},
+  "guard": "PASSED step 39800 (old OOM point) with no OOM; chunked-step fix proven on GPU",
+  "note": "First CS-mixed epoch: NE CER broke below 0.10 (0.1115 -> 0.0974), EN CER 0.1381 -> 0.1345. WER rose on both languages vs epoch 6 (NE 0.30431 -> 0.3657, EN 0.33905 -> 0.4066) while CER improved - worth watching on epoch 8, not a gate failure (gate is NE CER vs 0.1115). Minor manifest discrepancy: 02:57 check recorded step-40000 sha 5fbcb3fc76fa6c6e / 543338993; completion log has 91c31a436099dd6f / 543338995; final manifests above are from the completion log."
+}

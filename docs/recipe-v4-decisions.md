@@ -59,3 +59,10 @@ longer needs attaching to cooldown runs. NB07 stays on hold.
 - Filters at load: drop CS rows with >250 chars (proxy for the 22 clips >15 s; NB14's jsonl has no duration column) and any row with a character outside the vocab (encode() would silently map it to <unk>).
 - steps_per_epoch FROZEN at 5325: the epoch consumes the first 5325 batches of the shuffled order and the tail (~20k items) rotates out next epoch. This keeps resume math (global_step // 5325) and the cosine schedule (total 127,800 steps) exact across the CS boundary — verified by local simulation (37275 -> ep7, 42600 -> ep8, CS frac in epoch 0.1052).
 - CS audio reads from cs_shards/cs_train-*.tar, members {row:08d}.flac — same pattern as the NE/EN shard readers. NB16 (16_cs_smoke.ipynb) runs NB11's loader cells verbatim on CPU to prove the path before the GPU run.
+
+## Epoch-8 revision: concatenation augmentation (branch concat-aug)
+- Adopted from the 2026-12-04 Claude addendum for the NE-length gap and inter-sentential switching; held until epoch 8 so epoch 7's CS mixing proves itself alone first (one change at a time).
+- `CONCAT_FROM_EPOCH = 8`, `CONCAT_P = 0.15`: in `Mixed.__getitem__`, after loading the primary item raw (new `_raw(k)` helper - same loaders/texts as before), a second random item (any kind) is joined with a 0.25 s silence gap, transcripts joined by a space. The joined item then goes through the usual telephony/speed/SpecAugment pipeline unchanged.
+- Cap `CONCAT_MAX_S = 20.0` s: joins that would exceed it are skipped, so feature lengths stay bounded (local logic simulation: effective join rate ~11.9% after cap rejections, max joined duration 19.99 s, gate-off leaves items byte-identical).
+- Batching is unaffected: concatenation happens inside `__getitem__` at load time; the megabatch order still sorts on the original items. The aug print gains `concat=True/False`.
+- NB20 (20_concat_smoke.ipynb) proves the path on CPU before the GPU run: baseline vs forced-concat feature lengths on real items + the realistic p=0.15 path over 200 fetches.

@@ -53,3 +53,15 @@ anyway) and ChatGPT leaned the same way. `CURATED_FROM_EPOCH` is now 99
 (disabled): epochs 20-23 train on the full mix like every other epoch,
 telephony augmentation stays on to the end, and the NB05 output no
 longer needs attaching to cooldown runs. NB07 stays on hold.
+
+## Epoch-7 revision: code-switched mixing (branch cs-mix, commit cd43f62)
+- NB14 output (10,000 CS train rows, 31.78 h) joins the pool: each row seen twice per epoch (CS_REPEAT=2) -> ~10.5% of the mix (target 10-15%). CS items get the same SpecAugment/speed/telephone treatment as NE/EN (one change at a time: CS mixing is the epoch-7 change; concatenation waits for epoch 8+).
+- Filters at load: drop CS rows with >250 chars (proxy for the 22 clips >15 s; NB14's jsonl has no duration column) and any row with a character outside the vocab (encode() would silently map it to <unk>).
+- steps_per_epoch FROZEN at 5325: the epoch consumes the first 5325 batches of the shuffled order and the tail (~20k items) rotates out next epoch. This keeps resume math (global_step // 5325) and the cosine schedule (total 127,800 steps) exact across the CS boundary — verified by local simulation (37275 -> ep7, 42600 -> ep8, CS frac in epoch 0.1052).
+- CS audio reads from cs_shards/cs_train-*.tar, members {row:08d}.flac — same pattern as the NE/EN shard readers. NB16 (16_cs_smoke.ipynb) runs NB11's loader cells verbatim on CPU to prove the path before the GPU run.
+
+## Epoch-7 failure: CUDA OOM at step 39800 (2026-12-05 ~08:58 NPT)
+- V2 of the epoch-7 notebook died after 4881.8 s with "OutOfMemoryError: CUDA out of memory. Tried to allocate 15.00 GiB" in scaled_dot_product_attention, right after "ep 7 step 39800 | loss 0.601 | 4313s". Losses were healthy (0.60-0.64 band, step-38300 check 0.626) - augmentation is NOT the cause. The trigger is a long CS clip in the batch: CS clips run to >60 s while the DataLoader pads a 32-item batch to its longest item, and attention memory grows with B*T*T.
+- Last checkpoint saved: step 39000 last.pt (sha 2b9a188fe2575ebc). No eval was produced; epoch 7 has no CER.
+- FIX (branch cs-mix): (1) PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True set before torch touches the GPU; (2) MAX_FRAMES=2000 (20 s): a batch padded longer than this is split into ceil(max_frames/2000) chunks with gradients accumulated, so one global step still takes exactly one optimizer step (tlens offsets slice the flat targets; loss divided by n_chunks). Batches at or under 2000 frames run exactly as before (n_chunks=1, all of epochs 0-6 prove that path safe). NB23 proves the guarded step on a synthetic worst-case batch (32 items x ~55 s) on a real T4 before the resume.
+- RESUME PLAN: V3 of the epoch-7 notebook, inputs NB01 + NB06 + NB14 + the epoch-7 V2 output (ONLY checkpoint input, last.pt step 39000). A resumed run executes a full 5325 batches from step 39000 (global_step 39000 -> 44325); the LR schedule keys off global_step so it stays consistent.

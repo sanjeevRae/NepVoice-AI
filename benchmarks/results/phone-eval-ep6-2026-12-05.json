@@ -1,0 +1,12 @@
+{
+  "job": "NB12 phone eval on epoch-6 checkpoint (sanjeeeeprai V2, CPU, 498.6s, scriptVersionId 378286814)",
+  "date": "2026-12-05",
+  "checkpoint": "sanjeebrae 11-recipe-v4-training-epoch-6 ckpt/best.pt, step 37275, manifest last.pt sha256_16 4fbac5b27eaec2e2, best_cer 0.11150161555467378",
+  "inputs_note": "NB12 needs THREE inputs (NB01 + NB06 + the checkpoint notebook); the launch brief wrongly said two and the run was corrected in-flight with approval. NB01 holds no en_val files.",
+  "n": {"ne": 300, "en": 300},
+  "NE": {"clean_cer": 0.1030, "clean_wer": 0.3679, "tele_cer": 0.1177, "tele_wer": 0.4153, "delta": 0.0146, "gate": "PASS"},
+  "EN": {"clean_cer": 0.1421, "clean_wer": 0.4287, "tele_cer": 0.1554, "tele_wer": 0.4548, "delta": 0.0133, "gate": "PASS"},
+  "gate_bar": "telephone CER delta <= +0.0500 per language",
+  "trend": {"ep3": {"NE": 0.0212, "EN": 0.0144}, "ep4": {"NE": 0.0107, "EN": 0.0131}, "ep6": {"NE": 0.0146, "EN": 0.0133}},
+  "note": "NB12 NE rows come from the held-out TEST split, so its clean CERs are not directly comparable to the val-split epoch numbers. NE delta ticked up slightly vs ep4 (0.0107 -> 0.0146) but remains far inside the bar."
+}

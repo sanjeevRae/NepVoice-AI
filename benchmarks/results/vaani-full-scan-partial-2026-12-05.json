@@ -1,0 +1,8 @@
+{
+  "job": "NB19 vaani full scan V2 (sudeepshresth, CPU, scriptVersionId 378288252) - CANCELLED at Muse's direction after 1916.2s at shard 18 of 96 (remote column reads hit repeated HF read timeouts, ~110s/shard, ~2.5h more needed)",
+  "date": "2026-12-05",
+  "partial_totals_shards_0_to_17": {"shards": 18, "rows": 72421, "transcribed_rows": 5534, "transcribed_hours": 10.18, "fill": 0.0764},
+  "per_shard_fill": {"0": 0.5892, "1": 0.0840, "2": 0.0611, "3": 0.0666, "4": 0.0427, "5": 0.0552, "6": 0.0487, "7": 0.0609, "8": 0.0584, "9": 0.0445, "10": 0.0646, "11": 0.0681, "12": 0.0363, "13": 0.0346, "14": 0.0194, "15": 0.0122, "16": 0.0114, "17": 0.0174},
+  "reading": "Shard 0 is a lone outlier. Shards 1-17 average ~0.34 transcribed hours each; at that rate the remaining 78 shards add ~26h, putting the full-corpus transcribed total at roughly 35-40 hours - NOT the ~136h naive estimate. Exact total remains unmeasured (scan cancelled deliberately; the direction is settled and Vaani stays parked).",
+  "lesson": "Remote HfFileSystem column reads on this dataset run ~110s/shard due to HF read timeouts/retries; any future Vaani job should download shard files directly instead."
+}

@@ -1,0 +1,8 @@
+{
+  "job": "NB22 FLEURS diagnostic V2 (CPU, 305.3s, scriptVersionId 378306468), epoch-6 best.pt (step 37275 verified)",
+  "date": "2026-12-05",
+  "scores": {"raw_canon": {"cer": 0.7491, "wer": 1.4171}, "punct_stripped": {"cer": 0.7472, "wer": 1.4071}, "letters_only": {"cer": 1.0222, "wer": 1.3920}},
+  "verdict": "The FLEURS gap is REAL, not a scoring artefact: punctuation accounts for ~0.002 CER.",
+  "failure_mode": "Simple sentences decode near-correctly. Long formal sentences containing Latin digits (1800, 1889, 403) or Latin terms (ai) flip the decoder into English-like gibberish - the model's script/language identity breaks on FLEURS-style intra-sentential Latin tokens. SLR54 writes numbers in Devanagari digits, so this pattern is absent from NE training data.",
+  "mitigations": ["CS mixing from epoch 7 trains exactly this script-switching pattern - re-run NB21/NB22 after epochs 7-8 to measure", "FLEURS-ne train split (~10h, CC BY 4.0) is a candidate later data revision", "product domain is conversational phone speech, far from FLEURS formal written style - track, do not chase mid-chain"]
+}

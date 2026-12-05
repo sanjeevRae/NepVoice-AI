@@ -1,0 +1,8 @@
+{
+  "job": "NB21 eval suite V2 (CPU, 737.2s, scriptVersionId 378299936) on the epoch-6 best.pt (step 37275, manifest verified)",
+  "date": "2026-12-05",
+  "fleurs_ne_test": {"n": 300, "cer": 0.7491, "wer": 1.4171, "ratio": 1.10, "note": "severe out-of-domain score; punctuation/orthography share unmeasured - NB22 diagnostic splits scoring artefact from real gap"},
+  "seen_vs_unseen_text": {"seen": {"n": 703, "cer": 0.1011, "wer": 0.3758}, "unseen": {"n": 297, "cer": 0.1256, "wer": 0.4407}, "reading": "small gap - the model generalises to sentences it never trained on; not memorisation"},
+  "concat_baseline": {"singles": {"n": 90, "cer": 0.0995, "wer": 0.4030}, "joined_x3": {"n": 30, "cer": 0.1932, "wer": 0.6540, "durations_s": "8.4-16.9"}, "reading": "joined utterances cost ~2x the CER of the same clips singly - the length gap epoch 8's concat augmentation targets; this is its baseline"},
+  "nonspeech_probe": {"nonempty": 4, "of": 5, "outputs": {"silence_2s": "म", "silence_5s": "", "white_noise_3s": "म", "sine_440_3s": "म", "noise_bursts_4s": "य"}, "reading": "single-character hallucinations only; a VAD/energy gate in the service layer handles this class"}
+}

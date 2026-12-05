@@ -1,0 +1,6 @@
+{
+  "job": "NB24 OOM-guard CPU logic check V2 (130.1s, scriptVersionId 378376149) - PASSED",
+  "date": "2026-12-05",
+  "lines": {"device": "cpu", "max_frames": 3426, "n_chunks": 2, "guarded_step": "global_step 1 | loss_sum 32.105", "verdict": "OOM GUARD LOGIC CHECK DONE"},
+  "note": "loss_sum 32.105 is an untrained random-init model on 6x-repeated text - mechanics only, not a trained loss. The guarded step compiled, ran, split a 3426-frame batch into 2 chunks, and advanced exactly one global step. GPU memory fit still proven only by NB23 (queued) or by the resume passing step 39800."
+}

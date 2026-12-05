@@ -1,0 +1,16 @@
+{
+  "job": "NB18 vaani deep check V2 (sudeepshresth, CPU, 91.9s, scriptVersionId 378286310)",
+  "date": "2026-12-05",
+  "shards_sampled": {
+    "0":  {"rows": 4024, "transcribed": 2371, "fill": 0.5892, "total_hours": 6.29, "transcribed_hours": 4.45, "devanagari_frac_mean": 0.4632},
+    "32": {"rows": 4023, "transcribed": 173,  "fill": 0.0430, "total_hours": 4.89, "transcribed_hours": 0.31, "devanagari_frac_mean": 0.5148},
+    "64": {"rows": 4023, "transcribed": 454,  "fill": 0.1129, "total_hours": 4.24, "transcribed_hours": 0.50, "devanagari_frac_mean": 0.5041},
+    "95": {"rows": 4023, "transcribed": 351,  "fill": 0.0872, "total_hours": 4.40, "transcribed_hours": 0.40, "devanagari_frac_mean": 0.5079}
+  },
+  "sampled_totals": {"rows": 16093, "transcribed": 3349, "fill": 0.2081, "transcribed_hours": 5.66},
+  "naive_estimate_x24": {"transcribed_rows": 80376, "transcribed_hours": 135.8, "warning": "Assumes uniform shards; shard 0 (58.9%) is a clear outlier vs 4.3-11.3% for the others, so the true total is likely well below this. NB19 full scan replaces the estimate with an exact count."},
+  "transcript_character": "Real Devanagari Nepali (NOT Bengali script - unlike the SraVaani teacher output), but heavily annotated: sound tags <static_noise>/<bird_sound>/<noise>/<music>/<vehicle_sound>, markers [breathing]/[unintelligible], and English GLOSSES in braces {door}/{colour} for loan words the speaker actually said in Devanagari transliteration (डोर, कलर). The ~0.46-0.51 raw Devanagari fraction is dragged down by the annotations, not by wrong script. Cleaning required before any training use: strip <...>, [...], {...} spans, then canon().",
+  "domain": "Image-description speech (speakers describing pictures: 'यो तस्बिरमा ...'), present-tense descriptive vocabulary - not conversational/telephone speech.",
+  "audio": "parquet audio dict keys are ['bytes', 'path'] with sampling_rate None - the rate must be read from the decoded bytes (not yet measured). Durations: mean 3.8-5.6s per shard, max ~15s.",
+  "verdict": "NOT a drop-in training source. Real value exists (tens of transcribed Nepali hours after cleaning), but the exact total is unknown, cleaning is required, the domain is descriptive, and loan words are written in Devanagari (our CS corpus writes them in Latin). NOT injected into the running v4 chain; NB19 measures the exact count so a later data revision can decide on evidence."
+}

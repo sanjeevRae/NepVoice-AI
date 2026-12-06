@@ -1,0 +1,24 @@
+{
+  "job": "NB21 eval suite on epoch-8 checkpoint (sanjeebrae, \"21 Eval Suite - Epoch 8\" V2, scriptVersionId 378756612) - COMPLETED",
+  "date": "2026-12-06",
+  "runtime_s": 748.9,
+  "checkpoint": {"step": 49650, "best_cer": 0.0897908281843433, "sha256_16": "856cb4ec6e7f778f"},
+  "part_A_fleurs_ne": {"n": 300, "CER": 0.26801626197371353, "WER": 0.6537543601982743, "ratio": 0.948735798618846},
+  "part_B_seen_unseen": {
+    "seen": {"n": 703, "CER": 0.0814404432132964, "WER": 0.3130728412928124, "ratio": 0.9856747130985358},
+    "unseen": {"n": 297, "CER": 0.10599669906473501, "WER": 0.4039125431530495, "ratio": 0.9807445442875481}
+  },
+  "part_C_long_utterance": {
+    "singles": {"n": 90, "CER": 0.08202653799758745, "WER": 0.3231939163498099, "ratio": 0.9849215922798552},
+    "joined_x3": {"n": 30, "CER": 0.09662398137369034, "WER": 0.39543726235741444, "ratio": 0.9778812572759022}
+  },
+  "part_D_nonspeech": {"produced_text": 0, "of": 5, "detail": "silence_2s '', silence_5s '', white_noise_3s '', sine_440_3s '', noise_bursts_4s ''"},
+  "vs_epoch6": {
+    "fleurs_CER": "0.7491 -> 0.2680",
+    "seen_CER": "0.1011 -> 0.0814",
+    "unseen_CER": "0.1256 -> 0.1060",
+    "joined_CER": "0.1932 -> 0.0966 (singles 0.0995 -> 0.0820)",
+    "nonspeech": "4/5 produced text -> 0/5"
+  },
+  "note": "CS mixing (epochs 7-8) + concat aug (epoch 8) moved all three gaps: FLEURS domain gap collapsed, length gap nearly closed, non-speech now silent. The notebook header still says 'epoch-6 checkpoint step 37275' (stale text in the GitHub file); the run itself loaded step 49650 per the log."
+}

@@ -1,0 +1,13 @@
+{
+  "job": "NB11 recipe v4 epoch 9 (sudeepshresth, \"11 Recipe V4 Training - Epoch 9\" V2, scriptVersionId 378760111) - COMPLETED",
+  "date": "2026-12-06",
+  "runtime_s": 10373.5,
+  "resume_from": {"notebook": "sudeepshresth 11-recipe-v4-training-epoch-8 V2", "step": 49650, "verified": true},
+  "eval": {
+    "NE": {"CER": 0.0846, "WER": 0.3077, "ratio": 1.0},
+    "EN": {"CER": 0.1152, "WER": 0.3605, "ratio": 0.98}
+  },
+  "final_loss": "ep 9 step 54900 | loss 0.454 | 9555s",
+  "manifest": {"best_pt": {"step": 54975, "sha256_16": "b1b7462a7cbcfde6"}, "last_pt": {"step": 54975, "sha256_16": "27dcfadd0495741b"}, "best_cer": 0.08463239045405589, "bytes": 543338995},
+  "note": "NE CER 0.0898 -> 0.0846, NE WER 0.3737 -> 0.3077 (two-epoch WER-rise pattern broken). FLAG: EN CER regressed 0.1056 -> 0.1152, EN WER 0.3367 -> 0.3605 - first English regression of the run. Watch epoch 10 for whether it is noise or a trend. Quota at completion 21h42m."
+}

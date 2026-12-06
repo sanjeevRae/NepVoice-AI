@@ -1,0 +1,13 @@
+{
+  "job": "NB11 recipe v4 epoch 11 (sudeepshresth, \"11 Recipe V4 Training - Epoch 11\" V2, scriptVersionId 379044080) - COMPLETED",
+  "date": "2026-12-07",
+  "runtime_s": 10070.5,
+  "resume_from": {"notebook": "sudeepshresth 11-recipe-v4-training-epoch-10 V2", "step": 60300, "verified": true},
+  "eval": {
+    "NE": {"CER": 0.0768, "WER": 0.2130, "ratio": 1.011},
+    "EN": {"CER": 0.0543, "WER": 0.1309, "ratio": 0.995}
+  },
+  "final_loss": "ep 11 step 65600 | loss 0.295 | 9612s",
+  "manifest": {"best_pt": {"step": 65625, "sha256_16": "7299bb0d9a541eae"}, "last_pt": {"step": 65625, "sha256_16": "ca0f5f808c6afd09"}, "best_cer": 0.0768097046652684, "bytes": 543339059},
+  "note": "NE CER 0.0799 -> 0.0768, NE WER 0.2951 -> 0.2130. EN jumped sharply: CER 0.1097 -> 0.0543, WER 0.3442 -> 0.1309 - largest single-epoch English gain of the run; cross-checked on two fresh loads with eval-detail lines corroborating. Quota at completion 16h07m."
+}

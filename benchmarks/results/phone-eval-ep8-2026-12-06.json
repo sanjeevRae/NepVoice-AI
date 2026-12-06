@@ -1,0 +1,9 @@
+{
+  "job": "NB12 phone eval on epoch-8 checkpoint (sanjeebrae, \"12 Phone Eval - Epoch 8\" V2, scriptVersionId 378759407) - PASSED BOTH GATES",
+  "date": "2026-12-06",
+  "runtime_s": 471.2,
+  "checkpoint": {"step": 49650, "best_cer": 0.0897908281843433, "sha256_16": "856cb4ec6e7f778f", "verified": true},
+  "NE": {"clean_CER": 0.08860759493670886, "tele_CER": 0.09966125869138884, "delta": 0.011053663754679977, "gate": "PASS (bar +0.0500)", "n": 300},
+  "EN": {"clean_CER": 0.11971432822496653, "tele_CER": 0.12899866091355452, "delta": 0.009284332688587998, "gate": "PASS (bar +0.0500)", "n": 300},
+  "note": "Epoch-8 phone deltas (NE +0.0111, EN +0.0093) are the best yet, in line with ep3 +0.0212, ep4 +0.0107, ep6 +0.0146 (NE). NB12 clean CERs come from the held-out TEST split, not comparable to val-split epoch numbers."
+}

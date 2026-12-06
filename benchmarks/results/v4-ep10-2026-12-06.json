@@ -1,13 +1,29 @@
 {
   "job": "NB11 recipe v4 epoch 10 (sudeepshresth, \"11 Recipe V4 Training - Epoch 10\" V2, scriptVersionId 378956435) - COMPLETED",
   "date": "2026-12-06",
-  "runtime_s": 10373.5,
-  "resume_from": {"notebook": "sudeepshresth 11-recipe-v4-training-epoch-9 V2", "step": 54975, "verified": true},
+  "runtime_s": null,
+  "resume_from": {
+    "notebook": "sudeepshresth 11-recipe-v4-training-epoch-9 V2",
+    "step": 54975,
+    "verified": true
+  },
   "eval": {
-    "NE": {"CER": 0.0799, "WER": 0.2951, "ratio": 1.0},
-    "EN": {"CER": 0.1097, "WER": 0.3442, "ratio": 0.98}
+    "NE": {
+      "CER": 0.0799,
+      "WER": 0.2951,
+      "ratio": 1.0
+    },
+    "EN": {
+      "CER": 0.1097,
+      "WER": 0.3442,
+      "ratio": 0.98
+    }
   },
   "final_loss": "ep 10 step 60300 | loss 0.353 | 9492s",
-  "manifest": {"best_cer": 0.0799, "step": 60300},
-  "note": "NE CER 0.0846 -> 0.0799, NE WER 0.3077 -> 0.2951. EN regression REVERSED: EN CER 0.1152 -> 0.1097, EN WER 0.3605 -> 0.3442 - epoch 9's EN regression was noise, not a trend. Quota at completion 18h54m."
+  "manifest": {
+    "best_cer": 0.0799,
+    "step": 60300
+  },
+  "note": "NE CER 0.0846 -> 0.0799, NE WER 0.3077 -> 0.2951. EN regression REVERSED: EN CER 0.1152 -> 0.1097, EN WER 0.3605 -> 0.3442 - epoch 9's EN regression was noise, not a trend. Quota at completion 18h54m.",
+  "runtime_note": "Estimated ~2h48m from commit 19:20:41 NPT to completion ~22:08 NPT; no verbatim 'Successfully ran in' line was captured by the watcher."
 }

@@ -1,0 +1,24 @@
+{
+  "job": "NB17 beam validation on cs_eval, epoch-8 checkpoint (sanjeeeeprai, \"17 Beam CS Eval - Epoch 8\" V2, scriptVersionId 378766073) - COMPLETED",
+  "date": "2026-12-06",
+  "runtime_s": 2980.5,
+  "checkpoint": {"step": 49650, "best_cer": 0.0897908281843433, "verified": true},
+  "greedy": {
+    "NE": {"CER": 0.0929, "WER": 0.3422},
+    "EN": {"CER": 0.1292, "WER": 0.3948},
+    "CS": {"CER": 0.3022, "WER": 0.7065, "n": 300}
+  },
+  "beam_shipped_alpha0.6_beta1.5": {
+    "NE": {"CER": 0.0662, "WER": 0.2153},
+    "EN": {"CER": 0.1122, "WER": 0.2889},
+    "CS": {"CER": 0.3469, "WER": 0.6322}
+  },
+  "verdict": "Shipped setting (alpha 0.6, beta 1.5) helps NE and EN but REGRESSES on CS (0.3469 vs greedy 0.3022). Per the standing rule (no LM setting ships unless it holds on the CS eval set), this setting does NOT ship as-is.",
+  "cs_grid_exploratory": {
+    "note": "Tuned on the eval set itself - upper bound only, not a validated setting.",
+    "a0.3_b0.5": 0.2984, "a0.3_b1.0": 0.2970, "a0.3_b1.5": 0.2960,
+    "a0.6_b0.5": 0.3565, "a0.6_b1.0": 0.3524,
+    "a1.0_b0.5": 0.4735, "a1.0_b1.0": 0.4637, "a1.0_b1.5": 0.4522
+  },
+  "note": "Best exploratory CS point a=0.3/b=1.5 (CER 0.2960) is only marginally better than greedy 0.3022, and its NE/EN effect was not measured in this run. Beam/LM decision is deferred to Phase E with the final checkpoint: candidates are greedy everywhere, or a re-tuned gentle setting validated on a separate dev split. First measured CS number for the chain: greedy 0.3022 on held-out cs_eval."
+}

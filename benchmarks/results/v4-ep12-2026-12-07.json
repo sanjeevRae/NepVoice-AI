@@ -1,0 +1,13 @@
+{
+  "job": "NB11 recipe v4 epoch 12 (sanjeebrae, \"11 Recipe V4 Training - Epoch 12\" V2, scriptVersionId 379113319) - COMPLETED",
+  "date": "2026-12-07",
+  "runtime_s": 10148,
+  "resume_from": {"notebook": "sudeepshresth 11-recipe-v4-training-epoch-11 V2", "step": 65625, "verified": true},
+  "eval": {
+    "NE": {"CER": 0.0741, "WER": 0.2825, "ratio": 1.0},
+    "EN": {"CER": 0.0987, "WER": 0.3105, "ratio": 0.99}
+  },
+  "final_loss": "ep 12 step 70900 | loss 0.248 | 9974s",
+  "manifest": {"best_pt": {"step": 70950, "sha256_16": "415c6d3dcad82611"}, "last_pt": {"step": 70950, "sha256_16": "e19317b19cb6aedf"}, "best_cer": 0.07408877047786407, "bytes": 543339059},
+  "note": "NE CER 0.0768 -> 0.0741, NE WER rose 0.2130 -> 0.2825 while CER improved. FLAG: EN regressed sharply (CER 0.0543 -> 0.0987, WER 0.1309 -> 0.3105). EN is bouncing across epochs 9-12 (0.1152, 0.1097, 0.0543, 0.0987) - epoch 11's jump looks like the outlier, epoch 12 is near epoch 10's level. Watch epoch 13. Quota sanjeebrae 25h37m at completion."
+}

@@ -3,9 +3,11 @@
 Must match training (NB11): torchaudio MelSpectrogram(sample_rate=16000,
 n_fft=400, hop_length=160, n_mels=80), natural log (+1e-6), then per-utterance
 CMVN over time. torchaudio's default mel scale is HTK and its default norm is
-None; the filterbank below follows that. VERIFY against torchaudio on a golden
-sample before production use (NB08 harness can emit one) - a mel mismatch
-silently costs CER.
+None; the filterbank below follows that. Two details that must not drift:
+the STFT window is a PERIODIC Hann (torch.hann_window default; np.hanning is
+symmetric and is NOT the same), and torch's std is unbiased (ddof=1) where
+numpy's defaults to ddof=0. Verified against torchaudio by the NB23 golden
+notebook - a mel mismatch silently costs CER.
 """
 import numpy as np
 
@@ -51,10 +53,13 @@ def log_mel_cmvn(wav: np.ndarray) -> np.ndarray:
     # Reflect padding matches torchaudio's default center=True framing.
     padded = np.pad(wav, N_FFT // 2, mode='reflect')
     frames = np.lib.stride_tricks.sliding_window_view(padded, N_FFT)[::HOP]
-    window = np.hanning(N_FFT).astype(np.float32)  # torchaudio default: Hann, periodic-ish
+    # Periodic Hann, matching torch.hann_window (torchaudio's STFT window).
+    n = np.arange(N_FFT, dtype=np.float32)
+    window = (0.5 - 0.5 * np.cos(2.0 * np.pi * n / N_FFT)).astype(np.float32)
     spec = np.fft.rfft(frames * window, axis=1)
     power = (spec.real ** 2 + spec.imag ** 2).astype(np.float32)
     mel = power @ _FB.T
     feats = np.log(mel + 1e-6)
-    feats = (feats - feats.mean(0, keepdims=True)) / (feats.std(0, keepdims=True) + 1e-5)
+    # torch .std defaults to unbiased (ddof=1); match it.
+    feats = (feats - feats.mean(0, keepdims=True)) / (feats.std(0, keepdims=True, ddof=1) + 1e-5)
     return feats.astype(np.float32)

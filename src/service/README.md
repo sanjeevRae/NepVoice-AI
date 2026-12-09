@@ -19,5 +19,10 @@ State (2026-12-09):
   Features golden check PASSED 2026-12-09 (NB23: max abs diff 3.69e-04 vs
   torchaudio on real utterances, bar 1e-3). Still owed: gate re-check on real
   call audio at deploy.
-- /synthesize: PAWP-TTS backend stub - input wiring lands with the model files.
-- Tests: `python3 -m pytest tests/` - 26 passed (2026-12-09).
+- /synthesize: PAWP-TTS neural path DONE (own NumPy runner over the pinned HF
+  graphs @ dfe0fd6f: encoder_dur -> progress length regulation -> frame
+  decoder -> iSTFT; both language graph pairs smoke-tested, RTF ~0.03).
+  Assets live in assets/pawp (gitignored). Text -> phoneme frontend is the
+  remaining piece (see state file 2026-12-09 night: upstream-package decision
+  pending with Meena).
+- Tests: `python3 -m pytest tests/` - 30 passed (2026-12-09).

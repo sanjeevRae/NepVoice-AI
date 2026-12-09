@@ -24,6 +24,7 @@ class Service:
         self.lock = threading.Lock()
         self.status = {
             'asr': asr is not None,
+            'asr_lm': bool(getattr(asr, 'lm', None)),
             'brain_llm': bool(getattr(self.responder, 'llama_url', None)),
             'tts': tts is not None,
         }
@@ -35,7 +36,8 @@ class Service:
         if cfg.asr_onnx:
             try:
                 from .asr import OnnxASR
-                asr = OnnxASR(cfg.asr_onnx, cfg.vocab, threads=cfg.asr_threads)
+                asr = OnnxASR(cfg.asr_onnx, cfg.vocab, threads=cfg.asr_threads,
+                              lm_path=cfg.lm_arpa, alpha=cfg.asr_alpha, beta=cfg.asr_beta)
             except Exception as e:
                 errors['asr'] = str(e)
         if cfg.tts_dir:

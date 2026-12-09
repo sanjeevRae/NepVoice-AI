@@ -19,3 +19,6 @@ models/
 *.log
 .DS_Store
 voice-samples/
+
+# local deploy assets (model files fetched at pinned revisions)
+assets/

@@ -16,7 +16,8 @@ State (2026-12-09):
   shipped alpha=0.6 / beta=1.5) - set NEPVOICE_LM_ARPA to the lm.arpa from the
   NB17 output (NOT lm.bin; the built-in scorer parses the .arpa). Non-speech
   gate wired (audio.has_speech; NB21 probes rejected, tests/test_vad.py).
-  Still owed before production: the features.py golden-sample check against
-  torchaudio, and a gate re-check on real call audio.
+  Features golden check PASSED 2026-12-09 (NB23: max abs diff 3.69e-04 vs
+  torchaudio on real utterances, bar 1e-3). Still owed: gate re-check on real
+  call audio at deploy.
 - /synthesize: PAWP-TTS backend stub - input wiring lands with the model files.
 - Tests: `python3 -m pytest tests/` - 26 passed (2026-12-09).

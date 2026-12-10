@@ -22,12 +22,10 @@ FLEURS WER 69.80%, code-switch WER 51.1% (beam+LM), RTF 0.027.
      clips only.
    - Mix with the existing SLR54 + LibriSpeech + code-switch corpora so
      home-ground accuracy does not regress.
-2. **Teacher pseudo-labels (the planned last stage)**
-   - Official MIT SraVaani-1.0 base as teacher, pure Nepali only.
-   - Script handling per NB09 measurement (teacher writes ~41%
-     Devanagari raw): filter/normalise before any label is used.
-   - Agreement filtering: keep only labels the teacher and v4 Sunna
-     roughly agree on, plus a confidence cut.
+2. **Self-labeling (no other models)**
+   - Unlabeled audio is labeled by Sunna itself: greedy decode vs
+     beam+LM decode must agree closely or the clip is dropped.
+   - The SraVaani teacher stage is CANCELLED (Meena, 2026-12-10).
 3. **Stronger language model**
    - More Nepali text into the ARPA LM; re-tune alpha/beta on the same
      beam eval before adopting.
@@ -65,8 +63,8 @@ against the commercial-safe licence rule:
   page metadata: all 7 carry "Creative Commons Attribution license
   (reuse allowed)". ~9h49m of two-speaker conversational Nepali
   (Dream Business: CA Suraj Dhakal x6, THL Music x1). Audio in
-  data-intake/podcasts-cc/ with attribution recorded. Feeds the
-  teacher pseudo-label stage.
+  data-intake/podcasts-cc/ with attribution recorded. Self-labeled by
+  Sunna (greedy vs beam+LM agreement); 771 clips passed.
 
 **Checked and rejected (2026-12-10)**
 - OpenSLR SLR143 (Nepali TTS data, male+female) - licence is
@@ -94,11 +92,20 @@ against the commercial-safe licence rule:
   terms bar product training.
 - Fisher / CALLHOME / Switchboard — LDC paid licence; not held.
 
-**Verify before any use**
-- Nepali-English Podcasts (15.45 h) — licence unstated.
-- Nepali-English Technical Interviews (639 clips, Apache 2.0 metadata)
-  and Nepali ASR Community Data — small; verify cards and provenance.
-- AppTek Call-Center Dialogues (CC BY-SA 4.0 metadata, role-played,
-  128.6 h claimed) — verify the claim and the licence on the card.
-- InfoBay Nepali Call Center (229,645 h claimed) — vendor claim,
-  unverified; no action without proof and terms.
+**Parked list, vetted 2026-12-10**
+- Nepali-English Technical Interviews — ACCEPTED, Apache 2.0, 639 train
+  + 79 val + 81 test, ~1.7 h, transcribed, 16 kHz. Cautions: transcripts
+  were LLM-generated then read aloud, vocabulary is IT-jargon biased, and
+  examples mix Devanagari with Roman Nepali plus typos. Before any clip
+  trains: spot-check transcripts, check script consistency against
+  Sunna's vocab/normalisation, and pass Sunna's own greedy vs beam+LM
+  agreement filter. Queued for the next round or as a code-switch eval
+  slice; do not restart a running round for this small set.
+- AppTek Call-Center Dialogues — CC BY-SA 4.0, 128.6 h. Evaluation /
+  analysis only (English conversational eval), not training.
+- SamaFiroz Nepali-English Podcasts — REJECTED: CC BY-NC-SA 4.0 and
+  test/dev only. Distinct from Meena's 7 CC YouTube podcasts above.
+- InfoBay Nepali Call Center — REJECTED: gated, sample-only, no
+  transcripts.
+- Nepali ASR Community Data — unidentifiable; dropped unless Meena
+  supplies a link.

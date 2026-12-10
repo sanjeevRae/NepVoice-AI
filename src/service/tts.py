@@ -13,11 +13,18 @@ frame decoder -> overlap-add iSTFT) is this project's own NumPy
 implementation of that published inference contract (hop 240, n_fft 1024,
 periodic Hann, pacing 1.04 = the author's calibrated value).
 
-Text -> tokens is the upstream phoneme frontend (128-token inventory,
-per-token language / stress / boundary flags). That port is a separate step:
-until it lands, synthesize(text) reports unavailable while
-synthesize_tokens() runs the full neural path.
+Text -> tokens is the author's phoneme frontend (128-token inventory,
+per-token language / stress / boundary flags), vendored at a pinned revision
+under vendor/pawp (Apache 2.0, approved by Meena 2026-12-10) and reached
+through a persistent bridge subprocess (src/service/pawp_bridge.py) so it
+stays isolated from this codebase. Its English adapter needs libespeak-ng
+on the host for out-of-lexicon words. Route picks the folded graph pair by
+token majority (NE wins ties).
 """
+import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -34,11 +41,12 @@ COMFORT_PAD_S = 0.08   # silence padding at both ends (author's deploy value)
 class PawpTTS:
     native_rate = TTS_RATE  # PAWP-TTS synthesises at 24 kHz
 
-    def __init__(self, model_dir: str, threads: int = 2):
+    def __init__(self, model_dir: str, threads: int = 2, pawp_src: str = ''):
         try:
             import onnxruntime as ort
         except ImportError as e:
             raise BackendUnavailable(f'onnxruntime not installed: {e}')
+        self._frontend = PawpFrontend(pawp_src) if pawp_src else None
         d = Path(model_dir or '') / 'onnx'
         self.graphs = {}
         opts = ort.SessionOptions()
@@ -77,11 +85,64 @@ class PawpTTS:
         pad = np.zeros(int(TTS_RATE * COMFORT_PAD_S), dtype=np.float32)
         return np.concatenate([pad, wav, pad])
 
-    # -- text path (frontend port pending) ----------------------------------
+    # -- text path (author's frontend via the bridge subprocess) ------------
     def synthesize(self, text: str) -> np.ndarray:
-        raise BackendUnavailable(
-            'PAWP-TTS text frontend (phonemizer) not wired yet; '
-            'the neural path is ready via synthesize_tokens')
+        if self._frontend is None:
+            raise BackendUnavailable(
+                'PAWP-TTS frontend not configured (NEPVOICE_PAWP_SRC unset)')
+        tok = self._frontend.phonemize(text)
+        return self.synthesize_tokens(
+            tok['phoneme_ids'], tok['lang_ids'], tok['stress_ids'],
+            tok['boundary_flags'], lang=tok['route'])
+
+
+class PawpFrontend:
+    """Persistent bridge subprocess client (JSON-lines; see pawp_bridge.py).
+
+    Started lazily on first use; a dead bridge is restarted once per call.
+    """
+
+    def __init__(self, pawp_src: str):
+        self.pawp_src = pawp_src
+        self._proc = None
+
+    def _start(self):
+        bridge = Path(__file__).with_name('pawp_bridge.py')
+        env = dict(os.environ, NEPVOICE_PAWP_SRC=self.pawp_src)
+        self._proc = subprocess.Popen(
+            [sys.executable, str(bridge)],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            text=True, encoding='utf-8', env=env)
+        hello = self._proc.stdout.readline()
+        try:
+            msg = json.loads(hello or '{}')
+        except Exception:
+            msg = {}
+        if not msg.get('ready'):
+            self._proc = None
+            raise BackendUnavailable(
+                f"PAWP frontend failed to start: {msg.get('error', 'no handshake')}")
+
+    def phonemize(self, text: str) -> dict:
+        for attempt in (1, 2):
+            try:
+                if self._proc is None or self._proc.poll() is not None:
+                    self._start()
+                self._proc.stdin.write(json.dumps({'text': text}) + '\n')
+                self._proc.stdin.flush()
+                line = self._proc.stdout.readline()
+                out = json.loads(line or '{}')
+                if 'error' in out:
+                    raise BackendUnavailable(f"PAWP frontend: {out['error']}")
+                return out
+            except BackendUnavailable:
+                raise
+            except Exception as e:
+                self._proc = None
+                if attempt == 2:
+                    raise BackendUnavailable(
+                        f'PAWP frontend bridge failed: {type(e).__name__}: {e}')
+        raise BackendUnavailable('PAWP frontend bridge failed')
 
 
 def _expand_frames(enc_h: np.ndarray, durations: np.ndarray,

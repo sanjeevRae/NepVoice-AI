@@ -43,7 +43,7 @@ class Service:
         if cfg.tts_dir:
             try:
                 from .tts import PawpTTS
-                tts = PawpTTS(cfg.tts_dir)
+                tts = PawpTTS(cfg.tts_dir, threads=cfg.asr_threads, pawp_src=cfg.pawp_src)
             except Exception as e:
                 errors['tts'] = str(e)
         svc = cls(asr=asr, responder=Responder(llama_url=cfg.llama_url or None), tts=tts)

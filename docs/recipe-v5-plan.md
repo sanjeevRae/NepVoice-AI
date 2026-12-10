@@ -50,6 +50,14 @@ FLEURS WER 69.80%, code-switch WER 51.1% (beam+LM), RTF 0.027.
 Meena supplied a researched dataset list (via his AI tools). Vetting
 against the commercial-safe licence rule:
 
+**Meena-supplied (vetted 2026-12-10)**
+- 7 Nepali podcast videos (YouTube) - licence verified PER VIDEO from
+  page metadata: all 7 carry "Creative Commons Attribution license
+  (reuse allowed)". ~9h49m of two-speaker conversational Nepali
+  (Dream Business: CA Suraj Dhakal x6, THL Music x1). Audio in
+  data-intake/podcasts-cc/ with attribution recorded. Feeds the
+  teacher pseudo-label stage.
+
 **Already in use**
 - KU Nepali-English Code-Switched (MIT) — this is the NB14 corpus,
   already trained on (10,000 train + 300 held out).

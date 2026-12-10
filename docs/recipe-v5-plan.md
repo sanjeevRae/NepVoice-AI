@@ -68,6 +68,10 @@ against the commercial-safe licence rule:
   data-intake/podcasts-cc/ with attribution recorded. Feeds the
   teacher pseudo-label stage.
 
+**Checked and rejected (2026-12-10)**
+- OpenSLR SLR143 (Nepali TTS data, male+female) - licence is
+  CC BY-NC-SA 4.0, non-commercial. Fails the commercial-safe rule.
+
 **Already in use**
 - KU Nepali-English Code-Switched (MIT) — this is the NB14 corpus,
   already trained on (10,000 train + 300 held out).

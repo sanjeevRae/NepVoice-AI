@@ -35,7 +35,7 @@ text out), POST /respond (kbContext-only), POST /synthesize (text in,
 | vocab.json | Kaggle epoch-18 training output | assets/asr/ |
 | lm.arpa | Kaggle NB17 final output | assets/asr/ |
 | pawp onnx/ pairs + progress npz, config.yaml | HF Firoj112/pawp-tts-1.5m @ dfe0fd6f | assets/pawp/ (onnx/ inside) |
-| Qwen3-0.6B-Q4_K_M.gguf (~0.4 GB) | HF Qwen/Qwen3-0.6B-GGUF | assets/brain/ |
+| Qwen3-0.6B-Q8_0.gguf (~0.64 GB) | HF Qwen/Qwen3-0.6B-GGUF (official repo ships Q8_0 only) | assets/brain/ |
 
 Kaggle outputs are pulled through a Kaggle notebook that writes them to a
 public HF dataset repo (or via the Kaggle API with account credentials on
@@ -47,7 +47,7 @@ ONNX data sidecar ~181 MB, lm.arpa ~12 MB, best_cer 0.06773992404058726.
     git clone --depth 1 https://github.com/ggml-org/llama.cpp /opt/llama.cpp
     cd /opt/llama.cpp && cmake -B build -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF \
       && cmake --build build -j 2 --target llama-server
-    ./build/bin/llama-server -m /opt/nepvoice/assets/brain/Qwen3-0.6B-Q4_K_M.gguf \
+    ./build/bin/llama-server -m /opt/nepvoice/assets/brain/Qwen3-0.6B-Q8_0.gguf \
       --host 127.0.0.1 --port 8090 -t 2 -c 4096 --reasoning-budget 0
 
 --reasoning-budget 0 keeps Qwen3 from emitting think blocks (the /respond

@@ -25,3 +25,5 @@ assets/
 
 # vendored upstream packages (fetched fresh at pinned revisions, not tracked)
 vendor/
+
+.venv-bench/

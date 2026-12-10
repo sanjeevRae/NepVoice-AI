@@ -1,0 +1,16 @@
+{
+  "test": "swar_f5_cpu_feasibility",
+  "date": "2026-12-10",
+  "machine": "Muse VM, 1.5 shared vCPU (bench pinned to 2 torch threads), 6 GB RAM",
+  "model": "Aarjan/swar podvoices_ema.pt (F5-TTS Base), chars input, author's clone.py path",
+  "env": "torch 2.8.0+cpu, torchaudio 2.8.0+cpu, f5-tts 1.1.22 (same combo as the Kaggle GPU runs)",
+  "ref": "voice-samples/sarita-ref-25s.wav + MMS ref_text (332 chars)",
+  "gen_text": "नमस्ते, तपाईंलाई कस्तो छ? म तपाईंको सहायक हुँ।",
+  "nfe_step": 32,
+  "model_load_s": 10.9,
+  "audio_s": 1.49,
+  "wall_s": 646.3,
+  "rtf": 432.86,
+  "output": "samples-out/clone/clone_cpu_bench.wav",
+  "verdict": "FAIL for live use. ~433x slower than real time on this VM; a 2-vCPU VPS might gain 2-3x, step cuts at most 4x - the gap is two orders of magnitude. Route 1 (direct F5/Swar on CPU) is closed. Route 2 (PAWP + voice conversion) is the remaining CPU path to Sarita's voice."
+}

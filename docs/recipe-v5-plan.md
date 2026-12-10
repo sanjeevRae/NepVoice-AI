@@ -44,3 +44,39 @@ FLEURS WER 69.80%, code-switch WER 51.1% (beam+LM), RTF 0.027.
 
 - Kaggle GPU quota across the three working accounts; Saturday 05:45 NPT
   weekly reset. Data prep is CPU work and starts immediately.
+
+## Addendum 2026-12-10 — Meena's sourced list, vetted
+
+Meena supplied a researched dataset list (via his AI tools). Vetting
+against the commercial-safe licence rule:
+
+**Already in use**
+- KU Nepali-English Code-Switched (MIT) — this is the NB14 corpus,
+  already trained on (10,000 train + 300 held out).
+- OpenSLR SLR54 (CC BY-SA 4.0) — the v4 main Nepali corpus.
+- FLEURS Nepali — CC BY 4.0 verified 2026-12-10; train split prepping
+  in NB26.
+- Common Voice Nepali (CC0) — already planned.
+
+**Accepted, new**
+- NepTel v0.2 (31.5 min, real Nepali support calls, human-reviewed
+  transcripts) — EVALUATION ONLY per its documentation. Becomes our
+  real-telephone test set. Never trained on.
+- Open Yap 1K public sample (8.92 h, CC BY 4.0) — English conversational
+  training. App-recorded dual channel, not true PSTN; still useful.
+- DataHive English Conversations sample (5 h, CC BY 4.0) — same role.
+
+**Rejected (licence)**
+- Nepali-CS ASR lectures (CC BY-NC 4.0), UniData (NC-ND),
+  ASR-ETeleCSC (CC BY-NC-ND), AxonData samples (NC) — non-commercial
+  terms bar product training.
+- Fisher / CALLHOME / Switchboard — LDC paid licence; not held.
+
+**Verify before any use**
+- Nepali-English Podcasts (15.45 h) — licence unstated.
+- Nepali-English Technical Interviews (639 clips, Apache 2.0 metadata)
+  and Nepali ASR Community Data — small; verify cards and provenance.
+- AppTek Call-Center Dialogues (CC BY-SA 4.0 metadata, role-played,
+  128.6 h claimed) — verify the claim and the licence on the card.
+- InfoBay Nepali Call Center (229,645 h claimed) — vendor claim,
+  unverified; no action without proof and terms.

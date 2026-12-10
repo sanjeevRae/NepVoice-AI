@@ -34,11 +34,19 @@ FLEURS WER 69.80%, code-switch WER 51.1% (beam+LM), RTF 0.027.
 
 ## Training approach
 
-- FRESH from-scratch run (Meena's decision 2026-12-10: no fine-tuning;
-  v5 is a new original, trained from zero on the combined old + new mix
-  with the proven v4 recipe and the same 45.2M light architecture).
-  Costs days of GPU across the three accounts; quota resets Saturday
-  05:45 NPT. V4 stays untouched and ships on 2026-12-18 regardless.
+- CONTINUE TRAINING the current v4 (Meena's final decision 2026-12-10,
+  after weighing fresh-vs-continue: "improve my current v4 without
+  using other models"). Start from epoch-18 best.pt at a reduced
+  learning rate on the combined old + new mix. Sunna's weights only
+  ever come from Sunna.
+- NO OTHER MODELS anywhere in the improvement: no teacher pseudo-labels
+  (the SraVaani stage is CANCELLED). Unlabeled audio (podcasts, Meena's
+  clips) is labeled by Sunna ITSELF (self-training): greedy decode vs
+  beam+LM decode must agree closely or the clip is dropped. Any exact
+  text Meena supplies for his recordings overrides self-labels.
+- V4's epoch-18 checkpoint stays preserved; the improved model ships
+  only if it beats v4 on the same gates. 2026-12-18 hosting ships v4
+  regardless.
 - Same eval gates as v4: NB21 suite, NB17 beam/LM, NB12 phone, features
   golden check after any service change.
 

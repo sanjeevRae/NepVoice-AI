@@ -34,9 +34,11 @@ FLEURS WER 69.80%, code-switch WER 51.1% (beam+LM), RTF 0.027.
 
 ## Training approach
 
-- Continue from the v4 epoch-18 `best.pt` at a reduced learning rate on
-  the combined old + new mix (cheaper than a fresh run, keeps proven
-  behaviour). Fall back to a fresh v5 recipe only if fine-tuning stalls.
+- FRESH from-scratch run (Meena's decision 2026-12-10: no fine-tuning;
+  v5 is a new original, trained from zero on the combined old + new mix
+  with the proven v4 recipe and the same 45.2M light architecture).
+  Costs days of GPU across the three accounts; quota resets Saturday
+  05:45 NPT. V4 stays untouched and ships on 2026-12-18 regardless.
 - Same eval gates as v4: NB21 suite, NB17 beam/LM, NB12 phone, features
   golden check after any service change.
 

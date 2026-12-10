@@ -94,3 +94,11 @@ class TestHTTP(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ThinkStripTests(unittest.TestCase):
+    def test_strips_reasoning(self):
+        from src.service.brain import _strip_think
+        self.assertEqual(_strip_think('reasoning </think>\n\nजवाफ।'), 'जवाफ।')
+        self.assertEqual(_strip_think('<think>all of it'), '')
+        self.assertEqual(_strip_think('plain answer'), 'plain answer')

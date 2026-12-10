@@ -24,6 +24,17 @@ SYSTEM = (
 )
 
 
+def _strip_think(out: str) -> str:
+    """Qwen3 emits reasoning text (sometimes without the opening tag) before
+    the answer. Only the text after the last </think> is the reply; if the
+    output was cut off mid-reasoning there is no usable reply."""
+    if '</think>' in out:
+        return out.rsplit('</think>', 1)[-1].strip()
+    if '<think>' in out:
+        return ''
+    return out
+
+
 def _sentences(text: str):
     parts = re.split(r'(?<=[.!?।])\s+', text.strip())
     return [p.strip() for p in parts if p.strip()]
@@ -63,7 +74,7 @@ class Responder:
             with urllib.request.urlopen(req, timeout=20) as r:
                 data = json.loads(r.read().decode('utf-8'))
             out = data['choices'][0]['message']['content'].strip()
-            return out or None
+            return _strip_think(out) or None
         except Exception:
             return None
 

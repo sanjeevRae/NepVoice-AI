@@ -22,7 +22,11 @@ State (2026-12-09):
 - /synthesize: PAWP-TTS neural path DONE (own NumPy runner over the pinned HF
   graphs @ dfe0fd6f: encoder_dur -> progress length regulation -> frame
   decoder -> iSTFT; both language graph pairs smoke-tested, RTF ~0.03).
-  Assets live in assets/pawp (gitignored). Text -> phoneme frontend is the
-  remaining piece (see state file 2026-12-09 night: upstream-package decision
-  pending with Meena).
-- Tests: `python3 -m pytest tests/` - 30 passed (2026-12-09).
+  Assets live in assets/pawp (gitignored). Text -> phoneme frontend WIRED
+  2026-12-10: the author's package (Firojpaudel/PAWP_TTS @ 4c61307e, Apache
+  2.0, approved by Meena) is vendored under vendor/pawp (gitignored) and
+  reached via a bridge subprocess (src/service/pawp_bridge.py); GOLD_300
+  acceptance 300/300 through the bridge. Host dependency: espeak-ng /
+  libespeak-ng for out-of-lexicon English words (Nepali + common English
+  words work without it). Listening test (adoption gate) still owed - Meena's ears.
+- Tests: `python3 -m pytest tests/` - 34 passed (2026-12-10).

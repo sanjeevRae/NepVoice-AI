@@ -1,0 +1,25 @@
+{
+  "model": "Sunna v5 (continue v4, 6 epochs, best.pt step 19170, sha256_16 bc8384e8f66d9860)",
+  "checkpoint_source": "kaggle sanjeeeeprai/notebook73e680ce1d output ckpt/best.pt",
+  "val_ne_cer": 0.0665, "val_en_cer": 0.0866,
+  "v4_val_ne_cer": 0.0677, "v4_val_en_cer": 0.0856,
+  "nb21_eval_suite": {
+    "notebook": "sanjeeeeprai/21-eval-suite V2, 528.1s",
+    "fleurs_ne_test": {"cer": 0.1286, "wer": 0.4180, "n": 300, "v4_cer": 0.2974, "v4_wer": 0.6980},
+    "ne_test_seen_text": {"cer": 0.0599, "wer": 0.2479, "n": 703, "v4_cer": 0.0622, "v4_wer": 0.2523},
+    "ne_test_unseen_text": {"cer": 0.0820, "wer": 0.3372, "n": 297, "v4_cer": 0.0851, "v4_wer": 0.3314},
+    "concat_singles_cer": 0.0597, "concat_joined_x3_cer": 0.0710
+  },
+  "nb17_beam_cs_eval": {
+    "notebook": "sanjeeeeprai/17-beam-cs-eval V2, 2634.6s",
+    "ne_greedy": {"cer": 0.0664, "wer": 0.2665},
+    "ne_beam_a0.6_b1.5": {"cer": 0.0553, "wer": 0.1996, "v4_cer": 0.0557, "v4_wer": 0.2020},
+    "en_greedy": {"cer": 0.0921, "wer": 0.2844},
+    "en_beam_a0.6_b1.5": {"cer": 0.0793, "wer": 0.2170, "v4_cer": 0.0789, "v4_wer": 0.2188},
+    "cs_greedy": {"cer": 0.2152, "wer": 0.5244, "v4_cer": 0.2382},
+    "cs_beam_a0.6_b1.5": {"cer": 0.2159, "wer": 0.4803, "v4_cer": 0.2312, "v4_wer": 0.5110},
+    "cs_beam_grid_best_cer": {"a": 0.3, "b": 1.5, "cer": 0.2069, "wer": 0.4846},
+    "note": "shipped a=0.6 b=1.5 beam CER regresses vs greedy on CS (0.2159 vs 0.2152) but WER improves; grid a=0.3 better on CS CER"
+  },
+  "nb12_phone_eval": {"notebook": "sanjeeeeprai/12-phone-evalc4e79dada3 V2", "status": "queued at report time"}
+}

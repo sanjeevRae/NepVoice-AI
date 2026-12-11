@@ -1,0 +1,21 @@
+{
+  "model": "Sunna v5 (best.pt step 19170, sha256_16 bc8384e8f66d9860)",
+  "job": "NB08 ONNX export on v5 best checkpoint (sanjeeeeprai/08-phase-d-onnx Version 2, GPU T4 x2, Successfully ran in 172.1s)",
+  "date": "2026-12-11",
+  "checkpoint_line": "checkpoint: /kaggle/input/notebooks/sanjeeeeprai/notebook73e680ce1d/ckpt/best.pt | vocab: 127",
+  "loaded_line": "loaded step 19170 epoch 5",
+  "params_line": "params: 45.2M",
+  "results": {
+    "fp32": {"rtf": 0.022, "cer": 0.096, "n": 200, "graph_mb": 1.83, "sidecar_mb": 180.9},
+    "int8": {"rtf": 0.068, "cer": 0.097, "n": 200, "mb": 47.29}
+  },
+  "verbatim": [
+    "fp32 MB: 1.8 | int8 MB: 47.3",
+    "FP32 ONNX | RTF: 0.022 | CER: 0.096 | n = 200",
+    "INT8 ONNX | RTF: 0.068 | CER: 0.097 | n = 200",
+    "GATE RTF < 0.5 -> PASS",
+    "GATE INT8 faster than FP32 -> FAIL",
+    "GATE INT8 CER within 5% relative of FP32 -> PASS"
+  ],
+  "note": "FP32 ONNX ships (faster than INT8 on CPU, same pattern as v4: RTF 0.022 vs v4 0.027; bench CER 0.096 vs v4 0.1058 on same 200 NE test rows, greedy sanity bench). FP32 pair asr_fp32.onnx + asr_fp32.onnx.data deploy together; INT8 is size fallback only. Artifacts in sanjeeeeprai/08-phase-d-onnx V2 output (230.02 MB). Non-fatal torch guard error lines mid-log; run completed successfully."
+}

@@ -1,0 +1,50 @@
+{
+  "model": "Sunna post-v5 round endpoint (final.pt step 20118, sanjeeeeprai/notebook9ccaf8987a)",
+  "nb21_eval_suite": {
+    "notebook": "sanjeeeeprai/notebook77cd49fb04 V1, 691.5s, CPU",
+    "checkpoint": "/kaggle/input/notebooks/sanjeeeeprai/notebook9ccaf8987a/ckpt/final.pt",
+    "fleurs_ne_test": {
+      "cer": 0.1248,
+      "wer": 0.4026,
+      "ratio": 0.99,
+      "n": 300,
+      "v5_cer": 0.1286,
+      "v5_wer": 0.418
+    },
+    "ne_test_seen_text": {
+      "cer": 0.0591,
+      "wer": 0.2465,
+      "ratio": 0.99,
+      "n": 703,
+      "v5_cer": 0.0599,
+      "v5_wer": 0.2479
+    },
+    "ne_test_unseen_text": {
+      "cer": 0.0825,
+      "wer": 0.3188,
+      "ratio": 0.99,
+      "n": 297,
+      "v5_cer": 0.082,
+      "v5_wer": 0.3372
+    },
+    "concat_singles": {
+      "cer": 0.0561,
+      "wer": 0.2357,
+      "n": 90,
+      "v5_cer": 0.0597
+    },
+    "concat_joined_x3": {
+      "cer": 0.0611,
+      "wer": 0.27,
+      "n": 30,
+      "v5_cer": 0.071
+    },
+    "nonspeech": "3/5 produced text (white_noise 's', sine_440 'w', noise_bursts ' b'; silence clean)",
+    "note": "EVAL SUITE DONE readout keys did not match notebook code format; treated unverified. Scored lines above matched code format exactly."
+  },
+  "nb17_beam_cs_eval": {
+    "notebook": "sanjeeeeprai/17-beam-cs-eval93df191cf5 V2, CPU, running at 2026-12-12 07:24 NPT"
+  },
+  "nb12_phone_eval": "pending after NB17",
+  "verdict_so_far": "NB21 endpoint beats v5 on FLEURS CER/WER, seen-text, unseen WER, concat singles/joined; unseen CER slightly worse (0.0825 vs 0.0820); non-speech 3/5. Ship decision waits for NB17 beam + NB12 phone."
+}

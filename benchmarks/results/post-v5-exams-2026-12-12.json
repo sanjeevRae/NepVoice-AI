@@ -43,8 +43,86 @@
     "note": "EVAL SUITE DONE readout keys did not match notebook code format; treated unverified. Scored lines above matched code format exactly."
   },
   "nb17_beam_cs_eval": {
-    "notebook": "sanjeeeeprai/17-beam-cs-eval93df191cf5 V2, CPU, running at 2026-12-12 07:24 NPT"
+    "notebook": "sanjeeeeprai/17-beam-cs-eval93df191cf5 V2, 2936.4s, CPU",
+    "checkpoint": "/kaggle/input/notebooks/sanjeeeeprai/notebook9ccaf8987a/ckpt/final.pt",
+    "ne_greedy": {
+      "cer": 0.0675,
+      "wer": 0.2624,
+      "v5_cer": 0.0664,
+      "v5_wer": 0.2665
+    },
+    "en_greedy": {
+      "cer": 0.0927,
+      "wer": 0.29,
+      "v5_cer": 0.0921,
+      "v5_wer": 0.2844
+    },
+    "cs_greedy": {
+      "cer": 0.212,
+      "wer": 0.5185,
+      "v5_cer": 0.2152,
+      "v5_wer": 0.5244
+    },
+    "ne_beam_a0.6_b1.5": {
+      "cer": 0.0554,
+      "wer": 0.1999,
+      "v5_cer": 0.0553,
+      "v5_wer": 0.1996
+    },
+    "en_beam_a0.6_b1.5": {
+      "cer": 0.0803,
+      "wer": 0.2219,
+      "v5_cer": 0.0793,
+      "v5_wer": 0.217
+    },
+    "cs_beam_a0.6_b1.5": {
+      "cer": 0.2106,
+      "wer": 0.475,
+      "v5_cer": 0.2159,
+      "v5_wer": 0.4803
+    },
+    "cs_beam_grid": {
+      "0.0/0.0": [
+        0.212,
+        0.5185
+      ],
+      "0.3/0.5": [
+        0.2113,
+        0.4902
+      ],
+      "0.3/1.0": [
+        0.2113,
+        0.4798
+      ],
+      "0.6/0.5": [
+        0.2116,
+        0.4887
+      ],
+      "0.6/1.0": [
+        0.2109,
+        0.4774
+      ],
+      "0.9/1.0": [
+        0.2109,
+        0.4708
+      ],
+      "0.9/1.5": [
+        0.2114,
+        0.468
+      ],
+      "1.2/2.0": [
+        0.2124,
+        0.4659
+      ]
+    },
+    "corpus_lines": 454095,
+    "note": "All anchors and result lines matched notebook code formats verbatim. CS beam beats v5 on CER and WER; NE beam essentially tied with v5 (WER 0.1999 vs 0.1996); EN beam slightly worse than v5. Grid WER keeps improving to a=1.2 b=2.0 (0.4659) at CER cost."
   },
-  "nb12_phone_eval": "pending after NB17",
-  "verdict_so_far": "NB21 endpoint beats v5 on FLEURS CER/WER, seen-text, unseen WER, concat singles/joined; unseen CER slightly worse (0.0825 vs 0.0820); non-speech 3/5. Ship decision waits for NB17 beam + NB12 phone."
+  "nb12_phone_eval": {
+    "notebook": "sanjeeeeprai/notebook55898b108f V1, CPU, launched 2026-12-12 08:15:01 NPT, running at launch check",
+    "checkpoint": "/kaggle/input/notebooks/sanjeeeeprai/notebook9ccaf8987a/ckpt/final.pt",
+    "v5_ne_tele_cer": 0.0751,
+    "v5_en_tele_cer": 0.0897
+  },
+  "verdict_so_far": "NB21 endpoint beats v5 on FLEURS CER/WER, seen-text, unseen WER, concat singles/joined; unseen CER slightly worse (0.0825 vs 0.0820); non-speech 3/5. NB17 CS beam beats v5 (CER 0.2106 vs 0.2159, WER 0.4750 vs 0.4803); NE beam tied (WER 0.1999 vs 0.1996); EN beam slightly worse. Ship decision waits for NB12 phone."
 }

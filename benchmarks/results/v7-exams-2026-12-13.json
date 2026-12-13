@@ -74,7 +74,6 @@
   "note": "All anchors and result lines verbatim, identical on re-read after reload. FLEURS formal Nepali WER 0.3848 beats v6 0.4026. Unseen-text WER worse than v6 (0.3314 vs 0.3188).",
   "notebook": "sanjeebrae/notebook134df286c0 V1, 693.1s, CPU"
  },
- "pending": "NB12 phone exam on same best.pt, one launch per run. Then full v7 vs v6 verdict.",
  "v7_training": {
   "epochs": 6,
   "final_epoch_notebook": "sanjeebrae/notebook1278f49963 V1, 6079.2s, GPU T4 x2",
@@ -93,5 +92,55 @@
    0.0667
   ],
   "note": "Best NE CER 0.0664 came at epoch 4 of 6 (log label ep3) and beats v6 gate 0.0665. No best.pt in final epoch output; best.pt lives in notebook40316e34d0 output."
- }
+ },
+ "nb12_phone_eval": {
+  "notebook": "sanjeebrae/notebook56d9f711cc V1, 463.5s, CPU, Internet ON, Output 645 B, scriptVersionId 382029826",
+  "checkpoint": "/kaggle/input/notebooks/sanjeebrae/notebook40316e34d0/ckpt/best.pt",
+  "inputs": [
+   "sudeepshresth/01-dataset-preparation-committed",
+   "sudeepshresth/06-librispeech-persistence",
+   "sanjeebrae/notebook40316e34d0"
+  ],
+  "verbatim": [
+   "NE test rows: 7853 -> eval 300 | EN val rows: 2703 -> eval 300",
+   "loaded step 15336 epoch 3 | saved best NE CER 0.0663794569468851",
+   "[NE clean] CER 0.0669 | WER 0.2573 | pred/ref len ratio 0.99",
+   "[NE tele] CER 0.0754 | WER 0.2754 | pred/ref len ratio 0.99",
+   "[EN clean] CER 0.0801 | WER 0.2613 | pred/ref len ratio 0.99",
+   "[EN tele] CER 0.0859 | WER 0.2762 | pred/ref len ratio 0.98",
+   "GATE NE: telephone CER delta +0.0086 (bar: <= +0.0500) -> PASS",
+   "GATE EN: telephone CER delta +0.0057 (bar: <= +0.0500) -> PASS"
+  ],
+  "ne_clean": {
+   "cer": 0.0669,
+   "wer": 0.2573,
+   "v6_cer": 0.0654
+  },
+  "ne_tele": {
+   "cer": 0.0754,
+   "wer": 0.2754,
+   "v6_cer": 0.0726,
+   "v6_wer": 0.2788
+  },
+  "en_clean": {
+   "cer": 0.0801,
+   "wer": 0.2613,
+   "v6_cer": 0.0815
+  },
+  "en_tele": {
+   "cer": 0.0859,
+   "wer": 0.2762,
+   "v6_cer": 0.0889,
+   "v6_wer": 0.2805
+  },
+  "ne_tele_delta": 0.0086,
+  "en_tele_delta": 0.0057,
+  "gate_ne": "PASS",
+  "gate_en": "PASS",
+  "n_ne": 300,
+  "n_en": 300,
+  "seconds": 417.6,
+  "note": "First readout invented-format (NE test rows 1042, elapsed_s key, EN clean 0.0469) discarded; forced re-read twice identical, matched code formats (seconds/NE_tele_delta/EN_tele_delta keys) and anchors (7853 rows, vocab 127, step 15336). NE telephone CER worse than v6, EN telephone better; both gates pass."
+ },
+ "verdict": "v7 best.pt (step 15336) is new best overall vs v6: FLEURS formal Nepali WER 0.3848 vs 0.4026, NE beam WER 0.1941 vs 0.1999, CS beam WER 0.4706 vs 0.4750, NE val CER 0.0664 vs 0.0665, EN tele CER 0.0859 vs 0.0889, non-speech 2/5 vs 3/5. Worse: unseen-text WER 0.3314 vs 0.3188, NE tele CER 0.0754 vs 0.0726, EN beam WER 0.2238 vs 0.2219. Ship v7 as best; keep v6 as phone-NE fallback. Hosting still deferred."
 }

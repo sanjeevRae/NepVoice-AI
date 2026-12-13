@@ -160,5 +160,28 @@
    "RETUNE VERDICT: winners [] vs shipped a=0.6 b=1.5 NE WER 0.1941 CS WER 0.4706"
   ],
   "verdict": "No grid setting beat shipped on both NE and CS WER. Higher alpha improves NE WER but worsens CS WER. Shipped a=0.6 b=1.5 stays."
+ },
+ "nb38_digit_eval": {
+  "notebook": "sanjeebrae/notebook0f74f85fc2 V1, 571.9s, CPU, scriptVersionId 382065867",
+  "checkpoint": "/kaggle/input/notebooks/sanjeebrae/notebook40316e34d0/ckpt/best.pt",
+  "inputs": [
+   "sudeepshresth/01-dataset-preparation-committed",
+   "sudeepshresth/06-librispeech-persistence",
+   "sanjeebrae/notebook40316e34d0"
+  ],
+  "verbatim": [
+   "loaded step 15336 epoch 3 | saved best NE CER 0.0663794569468851",
+   "NE digit rows in full set: 451 of 7853",
+   "[NE digit] n=300 CER 0.0994 | WER 0.2903 | digit exact 221/300 = 0.7367 | digit CER 0.1169",
+   "[NE numword] n=200 CER 0.0601 | WER 0.1970",
+   "[NE control] n=200 CER 0.0545 | WER 0.2608",
+   "EN digit rows in full set: 0 of 2703",
+   "[EN digit] no rows",
+   "[EN numword] n=200 CER 0.0834 | WER 0.2715",
+   "[EN control] n=200 CER 0.0861 | WER 0.2677"
+  ],
+  "ne_digit_exact_rate": 0.7367,
+  "ne_digit_cer": 0.1169,
+  "note": "First readout was invented-format (digit exact 0.8967, no pipes/count) and discarded; forced re-read matched code formats exactly. Digit rows are much harder than control rows (NE CER 0.0994 vs 0.0545); only 221/300 rows have every digit right. EN val has zero digit rows, so English digit accuracy is unmeasured by this set. Number-word rows are near control level in both languages."
  }
 }

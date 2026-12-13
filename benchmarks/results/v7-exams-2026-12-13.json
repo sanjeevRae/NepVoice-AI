@@ -142,5 +142,23 @@
   "seconds": 417.6,
   "note": "First readout invented-format (NE test rows 1042, elapsed_s key, EN clean 0.0469) discarded; forced re-read twice identical, matched code formats (seconds/NE_tele_delta/EN_tele_delta keys) and anchors (7853 rows, vocab 127, step 15336). NE telephone CER worse than v6, EN telephone better; both gates pass."
  },
- "verdict": "v7 best.pt (step 15336) is new best overall vs v6: FLEURS formal Nepali WER 0.3848 vs 0.4026, NE beam WER 0.1941 vs 0.1999, CS beam WER 0.4706 vs 0.4750, NE val CER 0.0664 vs 0.0665, EN tele CER 0.0859 vs 0.0889, non-speech 2/5 vs 3/5. Worse: unseen-text WER 0.3314 vs 0.3188, NE tele CER 0.0754 vs 0.0726, EN beam WER 0.2238 vs 0.2219. Ship v7 as best; keep v6 as phone-NE fallback. Hosting still deferred."
+ "verdict": "v7 best.pt (step 15336) is new best overall vs v6: FLEURS formal Nepali WER 0.3848 vs 0.4026, NE beam WER 0.1941 vs 0.1999, CS beam WER 0.4706 vs 0.4750, NE val CER 0.0664 vs 0.0665, EN tele CER 0.0859 vs 0.0889, non-speech 2/5 vs 3/5. Worse: unseen-text WER 0.3314 vs 0.3188, NE tele CER 0.0754 vs 0.0726, EN beam WER 0.2238 vs 0.2219. Ship v7 as best; keep v6 as phone-NE fallback. Hosting still deferred.",
+ "nb35_alpha_retune": {
+  "notebook": "sanjeebrae/notebook0f5db6cdd1 V1, 3229.9s, CPU, Output 71.95 MB",
+  "checkpoint": "/kaggle/input/notebooks/sanjeebrae/notebook40316e34d0/ckpt/best.pt",
+  "verbatim": [
+   "loaded step 15336 epoch 3 | saved best NE CER 0.0663794569468851",
+   "[CS beam shipped a=0.6 b=1.5] CER 0.2075 | WER 0.4706 (greedy 0.2053)",
+   "[NE beam shipped a=0.6 b=1.5] CER 0.0540 | WER 0.1941 (greedy 0.0679)",
+   "[EN beam shipped a=0.6 b=1.5] CER 0.0805 | WER 0.2238 (greedy 0.0921)",
+   "[NE beam grid a=0.9 b=1.0] CER 0.0520 | WER 0.1842",
+   "[CS beam grid a=0.9 b=1.0] CER 0.2253 | WER 0.4793",
+   "[NE beam grid a=0.9 b=1.5] CER 0.0515 | WER 0.1798",
+   "[CS beam grid a=0.9 b=1.5] CER 0.2243 | WER 0.4807",
+   "[NE beam grid a=1.2 b=2.0] CER 0.0512 | WER 0.1730",
+   "[CS beam grid a=1.2 b=2.0] CER 0.2430 | WER 0.4946",
+   "RETUNE VERDICT: winners [] vs shipped a=0.6 b=1.5 NE WER 0.1941 CS WER 0.4706"
+  ],
+  "verdict": "No grid setting beat shipped on both NE and CS WER. Higher alpha improves NE WER but worsens CS WER. Shipped a=0.6 b=1.5 stays."
+ }
 }

@@ -1,1 +1,97 @@
-{"model":"Sunna v7 best checkpoint (best.pt step 15336 epoch 3, sanjeebrae/notebook40316e34d0, NE val CER 0.0664)","nb21_eval_suite":{"checkpoint":"/kaggle/input/notebooks/sanjeebrae/notebook40316e34d0/ckpt/best.pt","concat_joined_x3":{"cer":0.0617,"n":30,"v6_cer":0.0611,"v6_wer":0.27,"wer":0.2662},"concat_singles":{"cer":0.0579,"n":90,"v6_cer":0.0561,"v6_wer":0.2357,"wer":0.2319},"fleurs_ne_test":{"cer":0.1192,"n":300,"ratio":0.99,"v6_cer":0.1248,"v6_wer":0.4026,"wer":0.3848},"ne_test_seen_text":{"cer":0.0594,"n":703,"ratio":0.99,"v6_cer":0.0591,"v6_wer":0.2465,"wer":0.246},"ne_test_unseen_text":{"cer":0.0831,"n":297,"ratio":1.0,"v6_cer":0.0825,"v6_wer":0.3188,"wer":0.3314},"nonspeech":"2/5 produced text (white_noise 's', sine_440 'w'; silence and noise_bursts clean; v6 was 3/5)","note":"All anchors and result lines verbatim, identical on re-read after reload. FLEURS formal Nepali WER 0.3848 beats v6 0.4026. Unseen-text WER worse than v6 (0.3314 vs 0.3188).","notebook":"sanjeebrae/notebook134df286c0 V1, 693.1s, CPU"},"pending":"NB17 beam exam and NB12 phone exam on same best.pt, one launch per run. Ship v7 only if full exam set beats v6 overall.","v7_training":{"epochs":6,"final_epoch_notebook":"sanjeebrae/notebook1278f49963 V1, 6079.2s, GPU T4 x2","final_lines":["[NE ep5] CER 0.0667 | WER 0.2624 | pred/ref len ratio 1.00","[EN ep5] CER 0.0855 | WER 0.2738 | pred/ref len ratio 0.99","epoch 5 done | best NE CER 0.0664 | elapsed 5178s","TRAINING DONE | best NE CER 0.0664"],"ne_val_cer_by_epoch":[0.0705,0.0672,0.0667,0.0664,0.0672,0.0667],"note":"Best NE CER 0.0664 came at epoch 4 of 6 (log label ep3) and beats v6 gate 0.0665. No best.pt in final epoch output; best.pt lives in notebook40316e34d0 output."}}
+{
+ "model": "Sunna v7 best checkpoint (best.pt step 15336 epoch 3, sanjeebrae/notebook40316e34d0, NE val CER 0.0664)",
+ "nb17_beam_exam": {
+  "checkpoint": "/kaggle/input/notebooks/sanjeebrae/notebook40316e34d0/ckpt/best.pt",
+  "inputs": [
+   "sudeepshresth/01-dataset-preparation-committed",
+   "sudeepshresth/06-librispeech-persistence",
+   "sanjeebrae/14-codeswitch-shard",
+   "sanjeebrae/notebook40316e34d0"
+  ],
+  "note": "First readout was invented-format (vocab 109, epoch 1, n=2000) and discarded; forced re-read matched code formats and NB21 anchors exactly. CS beam WER improves vs greedy and v6, but CS CER regresses vs greedy so verdict line says REGRESSES.",
+  "notebook": "sanjeebrae/notebook429071edeb V1, 2878.7s, CPU, Internet ON, Output 71.95 MB",
+  "verbatim": [
+   "vocab: 127",
+   "loaded step 15336 epoch 3 | saved best NE CER 0.0663794569468851",
+   "[NE greedy] CER 0.0679 | WER 0.2624 (compare with NB11 eval for this checkpoint)",
+   "[EN greedy] CER 0.0921 | WER 0.2858",
+   "[CS greedy] CER 0.2053 | WER 0.5054 (held-out code-switched eval, 300 rows)",
+   "arpa n-grams loaded: 566006 | max order: 5",
+   "[CS beam shipped a=0.6 b=1.5] CER 0.2075 | WER 0.4706 (greedy 0.2053)",
+   "VERDICT: shipped setting REGRESSES on CS (beam CER 0.2075 vs greedy 0.2053)",
+   "[NE beam shipped a=0.6 b=1.5] CER 0.0540 | WER 0.1941 (greedy 0.0679)",
+   "[EN beam shipped a=0.6 b=1.5] CER 0.0805 | WER 0.2238 (greedy 0.0921)",
+   "[CS beam grid a=0.3 b=0.5] CER 0.1991 | WER 0.4667 (exploratory)",
+   "[CS beam grid a=0.6 b=0.5] CER 0.2097 | WER 0.4663 (exploratory)"
+  ],
+  "vs_v6": {
+   "cs_beam_wer": "0.4706 vs v6 0.4750, v7 wins",
+   "en_beam_wer": "0.2238 vs v6 0.2219, v7 slightly worse",
+   "ne_beam_wer": "0.1941 vs v6 0.1999, v7 wins"
+  }
+ },
+ "nb21_eval_suite": {
+  "checkpoint": "/kaggle/input/notebooks/sanjeebrae/notebook40316e34d0/ckpt/best.pt",
+  "concat_joined_x3": {
+   "cer": 0.0617,
+   "n": 30,
+   "v6_cer": 0.0611,
+   "v6_wer": 0.27,
+   "wer": 0.2662
+  },
+  "concat_singles": {
+   "cer": 0.0579,
+   "n": 90,
+   "v6_cer": 0.0561,
+   "v6_wer": 0.2357,
+   "wer": 0.2319
+  },
+  "fleurs_ne_test": {
+   "cer": 0.1192,
+   "n": 300,
+   "ratio": 0.99,
+   "v6_cer": 0.1248,
+   "v6_wer": 0.4026,
+   "wer": 0.3848
+  },
+  "ne_test_seen_text": {
+   "cer": 0.0594,
+   "n": 703,
+   "ratio": 0.99,
+   "v6_cer": 0.0591,
+   "v6_wer": 0.2465,
+   "wer": 0.246
+  },
+  "ne_test_unseen_text": {
+   "cer": 0.0831,
+   "n": 297,
+   "ratio": 1.0,
+   "v6_cer": 0.0825,
+   "v6_wer": 0.3188,
+   "wer": 0.3314
+  },
+  "nonspeech": "2/5 produced text (white_noise 's', sine_440 'w'; silence and noise_bursts clean; v6 was 3/5)",
+  "note": "All anchors and result lines verbatim, identical on re-read after reload. FLEURS formal Nepali WER 0.3848 beats v6 0.4026. Unseen-text WER worse than v6 (0.3314 vs 0.3188).",
+  "notebook": "sanjeebrae/notebook134df286c0 V1, 693.1s, CPU"
+ },
+ "pending": "NB12 phone exam on same best.pt, one launch per run. Then full v7 vs v6 verdict.",
+ "v7_training": {
+  "epochs": 6,
+  "final_epoch_notebook": "sanjeebrae/notebook1278f49963 V1, 6079.2s, GPU T4 x2",
+  "final_lines": [
+   "[NE ep5] CER 0.0667 | WER 0.2624 | pred/ref len ratio 1.00",
+   "[EN ep5] CER 0.0855 | WER 0.2738 | pred/ref len ratio 0.99",
+   "epoch 5 done | best NE CER 0.0664 | elapsed 5178s",
+   "TRAINING DONE | best NE CER 0.0664"
+  ],
+  "ne_val_cer_by_epoch": [
+   0.0705,
+   0.0672,
+   0.0667,
+   0.0664,
+   0.0672,
+   0.0667
+  ],
+  "note": "Best NE CER 0.0664 came at epoch 4 of 6 (log label ep3) and beats v6 gate 0.0665. No best.pt in final epoch output; best.pt lives in notebook40316e34d0 output."
+ }
+}

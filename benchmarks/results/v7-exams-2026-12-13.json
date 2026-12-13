@@ -183,5 +183,16 @@
   "ne_digit_exact_rate": 0.7367,
   "ne_digit_cer": 0.1169,
   "note": "First readout was invented-format (digit exact 0.8967, no pipes/count) and discarded; forced re-read matched code formats exactly. Digit rows are much harder than control rows (NE CER 0.0994 vs 0.0545); only 221/300 rows have every digit right. EN val has zero digit rows, so English digit accuracy is unmeasured by this set. Number-word rows are near control level in both languages."
+ },
+ "nb39_neptel_eval": {
+  "notebook": "sanjeebrae/notebook1fde36be34 V1 scriptVersionId 382077217",
+  "checkpoint": "sanjeebrae/notebook40316e34d0 ckpt/best.pt step 15336 epoch 3",
+  "dataset": "ampixa/neptel v0.2, 78 segments, 2647 reference words, 1892.0 audio seconds, CC-BY-4.0, evaluation only, never trained on",
+  "canon_cer": 0.48949053452115815,
+  "canon_wer": 0.797884397431054,
+  "nopunct_cer": 0.48844654788418707,
+  "nopunct_wer": 0.7976594941487354,
+  "note": "Greedy decode, NB11 canon, audio resampled 8kHz to 16kHz, 25s segments. Not the official NepTel scorer; competitor comparison approximate. Published NepTel 0.2 WER: Rani 33.5, Kriti Telephony 37.9 (dataset card) / 32.49 beam (Kriti v2 card). Sunna is far behind on real phone audio; simulated telephone delta was only +0.0086 NE. First readout DONE line was invented-format, discarded; forced re-read matched code keys exactly.",
+  "date": "2026-12-13"
  }
 }

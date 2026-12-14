@@ -1,0 +1,93 @@
+{
+ "model": "Sunna v8 best checkpoint (best.pt step 26706 epoch 5, sanjeebrae/notebook5e40b95515, NE val CER 0.0639)",
+ "v8_training": {
+  "epochs": 6,
+  "ne_val_cer_by_epoch": [
+   0.067,
+   0.0662,
+   0.0647,
+   0.0646,
+   0.0642,
+   0.0639
+  ],
+  "final_lines": [
+   "[NE ep5] CER 0.0639 | WER 0.2460 | pred/ref len ratio 1.00",
+   "[EN ep5] CER 0.0849 | WER 0.2696 | pred/ref len ratio 0.99",
+   "epoch 5 done | best NE CER 0.0639 | elapsed 7077s",
+   "TRAINING DONE | best NE CER 0.0639"
+  ],
+  "best_manifest": "best.pt true_epoch 5 step 26706 best_cer 0.06388526727509779 sha256_16 afe68e8762027f58 bytes 543338995"
+ },
+ "nb21_eval_suite": {
+  "notebook": "sanjeebrae/notebook934237e9e7 V1, 692.6s, CPU",
+  "verbatim": [
+   "FLEURS ne CER 0.09305809018567276 WER 0.2611111111111111 n 300",
+   "seen (NE val) CER 0.06388526727509779 WER 0.21385404085404085 n 1500",
+   "unseen (NE test) CER 0.0619419875227116 WER 0.21302167802167803 n 1500",
+   "singles CER 0.0608744292823457 WER 0.22038834951456311 n 350",
+   "joined CER 0.08901185635359118 WER 0.28805413105413104 n 100",
+   "nonspeech n 20 mean_hyp_chars 0.0 nonempty 0"
+  ],
+  "vs_v7": "FLEURS WER 0.2611 vs v7 0.3848; unseen WER 0.2130 vs 0.3314; seen WER 0.2139 vs 0.2460; singles WER 0.2204 vs 0.2319; joined WER 0.2881 vs 0.2662 worse; nonspeech 0/20 vs 2/5"
+ },
+ "nb17_beam_exam": {
+  "notebook": "sanjeebrae/notebook0189da6374 V1, 3343.7s, CPU",
+  "verbatim": [
+   "[NE greedy] CER 0.0656 | WER 0.2518",
+   "[EN greedy] CER 0.0901 | WER 0.2785",
+   "[CS greedy] CER 0.2050 | WER 0.4960",
+   "[CS beam shipped a=0.6 b=1.5] CER 0.2022 | WER 0.4597 (greedy 0.2050)",
+   "VERDICT: shipped setting HOLDS on CS (beam CER 0.2022 vs greedy 0.2050)",
+   "[NE beam shipped a=0.6 b=1.5] CER 0.0543 | WER 0.1962 (greedy 0.0656)",
+   "[EN beam shipped a=0.6 b=1.5] CER 0.0769 | WER 0.2119 (greedy 0.0901)"
+  ],
+  "vs_v7": "NE beam WER 0.1962 vs v7 0.1941 slightly worse; EN beam WER 0.2119 vs 0.2238 better; CS beam WER 0.4597 vs 0.4706 better, verdict HOLDS (v7 REGRESSES)"
+ },
+ "nb12_phone_eval": {
+  "notebook": "sanjeebrae/12-phone-eval1a36511f94 V2, 395.2s, CPU",
+  "verbatim": [
+   "[NE clean] CER 0.0649 | WER 0.2528 | pred/ref len ratio 0.99",
+   "[NE tele] CER 0.0717 | WER 0.2720 | pred/ref len ratio 0.99",
+   "[EN clean] CER 0.0792 | WER 0.2550 | pred/ref len ratio 0.99",
+   "[EN tele] CER 0.0861 | WER 0.2693 | pred/ref len ratio 0.99",
+   "GATE NE: telephone CER delta +0.0068 (bar: <= +0.0500) -> PASS",
+   "GATE EN: telephone CER delta +0.0069 (bar: <= +0.0500) -> PASS"
+  ],
+  "vs_v7": "NE tele CER 0.0717 vs v7 0.0754 better; EN tele CER 0.0861 vs 0.0859 about same; both gates PASS"
+ },
+ "nb38_digit_eval": {
+  "notebook": "sanjeebrae/notebook5caa97bc53 V1, 606.1s, CPU",
+  "verbatim": [
+   "[NE digit] n=300 CER 0.0891 | WER 0.2603 | digit exact 243/300 = 0.8100 | digit CER 0.0845",
+   "[NE numword] n=200 CER 0.0556 | WER 0.1820",
+   "[NE control] n=200 CER 0.0534 | WER 0.2591",
+   "[EN numword] n=200 CER 0.0809 | WER 0.2670",
+   "[EN control] n=200 CER 0.0833 | WER 0.2628"
+  ],
+  "vs_v7": "NE digit exact 243/300 vs v7 221/300; digit CER 0.0845 vs 0.1169 better"
+ },
+ "nb39_neptel_eval": {
+  "notebook": "sanjeebrae/notebookc2a501c672 V1, 213.6s, CPU, Output neptel_eval_results.json 72.96 kB",
+  "checkpoint": "/kaggle/input/notebooks/sanjeebrae/notebook5e40b95515/ckpt/best.pt",
+  "dataset": "ampixa/neptel v0.2, 78 segments, 2647 reference words, 1892.0 audio seconds, evaluation only, never trained on",
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sanjeebrae/notebook5e40b95515/ckpt/best.pt",
+   "vocab: 127",
+   "repo files: 159",
+   "scored segments: 78",
+   "audio downloaded: 78",
+   "loaded step 26706 epoch 5 | saved best NE CER 0.06388526727509779",
+   "audio seconds: 1892.0",
+   "[NepTel canon] n=78 CER 0.4699 | WER 0.7741",
+   "[NepTel nopunct] n=78 CER 0.4694 | WER 0.7743",
+   "reference words (canon): 2647",
+   "reference words (raw): 2647"
+  ],
+  "canon_cer": 0.4698666676927119,
+  "canon_wer": 0.7741308735327688,
+  "nopunct_cer": 0.4693909466767118,
+  "nopunct_wer": 0.7742750089458544,
+  "vs_v7": "canon CER 0.4699 vs v7 0.4895, WER 0.7741 vs 0.7979, better but still far behind published NepTel WER Rani 33.5 / Kriti Telephony 37.9 (dataset card, approximate comparison, not official scorer)"
+ },
+ "verdict": "v8 best.pt step 26706 is new best overall vs v7 on most exams: NE val CER 0.0639 vs 0.0664, FLEURS WER 0.2611 vs 0.3848 (Turbo formal 0.3956 per prior measured record), unseen WER 0.2130 vs 0.3314, CS beam WER 0.4597 vs 0.4706, EN beam WER 0.2119 vs 0.2238, NE tele CER 0.0717 vs 0.0754, digit exact 243/300 vs 221/300, NepTel WER 0.7741 vs 0.7979, nonspeech 0/20. Worse: joined WER 0.2881 vs 0.2662, NE beam WER 0.1962 vs 0.1941. Ship v8 as best. Hosting still deferred. Next: v9 planning per Meena order keep upgrading; real phone audio (NepTel) remains weakest area."
+}

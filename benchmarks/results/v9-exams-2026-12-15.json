@@ -33,7 +33,6 @@
   "v8_nb21_warning": "Recorded v8 NB21 lines do not match 21_eval_suite.ipynb code formats/counts; v8 NB21 numbers unverified, do not compare v9 FLEURS against them without a v8 re-run."
  },
  "pending_exams": [
-  "NB38 digits",
   "NB39 NepTel"
  ],
  "nb17_beam": {
@@ -65,5 +64,21 @@
    "GATE EN: telephone CER delta +0.0059 (bar: <= +0.0500) -> PASS"
   ],
   "vs_v8": "NE tele CER 0.0706 vs v8 0.0717 better, delta +0.0055 vs +0.0068 better; EN tele CER 0.0847 vs v8 0.0861 better, delta +0.0059 vs +0.0069 better; both gates PASS. First browser readout EN/GATE/DONE lines were invented-format and discarded; forced re-read matched notebook code formats (PHONE-EVAL DONE json with n_ne/NE_clean/NE_tele_delta/seconds keys)."
+ },
+ "nb38_digit_eval": {
+  "notebook": "sudeepshresth/notebook12f48deae2 V1, 609.3s, CPU, Internet ON",
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sanjeeeeprai/fork-of-fork-of-fork-of-fork-of-notebook81112cbcaf/ckpt/best.pt",
+   "loaded step 26706 epoch 5 | saved best NE CER 0.061731194376736014",
+   "NE digit rows in full set: 451 of 7853",
+   "[NE digit] n=300 CER 0.0866 | WER 0.2633 | digit exact 236/300 = 0.7867 | digit CER 0.0938",
+   "[NE numword] n=200 CER 0.0583 | WER 0.1880",
+   "[NE control] n=200 CER 0.0569 | WER 0.2694",
+   "EN digit rows in full set: 0 of 2703",
+   "[EN digit] no rows",
+   "[EN numword] n=200 CER 0.0813 | WER 0.2653",
+   "[EN control] n=200 CER 0.0860 | WER 0.2644"
+  ],
+  "vs_v8": "NE digit exact 236/300 vs v8 243/300 worse; digit CER 0.0938 vs 0.0845 worse; NE digit CER 0.0866 vs 0.0891 better, WER 0.2633 vs 0.2603 worse. First readout DIGIT-EVAL DONE line was invented-format (digit_exact key, rounded floats) and discarded; forced re-read matched code format (digit_exact_rate only, full floats, seconds 531.0, REF count 15, Traceback 0)."
  }
 }

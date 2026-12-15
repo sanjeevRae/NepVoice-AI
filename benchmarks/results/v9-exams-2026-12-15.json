@@ -100,5 +100,32 @@
   "canon_wer": 0.7623724971666037,
   "vs_v8": "canon CER 0.4600 vs v8 0.4699 better, WER 0.7624 vs v8 0.7741 better; still far behind published NepTel WER Rani 33.5 / Kriti Telephony 37.9 (approximate, not official scorer). First readout gave full-float canon lines and audio seconds 77.5, discarded; forced re-read matched code formats (4-decimal lines, audio seconds 1892.0, DONE seconds 77.5)."
  },
- "verdict": "v9 exam set complete. v9 wins vs v8: NE val CER 0.0617 vs 0.0639, CS beam CER 0.1898 vs 0.2022, NE tele CER 0.0706 vs 0.0717, EN tele CER 0.0847 vs 0.0861, NepTel WER 0.7624 vs 0.7741. v9 loses vs v8: NE beam CER 0.0617 vs 0.0543 and WER 0.2406 vs 0.1962, CS beam WER 0.4671 vs 0.4597, EN beam WER 0.2558 vs 0.2119, digit exact 236/300 vs 243/300. Mixed verdict: v9 greedy/phone/real-call better, v8 beam-LM and digit better. Ship decision is Meena's. Real phone audio remains weakest area."
+ "nb35_alpha_retune": {
+  "notebook": "sudeepshresth/35-alpha-retune V2 scriptVersionId 383362189, Successfully ran in 3466.2s, CPU Accelerator None, Internet ON, Output 71.95 MB",
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sanjeeeeprai/fork-of-fork-of-fork-of-fork-of-notebook81112cbcaf/ckpt/best.pt",
+   "loaded step 26706 epoch 5 | saved best NE CER 0.061731194376736014",
+   "[NE greedy] CER 0.0637 | WER 0.2532 (compare with NB11 eval for this checkpoint)",
+   "[EN greedy] CER 0.0915 | WER 0.2843",
+   "[CS greedy] CER 0.2041 | WER 0.4949 (held-out code-switched eval, 300 rows)",
+   "[CS beam shipped a=0.6 b=1.5] CER 0.2039 | WER 0.4592 (greedy 0.2041)",
+   "VERDICT: shipped setting HOLDS on CS (beam CER 0.2039 vs greedy 0.2041)",
+   "[NE beam shipped a=0.6 b=1.5] CER 0.0502 | WER 0.1778 (greedy 0.0637)",
+   "[EN beam shipped a=0.6 b=1.5] CER 0.0788 | WER 0.2164 (greedy 0.0915)",
+   "[NE beam grid a=0.9 b=1.0] CER 0.0493 | WER 0.1702",
+   "[EN beam grid a=0.9 b=1.0] CER 0.0799 | WER 0.2122",
+   "[CS beam grid a=0.9 b=1.0] CER 0.2165 | WER 0.4699",
+   "[NE beam grid a=0.9 b=1.5] CER 0.0492 | WER 0.1699",
+   "[EN beam grid a=0.9 b=1.5] CER 0.0799 | WER 0.2132",
+   "[CS beam grid a=0.9 b=1.5] CER 0.2158 | WER 0.4722",
+   "[NE beam grid a=1.2 b=2.0] CER 0.0488 | WER 0.1662",
+   "[EN beam grid a=1.2 b=2.0] CER 0.0824 | WER 0.2143",
+   "[CS beam grid a=1.2 b=2.0] CER 0.2305 | WER 0.4867",
+   "RETUNE VERDICT: winners [] vs shipped a=0.6 b=1.5 NE WER 0.1778 CS WER 0.4592"
+  ],
+  "adopted": false,
+  "vs_shipped": "No grid setting wins both: higher alpha improves NE WER (0.1778 to 0.1662 at a=1.2 b=2.0) but worsens CS WER (0.4592 to 0.4867). Shipped a=0.6 b=1.5 stays.",
+  "readout_warning": "First completion readout invented greedy/EN/grid values and was discarded; exact-string re-read above matches code formats, corrected NB17 anchors, and full-precision ALPHA RETUNE DONE JSON."
+ },
+ "verdict": "v9 exam set complete, beam numbers corrected 2026-12-16 (see nb17_beam). v9 wins vs v8: NE val CER 0.0617 vs 0.0639, NE beam CER 0.0502 vs 0.0543 and WER 0.1778 vs 0.1962, CS beam WER 0.4592 vs 0.4597, NE tele CER 0.0706 vs 0.0717, EN tele CER 0.0847 vs 0.0861, NepTel WER 0.7624 vs 0.7741. v9 loses vs v8: CS beam CER 0.2039 vs 0.2022, EN beam WER 0.2164 vs 0.2119, digit exact 236/300 vs 243/300. NB35 alpha retune: winners [], shipped a=0.6 b=1.5 stays. Ship/next-round decision is Meena's. Real phone audio remains weakest area."
 }

@@ -33,9 +33,24 @@
   "v8_nb21_warning": "Recorded v8 NB21 lines do not match 21_eval_suite.ipynb code formats/counts; v8 NB21 numbers unverified, do not compare v9 FLEURS against them without a v8 re-run."
  },
  "pending_exams": [
-  "NB17 beam",
   "NB12 phone",
   "NB38 digits",
   "NB39 NepTel"
- ]
+ ],
+ "nb17_beam": {
+  "notebook": "sudeepshresth/notebook2ffdf14af8 V1, 3380.5s, CPU, Internet ON",
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sanjeeeeprai/fork-of-fork-of-fork-of-fork-of-notebook81112cbcaf/ckpt/best.pt",
+   "loaded step 26706 epoch 5 | saved best NE CER 0.061731194376736014",
+   "[NE greedy] CER 0.0637 | WER 0.2532 (compare with NB11 eval for this checkpoint)",
+   "[EN greedy] CER 0.0915 | WER 0.2843",
+   "[CS greedy] CER 0.2041 | WER 0.4949 (held-out code-switched eval, 300 rows)",
+   "[CS beam shipped a=0.6 b=1.5] CER 0.1898 | WER 0.4671 (greedy 0.2041)",
+   "VERDICT: shipped setting HELPS on CS (beam CER 0.1898 vs greedy 0.2041)",
+   "[NE beam shipped a=0.6 b=1.5] CER 0.0617 | WER 0.2406 (greedy 0.0637)",
+   "[EN beam shipped a=0.6 b=1.5] CER 0.0832 | WER 0.2558 (greedy 0.0915)",
+   "[CS beam grid a=0.3 b=0.5] CER 0.1844 | WER 0.4529 (exploratory)"
+  ],
+  "vs_v8": "NE beam CER 0.0617 vs v8 0.0543 worse, WER 0.2406 vs 0.1962 worse; CS beam CER 0.1898 vs 0.2022 better, WER 0.4671 vs 0.4597 worse; EN beam WER 0.2558 vs 0.2119 worse. LM gain on NE much smaller for v9 (greedy 0.0637 to beam 0.0617) than v8 (0.0656 to 0.0543). Grid best CS a=0.3 b=0.5 CER 0.1844 WER 0.4529 exploratory only, not adopted."
+ }
 }

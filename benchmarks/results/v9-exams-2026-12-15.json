@@ -1,0 +1,41 @@
+{
+ "model": "Sunna v9 best checkpoint (best.pt step 26706 epoch 5, sanjeeeeprai/fork-of-fork-of-fork-of-fork-of-notebook81112cbcaf, NE val CER 0.0617)",
+ "v9_training": {
+  "rounds": 6,
+  "ne_val_cer_by_round": [
+   0.0658,
+   0.0645,
+   0.0626,
+   0.0629,
+   0.0622,
+   0.0617
+  ],
+  "final_lines": [
+   "[NE ep5] CER 0.0617 | WER 0.2419 | pred/ref len ratio 1.00",
+   "[EN ep5] CER 0.0858 | WER 0.2729 | pred/ref len ratio 0.99",
+   "epoch 5 done | best NE CER 0.0617 | elapsed 7316s",
+   "TRAINING DONE | best NE CER 0.0617"
+  ],
+  "best_manifest": "best.pt true_epoch 5 step 26706 best_cer 0.061731194376736014 sha256_16 7a96923733124cae bytes 543338995"
+ },
+ "nb21_eval_suite": {
+  "notebook": "sudeepshresth/21-eval-suite V2, 732.1s, CPU",
+  "verbatim": [
+   "[FLEURS-ne test] CER 0.1147 | WER 0.3771 | pred/ref len ratio 0.99 | n 300",
+   "[NE test seen-text] CER 0.0571 | WER 0.2393 | pred/ref len ratio 1.00 | n 703",
+   "[NE test unseen-text] CER 0.0803 | WER 0.3096 | pred/ref len ratio 0.99 | n 297",
+   "[concat-source singles] CER 0.0561 | WER 0.2357 | pred/ref len ratio 0.99 | n 90",
+   "[concat joined x3] CER 0.0576 | WER 0.2548 | pred/ref len ratio 1.00 | n 30",
+   "LENGTH GAP: joined CER 0.0576 vs singles CER 0.0561",
+   "non-speech: 3/5 produced text"
+  ],
+  "vs_v7": "FLEURS 0.1147/0.3771 vs v7 0.1192/0.3848 win; seen 0.0571/0.2393 vs 0.0594/0.2460 win; unseen 0.0803/0.3096 vs 0.0831/0.3314 win; singles CER win WER slightly worse; joined win; nonspeech 3/5 vs 2/5 worse",
+  "v8_nb21_warning": "Recorded v8 NB21 lines do not match 21_eval_suite.ipynb code formats/counts; v8 NB21 numbers unverified, do not compare v9 FLEURS against them without a v8 re-run."
+ },
+ "pending_exams": [
+  "NB17 beam",
+  "NB12 phone",
+  "NB38 digits",
+  "NB39 NepTel"
+ ]
+}

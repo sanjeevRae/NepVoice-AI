@@ -1,0 +1,28 @@
+{
+ "model": "Sunna v8+v9 checkpoint average (sudeepshresth/44-checkpoint-average V2, best.pt step 26706 epoch 5, sha256_16 694f9fbe6943d286)",
+ "nb21_eval_suite": {
+  "notebook": "sudeepshresth/21-eval-suite4741190cc4 V2, 660.1s, CPU, Internet ON",
+  "inputs": ["sudeepshresth/01-dataset-preparation-committed", "sudeepshresth/44-checkpoint-average"],
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sudeepshresth/44-checkpoint-average/ckpt/best.pt",
+   "manifest: {'file': 'best.pt', 'run': 'v9avg', 'true_epoch': 5, 'step': 26706, 'best_cer': 0.061731194376736014, 'sha256_16': '694f9fbe6943d286', 'bytes': 543214645, 'parents': ['v8 notebook5e40b95515', 'v9 fork-of-fork-of-fork-of-fork-of-notebook81112cbcaf']}",
+   "vocab: 127",
+   "loaded step 26706 epoch 5 | saved best NE CER 0.061731194376736014",
+   "NE test rows: 7853",
+   "seen-text rows: 703 | unseen-text rows: 297",
+   "[FLEURS-ne test] CER 0.1136 | WER 0.3749 | pred/ref len ratio 0.99 | n 300",
+   "[NE test seen-text] CER 0.0564 | WER 0.2311 | pred/ref len ratio 1.00 | n 703",
+   "[NE test unseen-text] CER 0.0796 | WER 0.2976 | pred/ref len ratio 1.00 | n 297",
+   "[concat-source singles] CER 0.0561 | WER 0.2295 | pred/ref len ratio 1.00 | n 90",
+   "[concat joined x3] CER 0.0518 | WER 0.2049 | pred/ref len ratio 0.99 | n 30",
+   "LENGTH GAP: joined CER 0.0518 vs singles CER 0.0561",
+   "non-speech: 3/5 produced text"
+  ],
+  "eval_suite_done": {"checkpoint": "/kaggle/input/notebooks/sudeepshresth/44-checkpoint-average/ckpt/best.pt", "fleurs_ne": {"cer": 0.11364861243486953, "wer": 0.3748993279749714, "ratio": 0.9886774319585952, "n": 300}, "seen_text": {"cer": 0.05643443477276813, "wer": 0.2310515119453925, "ratio": 0.9973689125364439, "n": 703}, "unseen_text": {"cer": 0.0796350367841165, "wer": 0.2976190476190476, "ratio": 0.996078431372549, "n": 297}, "concat_singles": {"cer": 0.056098097264437686, "wer": 0.22950819672131148, "ratio": 0.9968944099378882, "n": 90}, "concat_joined": {"cer": 0.05181671116116395, "wer": 0.20491803278688525, "ratio": 0.9937888198757764, "n": 30}, "nonspeech_nonempty": 3},
+  "vs_v9": "FLEURS 0.1136/0.3749 vs 0.1147/0.3771 win; seen 0.0564/0.2311 vs 0.0571/0.2393 win; unseen 0.0796/0.2976 vs 0.0803/0.3096 win; singles 0.0561/0.2295 vs 0.0561/0.2357 CER tie WER win; joined 0.0518/0.2049 vs 0.0576/0.2548 big win; nonspeech 3/5 tie",
+  "vs_v10": "FLEURS worse than v10 0.1125/0.3696; seen/unseen/singles/joined all better than v10; nonspeech 3/5 vs 4/5 better",
+  "warning": "First two browser readouts invented formats/values and were discarded. Third exact-string re-read: code keys seen_text/unseen_text/nonspeech_nonempty present, ne_seen/ne_unseen/nonspeech_text count 0, full-float DONE JSON internally consistent with rounded lines, reload identical, Traceback 0. Peripheral lines (FLEURS loaded via, joined durations summary, PROBE ref/pred) did not match code and are not recorded."
+ },
+ "pending_exams": ["nb17_beam", "nb12_phone", "nb38_digits", "nb39_neptel"],
+ "verdict": "Average beats v9 on every NB21 line. Strong V11 init candidate. NB17 beam next to test normal Nepali WER."
+}

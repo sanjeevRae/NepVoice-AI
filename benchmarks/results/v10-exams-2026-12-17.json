@@ -2,7 +2,14 @@
  "model": "Sunna v10 best checkpoint (best.pt step 28115 epoch 4, sudeepshresth/fork-of-fork-of-fork-of-fork-of-42-v10-train, NE val CER 0.06099427470098067)",
  "v10_training": {
   "rounds": 6,
-  "ne_val_cer_by_round": [0.0616, 0.0617, 0.0627, 0.0624, 0.0610, 0.0615],
+  "ne_val_cer_by_round": [
+   0.0616,
+   0.0617,
+   0.0627,
+   0.0624,
+   0.061,
+   0.0615
+  ],
   "round6_final_lines": [
    "[NE ep5] CER 0.0615 | WER 0.2392 | pred/ref len ratio 1.00",
    "[EN ep5] CER 0.0846 | WER 0.2688 | pred/ref len ratio 0.99",
@@ -27,5 +34,58 @@
   ],
   "vs_v9": "FLEURS 0.1125/0.3696 vs 0.1147/0.3771 win; seen CER equal 0.0571 WER 0.2320 vs 0.2393 win; unseen 0.0816/0.3188 vs 0.0803/0.3096 worse; singles 0.0579/0.2510 vs 0.0561/0.2357 worse; joined 0.0565/0.2510 vs 0.0576/0.2548 win; nonspeech 4/5 vs 3/5 worse"
  },
- "pending_exams": ["nb17_beam", "nb12_phone_eval", "nb38_digit_eval", "nb39_neptel_eval"]
+ "pending_exams": [
+  "nb12_phone_eval",
+  "nb38_digit_eval",
+  "nb39_neptel_eval"
+ ],
+ "nb17_beam_cs_eval": {
+  "notebook": "sudeepshresth/notebook6d22ff752a V1, 3060.6s, CPU",
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sudeepshresth/fork-of-fork-of-fork-of-fork-of-42-v10-train/ckpt/best.pt",
+   "loaded step 28115 epoch 4 | saved best NE CER 0.06099427470098067",
+   "[NE greedy] CER 0.0619 | WER 0.2395  (compare with NB11 eval for this checkpoint)",
+   "[EN greedy] CER 0.0916 | WER 0.2818",
+   "[CS greedy] CER 0.1999 | WER 0.4821  (held-out code-switched eval, 300 rows)",
+   "[CS beam shipped a=0.6 b=1.5] CER 0.2015 | WER 0.4561 (greedy 0.1999)",
+   "VERDICT: shipped setting REGRESSES on CS (beam CER 0.2015 vs greedy 0.1999)",
+   "[NE beam shipped a=0.6 b=1.5] CER 0.0519 | WER 0.1839 (greedy 0.0619)",
+   "[EN beam shipped a=0.6 b=1.5] CER 0.0803 | WER 0.2208 (greedy 0.0916)"
+  ],
+  "cs_grid_exploratory": {
+   "0.3/0.5": [
+    0.1952,
+    0.4479
+   ],
+   "0.3/1.0": [
+    0.194,
+    0.45
+   ],
+   "0.3/1.5": [
+    0.1959,
+    0.4532
+   ],
+   "0.6/0.5": [
+    0.1945,
+    0.4424
+   ],
+   "0.6/1.0": [
+    0.1933,
+    0.4468
+   ],
+   "1.0/0.5": [
+    0.1958,
+    0.4453
+   ],
+   "1.0/1.0": [
+    0.1957,
+    0.4504
+   ],
+   "1.0/1.5": [
+    0.2001,
+    0.4552
+   ]
+  },
+  "vs_v9": "NE beam 0.0519/0.1839 vs 0.0502/0.1778 worse; EN beam 0.0803/0.2208 vs 0.0788/0.2164 worse; CS shipped 0.2015/0.4561 vs 0.2039/0.4592 better, but REGRESSES vs own CS greedy CER 0.1999"
+ }
 }

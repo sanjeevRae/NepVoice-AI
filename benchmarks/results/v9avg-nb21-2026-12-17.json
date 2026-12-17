@@ -60,7 +60,6 @@
   "warning": "First two browser readouts invented formats/values and were discarded. Third exact-string re-read: code keys seen_text/unseen_text/nonspeech_nonempty present, ne_seen/ne_unseen/nonspeech_text count 0, full-float DONE JSON internally consistent with rounded lines, reload identical, Traceback 0. Peripheral lines (FLEURS loaded via, joined durations summary, PROBE ref/pred) did not match code and are not recorded."
  },
  "pending_exams": [
-  "nb38_digits",
   "nb39_neptel"
  ],
  "verdict": "Average beats v9 on NB21, CS beam and EN beam, but NE beam WER 0.1805 is slightly worse than v9 0.1778 and behind Turbo 0.1476. Still strong V11 init candidate. Remaining avg exams phone/digits/NepTel, then V11 design.",
@@ -212,5 +211,65 @@
   },
   "vs_v9": "NE clean 0.0638 vs 0.0651 win, NE tele 0.0695 vs 0.0706 win, delta +0.0057 vs +0.0055 slightly worse; EN clean 0.0749 vs 0.0788 win, EN tele 0.0828 vs 0.0847 win, delta +0.0079 vs +0.0059 worse. Both gates PASS.",
   "vs_v10": "NE clean 0.0638 vs 0.0647 win, NE tele 0.0695 vs 0.0674 worse, delta +0.0057 vs +0.0027 worse; EN clean/tele both win vs 0.0800/0.0868."
+ },
+ "nb38_digits": {
+  "notebook": "sudeepshresth/38-digit-eval V2, 566.2s, CPU, Internet ON",
+  "inputs": [
+   "sudeepshresth/01-dataset-preparation-committed",
+   "sudeepshresth/06-librispeech-persistence",
+   "sudeepshresth/44-checkpoint-average"
+  ],
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sudeepshresth/44-checkpoint-average/ckpt/best.pt",
+   "manifest: {'file': 'best.pt', 'bytes': 543214645, 'run': 'v9avg', 'true_epoch': 5, 'step': 26706, 'best_cer': 0.061731194376736014, 'sha256_16': '694f9fbe6943d286', 'parents': ['v8 notebook5e40b95515', 'v9 fork-of-fork-of-fork-of-fork-of-notebook81112cbcaf']}",
+   "vocab: 127",
+   "NE test rows: 7853 | EN val rows: 2703",
+   "loaded step 26706 epoch 5 | saved best NE CER 0.061731194376736014",
+   "NE digit rows in full set: 451 of 7853",
+   "[NE digit] n=300 CER 0.0851 | WER 0.2462 | digit exact 238/300 = 0.7933 | digit CER 0.0903",
+   "[NE numword] n=200 CER 0.0539 | WER 0.1744",
+   "[NE control] n=200 CER 0.0564 | WER 0.2729",
+   "EN digit rows in full set: 0 of 2703",
+   "[EN digit] no rows",
+   "[EN numword] n=200 CER 0.0783 | WER 0.2599",
+   "[EN control] n=200 CER 0.0812 | WER 0.2538"
+  ],
+  "digit_eval_done": {
+   "checkpoint": "/kaggle/input/notebooks/sudeepshresth/44-checkpoint-average/ckpt/best.pt",
+   "NE_digit_rows_total": 451,
+   "NE_digit": {
+    "n": 300,
+    "cer": 0.08507494194637956,
+    "wer": 0.24624624624624625,
+    "digit_exact_rate": 0.7933333333333333,
+    "digit_cer": 0.09027777777777778
+   },
+   "NE_numword": {
+    "n": 200,
+    "cer": 0.053862089375554895,
+    "wer": 0.17443609022556392
+   },
+   "NE_control": {
+    "n": 200,
+    "cer": 0.05636070853462158,
+    "wer": 0.27288428324697755
+   },
+   "EN_digit_rows_total": 0,
+   "EN_numword": {
+    "n": 200,
+    "cer": 0.07829273829987352,
+    "wer": 0.25991341991341993
+   },
+   "EN_control": {
+    "n": 200,
+    "cer": 0.08119595485856661,
+    "wer": 0.2537966537966538
+   },
+   "seconds": 484.3
+  },
+  "vs_v9": "digit exact 238/300 vs 236/300 win; digit CER 0.0903 vs 0.0938 win; NE digit CER 0.0851 vs 0.0866 win, WER 0.2462 vs 0.2633 win",
+  "vs_v10": "digit exact 238/300 tie; digit CER 0.0903 vs 0.0880 worse; NE digit CER 0.0851 vs 0.0853 win, WER 0.2462 tie; numword/control CER and WER all win",
+  "vs_v8": "digit exact 238/300 vs 243/300, v8 still best on exact digits",
+  "warning": "First browser readout invented manifest sources key and DONE JSON keys (digit_exact, EN_digit null, no rows_total/seconds) and was discarded. Forced exact-string re-read: NE_digit_rows_total/EN_digit_rows_total/digit_exact_rate/seconds/parents/543214645 count 1 each, digit_exact key/sources/Traceback count 0, REF count 15, full floats round to printed lines, reload identical."
  }
 }

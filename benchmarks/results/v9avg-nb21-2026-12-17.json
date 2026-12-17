@@ -59,9 +59,7 @@
   "vs_v10": "FLEURS worse than v10 0.1125/0.3696; seen/unseen/singles/joined all better than v10; nonspeech 3/5 vs 4/5 better",
   "warning": "First two browser readouts invented formats/values and were discarded. Third exact-string re-read: code keys seen_text/unseen_text/nonspeech_nonempty present, ne_seen/ne_unseen/nonspeech_text count 0, full-float DONE JSON internally consistent with rounded lines, reload identical, Traceback 0. Peripheral lines (FLEURS loaded via, joined durations summary, PROBE ref/pred) did not match code and are not recorded."
  },
- "pending_exams": [
-  "nb39_neptel"
- ],
+ "pending_exams": [],
  "verdict": "Average beats v9 on NB21, CS beam and EN beam, but NE beam WER 0.1805 is slightly worse than v9 0.1778 and behind Turbo 0.1476. Still strong V11 init candidate. Remaining avg exams phone/digits/NepTel, then V11 design.",
  "nb17_beam": {
   "notebook": "sudeepshresth/notebook28dadd6f95 V1, 3173.9s, CPU Accelerator None, Internet ON",
@@ -271,5 +269,37 @@
   "vs_v10": "digit exact 238/300 tie; digit CER 0.0903 vs 0.0880 worse; NE digit CER 0.0851 vs 0.0853 win, WER 0.2462 tie; numword/control CER and WER all win",
   "vs_v8": "digit exact 238/300 vs 243/300, v8 still best on exact digits",
   "warning": "First browser readout invented manifest sources key and DONE JSON keys (digit_exact, EN_digit null, no rows_total/seconds) and was discarded. Forced exact-string re-read: NE_digit_rows_total/EN_digit_rows_total/digit_exact_rate/seconds/parents/543214645 count 1 each, digit_exact key/sources/Traceback count 0, REF count 15, full floats round to printed lines, reload identical."
+ },
+ "nb39_neptel": {
+  "notebook": "sudeepshresth/39-neptel-eval V2, 194.0s, CPU, Internet ON",
+  "inputs": [
+   "sudeepshresth/44-checkpoint-average"
+  ],
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sudeepshresth/44-checkpoint-average/ckpt/best.pt",
+   "vocab: 127",
+   "repo files: 159",
+   "scored segments: 78",
+   "reference words (raw): 2647",
+   "audio downloaded: 78",
+   "loaded step 26706 epoch 5 | saved best NE CER 0.061731194376736014",
+   "audio seconds: 1892.0",
+   "[NepTel canon] n=78 CER 0.4589 | WER 0.7631",
+   "[NepTel nopunct] n=78 CER 0.4580 | WER 0.7629",
+   "reference words (canon): 2647"
+  ],
+  "neptel_eval_done": {
+   "checkpoint": "/kaggle/input/notebooks/sudeepshresth/44-checkpoint-average/ckpt/best.pt",
+   "n": 78,
+   "canon_cer": 0.45886692650334077,
+   "canon_wer": 0.7631280695126559,
+   "nopunct_cer": 0.45803173719376394,
+   "nopunct_wer": 0.7629294073235183,
+   "ref_words_canon": 2647,
+   "seconds": 90.0
+  },
+  "vs_v9": "NepTel canon CER 0.4589 WER 0.7631 vs v9 0.4600/0.7624: CER win, WER tiny loss",
+  "vs_v10": "vs v10 0.4549/0.7469: worse both",
+  "warning": "Browser readout rendered manifest parents with colons (v8: / v9:); NB44 code and all prior verified reads have no colons, so manifest line not quoted here. Core lines exact-find verified, reload identical, Traceback 0, full floats round to printed lines."
  }
 }

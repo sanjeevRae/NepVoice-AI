@@ -34,9 +34,7 @@
   ],
   "vs_v9": "FLEURS 0.1125/0.3696 vs 0.1147/0.3771 win; seen CER equal 0.0571 WER 0.2320 vs 0.2393 win; unseen 0.0816/0.3188 vs 0.0803/0.3096 worse; singles 0.0579/0.2510 vs 0.0561/0.2357 worse; joined 0.0565/0.2510 vs 0.0576/0.2548 win; nonspeech 4/5 vs 3/5 worse"
  },
- "pending_exams": [
-  "nb39_neptel_eval"
- ],
+ "pending_exams": [],
  "nb17_beam_cs_eval": {
   "notebook": "sudeepshresth/notebook6d22ff752a V1, 3060.6s, CPU",
   "verbatim": [
@@ -124,5 +122,27 @@
   "seconds": 523.5,
   "vs_v9": "NE digit exact 238/300 vs 236/300 better; digit CER 0.0880 vs 0.0938 better; NE digit CER 0.0853 vs 0.0866 and WER 0.2462 vs 0.2633 better; NE numword 0.0565/0.1744 vs 0.0583/0.1880 better; NE control 0.0577/0.2815 vs 0.0569/0.2694 worse",
   "warning": "First readout invented merged vocab/EN rows line with EN test rows 2620; forced exact-string re-read gave vocab: 127 and NE test rows: 7853 | EN val rows: 2703 (2620 count 0, reload identical, REF count 15, Traceback 0). DIGIT-EVAL DONE full floats matched code format with digit_exact_rate and seconds 523.5."
- }
+ },
+ "nb39_neptel_eval": {
+  "notebook": "sudeepshresth/notebookf3c946decb V1, 158.3s, CPU, Internet ON",
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sudeepshresth/fork-of-fork-of-fork-of-fork-of-42-v10-train/ckpt/best.pt",
+   "manifest: {'file': 'last.pt', 'run': 'v10', 'true_epoch': 4, 'step': 28115, 'best_cer': 0.06099427470098067, 'sha256_16': 'f59d28d906d52998', 'bytes': 543338995}",
+   "vocab: 127",
+   "repo files: 159",
+   "references files: ['references.json', 'v0.2/references.json']",
+   "audio files: 155 ['audio/s02_seg_0000.wav', 'audio/s02_seg_0001.wav', 'audio/s02_seg_0002.wav']",
+   "scored segments: 78",
+   "reference words (raw): 2647",
+   "audio downloaded: 78",
+   "loaded step 28115 epoch 4 | saved best NE CER 0.06099427470098067",
+   "audio seconds: 1892.0",
+   "[NepTel canon] n=78 CER 0.4549 | WER 0.7469",
+   "[NepTel nopunct] n=78 CER 0.4544 | WER 0.7467",
+   "reference words (canon): 2647",
+   "NEPTEL-EVAL DONE {\"checkpoint\": \"/kaggle/input/notebooks/sudeepshresth/fork-of-fork-of-fork-of-fork-of-42-v10-train/ckpt/best.pt\", \"n\": 78, \"canon_cer\": 0.4548997772828508, \"canon_wer\": 0.7468832640725349, \"nopunct_cer\": 0.45441258351893093, \"nopunct_wer\": 0.7466968667421668, \"ref_words_canon\": 2647, \"seconds\": 96.5}"
+  ],
+  "vs_v9": "NepTel canon CER 0.4549 vs 0.4600 better; WER 0.7469 vs 0.7624 better; still weakest area"
+ },
+ "verdict": "V10 exam set complete. Adoption gate NOT met: NE beam WER 0.1839 vs v9 0.1778 worse and vs Whisper Turbo 0.1476 still behind. Wins vs v9: FLEURS, joined, CS shipped beam, NE phone, digits, NepTel. Losses vs v9: unseen, singles, nonspeech, NE/EN beam, EN phone. Decision for Meena: keep v9 as best overall or train further; do not adopt v10 as replacement on this evidence."
 }

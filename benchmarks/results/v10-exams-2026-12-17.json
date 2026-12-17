@@ -1,0 +1,31 @@
+{
+ "model": "Sunna v10 best checkpoint (best.pt step 28115 epoch 4, sudeepshresth/fork-of-fork-of-fork-of-fork-of-42-v10-train, NE val CER 0.06099427470098067)",
+ "v10_training": {
+  "rounds": 6,
+  "ne_val_cer_by_round": [0.0616, 0.0617, 0.0627, 0.0624, 0.0610, 0.0615],
+  "round6_final_lines": [
+   "[NE ep5] CER 0.0615 | WER 0.2392 | pred/ref len ratio 1.00",
+   "[EN ep5] CER 0.0846 | WER 0.2688 | pred/ref len ratio 0.99",
+   "epoch 5 done | best NE CER 0.06099427470098067 | elapsed 9345s",
+   "TRAINING DONE | best NE CER 0.06099427470098067"
+  ],
+  "best_manifest": "best.pt true_epoch 4 step 28115 best_cer 0.06099427470098067 sha256_16 476a32e007d07055 bytes 543338995",
+  "note": "Round 6 NE CER 0.0615 did not beat round 5 best; best checkpoint is round 5."
+ },
+ "nb21_eval_suite": {
+  "notebook": "sudeepshresth/notebookb029cba34f V1, 730.2s, CPU",
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sudeepshresth/fork-of-fork-of-fork-of-fork-of-42-v10-train/ckpt/best.pt",
+   "loaded step 28115 epoch 4 | saved best NE CER 0.06099427470098067",
+   "[FLEURS-ne test] CER 0.1125 | WER 0.3696 | pred/ref len ratio 0.99 | n 300",
+   "[NE test seen-text] CER 0.0571 | WER 0.2320 | pred/ref len ratio 0.99 | n 703",
+   "[NE test unseen-text] CER 0.0816 | WER 0.3188 | pred/ref len ratio 0.99 | n 297",
+   "[concat-source singles] CER 0.0579 | WER 0.2510 | pred/ref len ratio 0.99 | n 90",
+   "[concat joined x3] CER 0.0565 | WER 0.2510 | pred/ref len ratio 0.99 | n 30",
+   "LENGTH GAP: joined CER 0.0565 vs singles CER 0.0579",
+   "non-speech: 4/5 produced text"
+  ],
+  "vs_v9": "FLEURS 0.1125/0.3696 vs 0.1147/0.3771 win; seen CER equal 0.0571 WER 0.2320 vs 0.2393 win; unseen 0.0816/0.3188 vs 0.0803/0.3096 worse; singles 0.0579/0.2510 vs 0.0561/0.2357 worse; joined 0.0565/0.2510 vs 0.0576/0.2548 win; nonspeech 4/5 vs 3/5 worse"
+ },
+ "pending_exams": ["nb17_beam", "nb12_phone_eval", "nb38_digit_eval", "nb39_neptel_eval"]
+}

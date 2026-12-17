@@ -35,7 +35,6 @@
   "vs_v9": "FLEURS 0.1125/0.3696 vs 0.1147/0.3771 win; seen CER equal 0.0571 WER 0.2320 vs 0.2393 win; unseen 0.0816/0.3188 vs 0.0803/0.3096 worse; singles 0.0579/0.2510 vs 0.0561/0.2357 worse; joined 0.0565/0.2510 vs 0.0576/0.2548 win; nonspeech 4/5 vs 3/5 worse"
  },
  "pending_exams": [
-  "nb38_digit_eval",
   "nb39_neptel_eval"
  ],
  "nb17_beam_cs_eval": {
@@ -103,5 +102,27 @@
   ],
   "vs_v9": "NE tele CER 0.0674 vs 0.0706 better, delta +0.0027 vs +0.0055 better; EN tele CER 0.0868 vs 0.0847 worse, delta +0.0068 vs +0.0059 worse; both gates PASS",
   "warning": "First readout invented EN/GATE/PHONE-EVAL DONE values (EN clean 0.0390, delta_NE keys, no seconds) and was discarded; forced exact-string re-read matched notebook code (NE_tele_delta, EN_tele_delta, seconds 456.2, REF: count 3, Traceback 0), reload identical."
+ },
+ "nb38_digit_eval": {
+  "notebook": "sudeepshresth/notebook1b12127df9 V1, 606.2s, CPU, Internet ON",
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sudeepshresth/fork-of-fork-of-fork-of-fork-of-42-v10-train/ckpt/best.pt",
+   "vocab: 127",
+   "NE test rows: 7853 | EN val rows: 2703",
+   "loaded step 28115 epoch 4 | saved best NE CER 0.06099427470098067",
+   "NE digit rows in full set: 451 of 7853",
+   "[NE digit] n=300 CER 0.0853 | WER 0.2462 | digit exact 238/300 = 0.7933 | digit CER 0.0880",
+   "[NE numword] n=200 CER 0.0565 | WER 0.1744",
+   "[NE control] n=200 CER 0.0577 | WER 0.2815",
+   "EN digit rows in full set: 0 of 2703",
+   "[EN digit] no rows",
+   "[EN numword] n=200 CER 0.0820 | WER 0.2719",
+   "[EN control] n=200 CER 0.0849 | WER 0.2602"
+  ],
+  "digit_exact_rate": 0.7933333333333333,
+  "digit_cer": 0.08796296296296297,
+  "seconds": 523.5,
+  "vs_v9": "NE digit exact 238/300 vs 236/300 better; digit CER 0.0880 vs 0.0938 better; NE digit CER 0.0853 vs 0.0866 and WER 0.2462 vs 0.2633 better; NE numword 0.0565/0.1744 vs 0.0583/0.1880 better; NE control 0.0577/0.2815 vs 0.0569/0.2694 worse",
+  "warning": "First readout invented merged vocab/EN rows line with EN test rows 2620; forced exact-string re-read gave vocab: 127 and NE test rows: 7853 | EN val rows: 2703 (2620 count 0, reload identical, REF count 15, Traceback 0). DIGIT-EVAL DONE full floats matched code format with digit_exact_rate and seconds 523.5."
  }
 }

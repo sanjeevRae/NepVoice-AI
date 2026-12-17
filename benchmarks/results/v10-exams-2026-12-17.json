@@ -35,7 +35,6 @@
   "vs_v9": "FLEURS 0.1125/0.3696 vs 0.1147/0.3771 win; seen CER equal 0.0571 WER 0.2320 vs 0.2393 win; unseen 0.0816/0.3188 vs 0.0803/0.3096 worse; singles 0.0579/0.2510 vs 0.0561/0.2357 worse; joined 0.0565/0.2510 vs 0.0576/0.2548 win; nonspeech 4/5 vs 3/5 worse"
  },
  "pending_exams": [
-  "nb12_phone_eval",
   "nb38_digit_eval",
   "nb39_neptel_eval"
  ],
@@ -87,5 +86,22 @@
    ]
   },
   "vs_v9": "NE beam 0.0519/0.1839 vs 0.0502/0.1778 worse; EN beam 0.0803/0.2208 vs 0.0788/0.2164 worse; CS shipped 0.2015/0.4561 vs 0.2039/0.4592 better, but REGRESSES vs own CS greedy CER 0.1999"
+ },
+ "nb12_phone_eval": {
+  "notebook": "sudeepshresth/notebook8246c50d28 V1, 535.3s, CPU, Internet ON",
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sudeepshresth/fork-of-fork-of-fork-of-fork-of-42-v10-train/ckpt/best.pt",
+   "vocab: 127",
+   "NE test rows: 7853 -> eval 300 | EN val rows: 2703 -> eval 300",
+   "loaded step 28115 epoch 4 | saved best NE CER 0.06099427470098067",
+   "[NE clean] CER 0.0647 | WER 0.2393 | pred/ref len ratio 0.99",
+   "[NE tele] CER 0.0674 | WER 0.2585 | pred/ref len ratio 0.99",
+   "[EN clean] CER 0.0800 | WER 0.2561 | pred/ref len ratio 0.99",
+   "[EN tele] CER 0.0868 | WER 0.2754 | pred/ref len ratio 0.99",
+   "GATE NE: telephone CER delta +0.0027 (bar: <= +0.0500) -> PASS",
+   "GATE EN: telephone CER delta +0.0068 (bar: <= +0.0500) -> PASS"
+  ],
+  "vs_v9": "NE tele CER 0.0674 vs 0.0706 better, delta +0.0027 vs +0.0055 better; EN tele CER 0.0868 vs 0.0847 worse, delta +0.0068 vs +0.0059 worse; both gates PASS",
+  "warning": "First readout invented EN/GATE/PHONE-EVAL DONE values (EN clean 0.0390, delta_NE keys, no seconds) and was discarded; forced exact-string re-read matched notebook code (NE_tele_delta, EN_tele_delta, seconds 456.2, REF: count 3, Traceback 0), reload identical."
  }
 }

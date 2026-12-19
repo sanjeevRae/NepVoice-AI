@@ -1,1 +1,87 @@
-{"model":"Sunna v11 best checkpoint (best.pt step 10200 epoch 1, sudeepshresth/fork-of-45-v11-train, NE val CER 0.05759310696672524)","nb21_eval_suite":{"notebook":"sanjeebrae/21-eval-suite241f44e014 V2, 686.2s, CPU, Internet ON, inputs sudeepshresth/01-dataset-preparation-committed + sudeepshresth/fork-of-45-v11-train only","probes":["PROBE silence_2s: 'w'","PROBE silence_5s: 'w'","PROBE white_noise_3s: 's'","PROBE sine_440_3s: 'प'","PROBE noise_bursts_4s: 'w'"],"verbatim":["checkpoint: /kaggle/input/notebooks/sudeepshresth/fork-of-45-v11-train/ckpt/best.pt","vocab: 127","loaded step 10200 epoch 1 | saved best NE CER 0.05759310696672524","[FLEURS-ne test] CER 0.1148 | WER 0.3782 | pred/ref len ratio 0.99 | n 300","[NE test seen-text] CER 0.0532 | WER 0.2171 | pred/ref len ratio 0.99 | n 703","[NE test unseen-text] CER 0.0816 | WER 0.3245 | pred/ref len ratio 0.99 | n 297","[concat-source singles] CER 0.0615 | WER 0.2548 | pred/ref len ratio 0.99 | n 90","[concat joined x3] CER 0.0640 | WER 0.2776 | pred/ref len ratio 0.99 | n 30","LENGTH GAP: joined CER 0.0640 vs singles CER 0.0615","non-speech: 5/5 produced text"],"vs_v10":"FLEURS 0.1148/0.3782 vs 0.1125/0.3696 worse; seen 0.0532/0.2171 vs 0.0571/0.2320 win; unseen CER equal 0.0816, WER 0.3245 vs 0.3188 worse; singles 0.0615/0.2548 vs 0.0579/0.2510 worse; joined 0.0640/0.2776 vs 0.0565/0.2510 worse; nonspeech 5/5 vs 4/5 worse","warning":"First DONE readout invented keys ne_seen/ne_unseen/non_speech_produced and was discarded; forced exact-string re-read matched notebook code (seen_text/unseen_text/nonspeech_nonempty present, ne_seen/non_speech_produced count 0, PROBE lines present), reload identical."},"pending_exams":["nb17_beam_cs_eval","nb12_phone_eval","nb38_digit_eval","nb39_neptel_eval"],"v11_training":{"en_val_cer_by_round":[0.0846,0.085,0.0847,0.0845,0.084,0.0839],"ne_val_cer_by_round":[0.0605,0.0576,0.0591,0.0596,0.0592,0.0592],"note":"Round 6 NE CER 0.0592 did not beat round 2 best 0.0576; best checkpoint stays round 2. First eval readout was invented (NE CER 0.1621, blank/samples fields, best CER 0.1515) and discarded; forced exact-find re-read matched notebook code, reload identical.","round6_final_lines":["ep 5 step 30600 | loss 0.180 | 8454s","[NE ep5] CER 0.0592 | WER 0.2347 | pred/ref len ratio 1.00","[EN ep5] CER 0.0839 | WER 0.2682 | pred/ref len ratio 0.99","epoch 5 done | best NE CER 0.0576 | elapsed 8537s","TRAINING DONE | best NE CER 0.0576","manifest: {'file': 'final.pt', 'run': 'v11', 'true_epoch': 5, 'step': 30600, 'best_cer': 0.05759310696672524, 'sha256_16': '20148eb376eda883', 'bytes': 543341085}","manifest: {'file': 'last.pt', 'run': 'v11', 'true_epoch': 5, 'step': 30600, 'best_cer': 0.05759310696672524, 'sha256_16': '63e167b750049a26', 'bytes': 543338995}"],"round6_notebook":"sanjeebrae/fork-of-fork-of-fork-of-fork-of-45-v11-train V1, 9355.6s, GPU T4 x2","rounds":6}}
+{
+  "model": "Sunna v11 best checkpoint (best.pt step 10200 epoch 1, sudeepshresth/fork-of-45-v11-train, NE val CER 0.05759310696672524)",
+  "nb17_beam_cs_eval": {
+    "gate": "NE beam WER 0.1610 beats V9 0.1778 and V10 0.1839, still above Turbo 0.1476 normal Nepali gate; adoption gate not met on this line alone",
+    "note": "Exact-find anchors count 1 each, Traceback 0, reload identical, matches 10:11 NPT partial read.",
+    "notebook": "sanjeebrae/notebook75bb107e65 V1, 3309.0s, CPU Accelerator None, Internet ON, inputs sudeepshresth/01-dataset-preparation-committed + sudeepshresth/06-librispeech-persistence + sanjeebrae/14-codeswitch-shard + sudeepshresth/fork-of-45-v11-train only checkpoint",
+    "verbatim": [
+      "checkpoint: /kaggle/input/notebooks/sudeepshresth/fork-of-45-v11-train/ckpt/best.pt",
+      "vocab: 127",
+      "loaded step 10200 epoch 1 | saved best NE CER 0.05759310696672524",
+      "[NE greedy] CER 0.0589 | WER 0.2388 (compare with NB11 eval for this checkpoint)",
+      "[EN greedy] CER 0.0908 | WER 0.2841",
+      "[CS greedy] CER 0.2031 | WER 0.4880 (held-out code-switched eval, 300 rows)",
+      "[CS beam shipped a=0.6 b=1.5] CER 0.2121 | WER 0.4651 (greedy 0.2031)",
+      "VERDICT: shipped setting REGRESSES on CS (beam CER 0.2121 vs greedy 0.2031)",
+      "[NE beam shipped a=0.6 b=1.5] CER 0.0455 | WER 0.1610 (greedy 0.0589)",
+      "[EN beam shipped a=0.6 b=1.5] CER 0.0806 | WER 0.2179 (greedy 0.0908)",
+      "[CS beam grid a=0.3 b=0.5] CER 0.1998 | WER 0.4522 (exploratory)",
+      "[CS beam grid a=0.3 b=1.0] CER 0.1993 | WER 0.4539 (exploratory)",
+      "[CS beam grid a=0.3 b=1.5] CER 0.1986 | WER 0.4598 (exploratory)",
+      "[CS beam grid a=0.6 b=0.5] CER 0.2157 | WER 0.4669 (exploratory)",
+      "[CS beam grid a=0.6 b=1.0] CER 0.2134 | WER 0.4644 (exploratory)",
+      "[CS beam grid a=1.0 b=0.5] CER 0.2470 | WER 0.4958 (exploratory)",
+      "[CS beam grid a=1.0 b=1.0] CER 0.2453 | WER 0.4953 (exploratory)",
+      "[CS beam grid a=1.0 b=1.5] CER 0.2432 | WER 0.4927 (exploratory)"
+    ]
+  },
+  "nb21_eval_suite": {
+    "notebook": "sanjeebrae/21-eval-suite241f44e014 V2, 686.2s, CPU, Internet ON, inputs sudeepshresth/01-dataset-preparation-committed + sudeepshresth/fork-of-45-v11-train only",
+    "probes": [
+      "PROBE silence_2s: 'w'",
+      "PROBE silence_5s: 'w'",
+      "PROBE white_noise_3s: 's'",
+      "PROBE sine_440_3s: 'प'",
+      "PROBE noise_bursts_4s: 'w'"
+    ],
+    "verbatim": [
+      "checkpoint: /kaggle/input/notebooks/sudeepshresth/fork-of-45-v11-train/ckpt/best.pt",
+      "vocab: 127",
+      "loaded step 10200 epoch 1 | saved best NE CER 0.05759310696672524",
+      "[FLEURS-ne test] CER 0.1148 | WER 0.3782 | pred/ref len ratio 0.99 | n 300",
+      "[NE test seen-text] CER 0.0532 | WER 0.2171 | pred/ref len ratio 0.99 | n 703",
+      "[NE test unseen-text] CER 0.0816 | WER 0.3245 | pred/ref len ratio 0.99 | n 297",
+      "[concat-source singles] CER 0.0615 | WER 0.2548 | pred/ref len ratio 0.99 | n 90",
+      "[concat joined x3] CER 0.0640 | WER 0.2776 | pred/ref len ratio 0.99 | n 30",
+      "LENGTH GAP: joined CER 0.0640 vs singles CER 0.0615",
+      "non-speech: 5/5 produced text"
+    ],
+    "vs_v10": "FLEURS 0.1148/0.3782 vs 0.1125/0.3696 worse; seen 0.0532/0.2171 vs 0.0571/0.2320 win; unseen CER equal 0.0816, WER 0.3245 vs 0.3188 worse; singles 0.0615/0.2548 vs 0.0579/0.2510 worse; joined 0.0640/0.2776 vs 0.0565/0.2510 worse; nonspeech 5/5 vs 4/5 worse",
+    "warning": "First DONE readout invented keys ne_seen/ne_unseen/non_speech_produced and was discarded; forced exact-string re-read matched notebook code (seen_text/unseen_text/nonspeech_nonempty present, ne_seen/non_speech_produced count 0, PROBE lines present), reload identical."
+  },
+  "pending_exams": [
+    "nb12_phone_eval",
+    "nb38_digit_eval",
+    "nb39_neptel_eval"
+  ],
+  "v11_training": {
+    "en_val_cer_by_round": [
+      0.0846,
+      0.085,
+      0.0847,
+      0.0845,
+      0.084,
+      0.0839
+    ],
+    "ne_val_cer_by_round": [
+      0.0605,
+      0.0576,
+      0.0591,
+      0.0596,
+      0.0592,
+      0.0592
+    ],
+    "note": "Round 6 NE CER 0.0592 did not beat round 2 best 0.0576; best checkpoint stays round 2. First eval readout was invented (NE CER 0.1621, blank/samples fields, best CER 0.1515) and discarded; forced exact-find re-read matched notebook code, reload identical.",
+    "round6_final_lines": [
+      "ep 5 step 30600 | loss 0.180 | 8454s",
+      "[NE ep5] CER 0.0592 | WER 0.2347 | pred/ref len ratio 1.00",
+      "[EN ep5] CER 0.0839 | WER 0.2682 | pred/ref len ratio 0.99",
+      "epoch 5 done | best NE CER 0.0576 | elapsed 8537s",
+      "TRAINING DONE | best NE CER 0.0576",
+      "manifest: {'file': 'final.pt', 'run': 'v11', 'true_epoch': 5, 'step': 30600, 'best_cer': 0.05759310696672524, 'sha256_16': '20148eb376eda883', 'bytes': 543341085}",
+      "manifest: {'file': 'last.pt', 'run': 'v11', 'true_epoch': 5, 'step': 30600, 'best_cer': 0.05759310696672524, 'sha256_16': '63e167b750049a26', 'bytes': 543338995}"
+    ],
+    "round6_notebook": "sanjeebrae/fork-of-fork-of-fork-of-fork-of-45-v11-train V1, 9355.6s, GPU T4 x2",
+    "rounds": 6
+  }
+}

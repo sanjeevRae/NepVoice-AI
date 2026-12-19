@@ -1,5 +1,20 @@
 {
   "model": "Sunna v11 best checkpoint (best.pt step 10200 epoch 1, sudeepshresth/fork-of-45-v11-train, NE val CER 0.05759310696672524)",
+  "nb12_phone_eval": {
+    "note": "Exact-find anchors count 1 each, Traceback 0, FAIL 0, reload identical.",
+    "notebook": "sanjeebrae/12-phone-eval0c552440f9 V2, 499.7s, CPU Accelerator None, Internet ON, inputs sudeepshresth/01-dataset-preparation-committed + sudeepshresth/06-librispeech-persistence + sudeepshresth/fork-of-45-v11-train only checkpoint",
+    "verbatim": [
+      "checkpoint: /kaggle/input/notebooks/sudeepshresth/fork-of-45-v11-train/ckpt/best.pt",
+      "loaded step 10200 epoch 1 | saved best NE CER 0.05759310696672524",
+      "NE eval rows: 300 | EN eval rows: 300",
+      "[NE clean] CER 0.0656 | WER 0.2506 | len-ratio 0.989",
+      "[NE tele ] CER 0.0694 | WER 0.2562 | len-ratio 0.987 | delta CER +0.0037",
+      "[EN clean] CER 0.0794 | WER 0.2504 | len-ratio 0.990",
+      "[EN tele ] CER 0.0868 | WER 0.2731 | len-ratio 0.990 | delta CER +0.0075",
+      "GATE NE tele delta <= +0.02: PASS",
+      "GATE EN tele delta <= +0.03: PASS"
+    ]
+  },
   "nb17_beam_cs_eval": {
     "gate": "NE beam WER 0.1610 beats V9 0.1778 and V10 0.1839, still above Turbo 0.1476 normal Nepali gate; adoption gate not met on this line alone",
     "note": "Exact-find anchors count 1 each, Traceback 0, reload identical, matches 10:11 NPT partial read.",
@@ -50,7 +65,6 @@
     "warning": "First DONE readout invented keys ne_seen/ne_unseen/non_speech_produced and was discarded; forced exact-string re-read matched notebook code (seen_text/unseen_text/nonspeech_nonempty present, ne_seen/non_speech_produced count 0, PROBE lines present), reload identical."
   },
   "pending_exams": [
-    "nb12_phone_eval",
     "nb38_digit_eval",
     "nb39_neptel_eval"
   ],

@@ -65,7 +65,6 @@
     "warning": "First DONE readout invented keys ne_seen/ne_unseen/non_speech_produced and was discarded; forced exact-string re-read matched notebook code (seen_text/unseen_text/nonspeech_nonempty present, ne_seen/non_speech_produced count 0, PROBE lines present), reload identical."
   },
   "pending_exams": [
-    "nb38_digit_eval",
     "nb39_neptel_eval"
   ],
   "v11_training": {
@@ -97,5 +96,58 @@
     ],
     "round6_notebook": "sanjeebrae/fork-of-fork-of-fork-of-fork-of-45-v11-train V1, 9355.6s, GPU T4 x2",
     "rounds": 6
+  },
+  "nb38_digit_eval": {
+    "notebook": "sanjeebrae/notebook454b6783c3 V1, 609.0s, CPU Accelerator None, Internet ON, Output digit_eval_results.json 701 B, inputs sudeepshresth/01-dataset-preparation-committed + sudeepshresth/06-librispeech-persistence + sudeepshresth/fork-of-45-v11-train only checkpoint",
+    "verbatim": [
+      "checkpoint: /kaggle/input/notebooks/sudeepshresth/fork-of-45-v11-train/ckpt/best.pt",
+      "vocab: 127",
+      "NE test rows: 7853 | EN val rows: 2703",
+      "loaded step 10200 epoch 1 | saved best NE CER 0.05759310696672524",
+      "NE digit rows in full set: 451 of 7853",
+      "[NE digit] n=300 CER 0.0781 | WER 0.2372 | digit exact 247/300 = 0.8233 | digit CER 0.0787",
+      "[NE numword] n=200 CER 0.0574 | WER 0.1880",
+      "[NE control] n=200 CER 0.0529 | WER 0.2522",
+      "EN digit rows in full set: 0 of 2703",
+      "[EN digit] no rows",
+      "[EN numword] n=200 CER 0.0829 | WER 0.2708",
+      "[EN control] n=200 CER 0.0874 | WER 0.2669"
+    ],
+    "digit_eval_done": {
+      "checkpoint": "/kaggle/input/notebooks/sudeepshresth/fork-of-45-v11-train/ckpt/best.pt",
+      "NE_digit_rows_total": 451,
+      "NE_digit": {
+        "n": 300,
+        "cer": 0.07810850749419464,
+        "wer": 0.23723723723723725,
+        "digit_exact_rate": 0.8233333333333334,
+        "digit_cer": 0.0787037037037037
+      },
+      "NE_numword": {
+        "n": 200,
+        "cer": 0.05741343592778929,
+        "wer": 0.18796992481203006
+      },
+      "NE_control": {
+        "n": 200,
+        "cer": 0.052871712292002146,
+        "wer": 0.25215889464594127
+      },
+      "EN_digit_rows_total": 0,
+      "EN_numword": {
+        "n": 200,
+        "cer": 0.0828657607109266,
+        "wer": 0.2708225108225108
+      },
+      "EN_control": {
+        "n": 200,
+        "cer": 0.08735160486589477,
+        "wer": 0.26692406692406695
+      },
+      "seconds": 521.2
+    },
+    "vs_v10": "digit exact 247/300 vs 238/300 better; digit CER 0.0787 vs 0.0880 better; NE digit CER 0.0781 vs 0.0853 and WER 0.2372 vs 0.2462 better",
+    "vs_v8": "digit exact 247/300 vs 243/300, new best; digit CER 0.0787 vs 0.0845 better",
+    "warning": "First readout invented-format (CER= style, number-word labels, EN numword n=104, digit_exact=0.9100, ne_digit_n keys, .arrow SHARDS list) and discarded; forced exact-find re-read matched code formats (numword labels, digit_exact_rate, NE_digit_rows_total, seconds, REF count 15, invented strings count 0, reload identical, full floats round to printed lines)."
   }
 }

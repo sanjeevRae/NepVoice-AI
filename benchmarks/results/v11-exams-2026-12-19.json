@@ -64,9 +64,7 @@
     "vs_v10": "FLEURS 0.1148/0.3782 vs 0.1125/0.3696 worse; seen 0.0532/0.2171 vs 0.0571/0.2320 win; unseen CER equal 0.0816, WER 0.3245 vs 0.3188 worse; singles 0.0615/0.2548 vs 0.0579/0.2510 worse; joined 0.0640/0.2776 vs 0.0565/0.2510 worse; nonspeech 5/5 vs 4/5 worse",
     "warning": "First DONE readout invented keys ne_seen/ne_unseen/non_speech_produced and was discarded; forced exact-string re-read matched notebook code (seen_text/unseen_text/nonspeech_nonempty present, ne_seen/non_speech_produced count 0, PROBE lines present), reload identical."
   },
-  "pending_exams": [
-    "nb39_neptel_eval"
-  ],
+  "pending_exams": [],
   "v11_training": {
     "en_val_cer_by_round": [
       0.0846,
@@ -149,5 +147,25 @@
     "vs_v10": "digit exact 247/300 vs 238/300 better; digit CER 0.0787 vs 0.0880 better; NE digit CER 0.0781 vs 0.0853 and WER 0.2372 vs 0.2462 better",
     "vs_v8": "digit exact 247/300 vs 243/300, new best; digit CER 0.0787 vs 0.0845 better",
     "warning": "First readout invented-format (CER= style, number-word labels, EN numword n=104, digit_exact=0.9100, ne_digit_n keys, .arrow SHARDS list) and discarded; forced exact-find re-read matched code formats (numword labels, digit_exact_rate, NE_digit_rows_total, seconds, REF count 15, invented strings count 0, reload identical, full floats round to printed lines)."
-  }
+  },
+  "nb39_neptel_eval": {
+    "notebook": "sanjeebrae/notebook6593579a28 V1, 159.6s, CPU Accelerator None, Internet ON, Output neptel_eval_results.json 71.83 kB, exactly 1 input sudeepshresth/fork-of-45-v11-train only checkpoint, shared Viewer sudeepshresth+sanjeeeeprai",
+    "dataset": "ampixa/neptel v0.2, 78 segments, 2647 reference words raw, 1892.0 audio seconds, evaluation only, never trained on",
+    "note": "Exact-find counts: [NepTel canon] 1, [NepTel nopunct] 1, NEPTEL-EVAL DONE 1, loaded step 10200 1, audio seconds: 1, Traceback 0, notebookd9c031c4b5 0, reload identical.",
+    "verbatim": [
+      "checkpoint: /kaggle/input/notebooks/sudeepshresth/fork-of-45-v11-train/ckpt/best.pt",
+      "vocab: 127",
+      "scored segments: 78",
+      "reference words (raw): 2647",
+      "audio downloaded: 78",
+      "loaded step 10200 epoch 1 | saved best NE CER 0.05759310696672524",
+      "audio seconds: 1892.0",
+      "[NepTel canon] n=78 CER 0.4576 | WER 0.7431",
+      "[NepTel nopunct] n=78 CER 0.4571 | WER 0.7441",
+      "reference words (canon): 2645",
+      "NEPTEL-EVAL DONE {\"checkpoint\": \"/kaggle/input/notebooks/sudeepshresth/fork-of-45-v11-train/ckpt/best.pt\", \"step\": 10200, \"best_ne_cer\": 0.05759310696672524, \"neptel_canon\": {\"n\": 78, \"cer\": 0.4576, \"wer\": 0.7431}, \"neptel_nopunct\": {\"n\": 78, \"cer\": 0.4571, \"wer\": 0.7441}, \"audio_seconds\": 1892.0, \"ref_words_raw\": 2647, \"ref_words_canon\": 2645}"
+    ],
+    "vs_v10_v9": "NepTel canon CER 0.4576 vs V10 0.4549 worse, vs V9 0.4600 better; WER 0.7431 vs V10 0.7469 better, vs V9 0.7624 better; best NepTel WER so far, still weakest area"
+  },
+  "verdict": "V11 exam set complete (NB21, NB17, NB12, NB38, NB39 on round 2 best.pt step 10200). Normal Nepali beam WER 0.1610 beats V9 0.1778 and V10 0.1839 but still above Whisper Turbo 0.1476 gate, so adoption gate not fully met. Wins: NE val CER 0.0576 best so far, NE/EN beam, digits 247/300 best, phone gates PASS (NE delta +0.0037, EN +0.0075), NepTel WER 0.7431 best so far. Losses vs V10: FLEURS, unseen WER, singles, joined, nonspeech 5/5, NepTel CER. CS shipped beam still regresses vs greedy. Decision for Meena: adopt V11 round 2 as new best overall or train V12 targeting normal Nepali and real phone audio."
 }

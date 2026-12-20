@@ -1,0 +1,27 @@
+{
+ "model": "Sunna V11 best.pt (sudeepshresth/fork-of-45-v11-train, round 2, step 10200, NE CER 0.0576)",
+ "nb35_alpha_retune": {
+  "notebook": "sanjeebrae/notebookc7fa75ee9e V1, Successfully ran in 3635.8s, CPU Accelerator None, Internet On",
+  "inputs": [
+   "01 Dataset Preparation (committed)",
+   "06 LibriSpeech Persistence",
+   "14 Codeswitch Shard",
+   "sudeepshresth/fork-of-45-v11-train"
+  ],
+  "sets": "NE val 1000, EN val 500, CS eval 300, old shipped LM built in-notebook",
+  "greedy": {"NE": [0.0589, 0.2388], "EN": [0.0908, 0.2841], "CS": [0.2031, 0.4880]},
+  "shipped_a0.6_b1.5": {"NE": [0.0455, 0.1610], "EN": [0.0806, 0.2179], "CS": [0.2121, 0.4651]},
+  "grid": {
+   "0.9/1.0": {"NE": [0.0468, 0.1604], "EN": [0.0837, 0.2179], "CS": [0.2357, 0.4866]},
+   "0.9/1.5": {"NE": [0.0463, 0.1576], "EN": [0.0836, 0.2185], "CS": [0.2349, 0.4845]},
+   "1.2/2.0": {"NE": [0.0474, 0.1593], "EN": [0.0888, 0.2266], "CS": [0.2588, 0.5078]}
+  },
+  "verbatim": [
+   "RETUNE VERDICT: winners [] vs shipped a=0.6 b=1.5 NE WER 0.1610 CS WER 0.4651",
+   "[NE beam grid a=0.9 b=1.5] CER 0.0463 | WER 0.1576",
+   "[CS beam shipped a=0.6 b=1.5] CER 0.2121 | WER 0.4651 (greedy 0.2031)"
+  ],
+  "warning": "First browser readout invented DONE json structure, EN values and output filename; discarded vs NB35 code. Forced re-read identical twice: alpha_grid/retune_winners/cs_beam_shipped counts 1, Traceback 0."
+ },
+ "verdict": "No single alpha/beta beats shipped on both NE and CS. Per-language routing candidate only: pure Nepali a=0.9 b=1.5 (NE val WER 0.1576 vs shipped 0.1610), mixed stays shipped a=0.6 b=1.5 (CS WER 0.4651). Not adopted: NE val is not the normal exam; needs exam-set confirmation. Shipped setting still regresses CS CER vs greedy (0.2121 vs 0.2031) while improving CS WER (0.4651 vs 0.4880)."
+}

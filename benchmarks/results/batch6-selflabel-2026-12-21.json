@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-21",
+ "input": "100 CC BY podcast videos, 13552 clips, 22.17h segmented (dataset sanjeebrae/sunna-batch6-clips)",
+ "job": "NB50 batch6 self-label (sanjeebrae/notebook9c2392b15d Version 1, CPU, 5574.3 second run - successful)",
+ "model": "Sunna V11 round 2 best ONNX self-labeling, greedy vs beam+lm_v3 (a=0.9 b=1.5) agreement CER <= 0.10",
+ "note": "Accept rate 42.4%. Shards in notebook output: shards_batch6_selflabel train-0000..0005.tar, train.jsonl 2.06 MB. Feeds V13 (notebooks/51_v13_train.ipynb) as podcast-cc repeat 1 (V10 repeat-3 podcast surge hurt normal NE). No other model used in labeling.",
+ "results": {
+  "accept_rate": 0.424,
+  "accepted": 5752,
+  "accepted_hours": 12.47,
+  "clips_in": 13552,
+  "packed_gb": 0.599,
+  "packed_rows": 5752,
+  "shards": 6
+ },
+ "verbatim": [
+  "CLIPS IN: 13552",
+  "progress 13500 / 13552 accepted 5525",
+  "STAT podcast-cc: clips 13552 | accepted 5752 | hours 12.47",
+  "SELF-LABEL ACCEPTED: 5752",
+  "PACKED: 5752 rows | shards: 6 | GB: 0.599",
+  "ALL DONE"
+ ]
+}

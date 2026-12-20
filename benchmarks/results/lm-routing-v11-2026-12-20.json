@@ -1,0 +1,36 @@
+{
+ "checkpoint": "sudeepshresth/fork-of-45-v11-train ckpt/best.pt (V11 round 2, step 10200, best NE CER 0.05759310696672524)",
+ "date": "2026-12-20",
+ "job": "NB49 LM routing exam (sanjeebrae/notebook1bbbbf7b6b V2, CPU, Successfully ran in 3687.8s, Runtime 1h 1m 28s, Output beam_routing_results.json 1.62 kB)",
+ "note": "Routing decided per speech type. Normal Nepali: old LM a=0.9 b=1.5 best (NE val WER 0.1576 vs lm_v3 a09 0.1593 vs shipped 0.1610). Formal Nepali: lm_v3 wins, a=0.6 b=1.5 best (FLEURS WER 0.3163 vs lm_v3 a09 0.3183 vs shipped 0.3384 vs greedy 0.3782). Mixed Nepali-English: lm_v3 wins, a=0.6 b=1.5 best (CS WER 0.4227 vs lm_v3 a09 0.4250 vs shipped 0.4651). English: old shipped a=0.6 b=1.5 WER 0.2179, lm_v3 a09 0.2178 tie, lm_v3 a06 0.2195. First browser readout invented WINNER routing lines, a normal_NE DONE json, and regrouped beam lines with wrong CERs; discarded after code-format cross-check, re-read verified code format.",
+ "routing": {
+  "normal_nepali": "old LM a=0.9 b=1.5, NE val WER 0.1576",
+  "formal_nepali": "lm_v3 a=0.6 b=1.5, FLEURS WER 0.3163",
+  "mixed": "lm_v3 a=0.6 b=1.5, CS WER 0.4227",
+  "english": "old LM a=0.6 b=1.5, EN WER 0.2179 (lm_v3 a=0.9 tie 0.2178)"
+ },
+ "verbatim": [
+  "[NE greedy] CER 0.0589 | WER 0.2388",
+  "[FL greedy] CER 0.1148 | WER 0.3782",
+  "[NE beam OLD a=0.6 b=1.5] CER 0.0455 | WER 0.1610",
+  "[FL beam OLD a=0.6 b=1.5] CER 0.1112 | WER 0.3384",
+  "[CS beam OLD a=0.6 b=1.5] CER 0.2121 | WER 0.4651",
+  "[EN beam OLD a=0.6 b=1.5] CER 0.0806 | WER 0.2179",
+  "[NE beam OLD a=0.9 b=1.5] CER 0.0463 | WER 0.1576",
+  "[FL beam OLD a=0.9 b=1.5] CER 0.1161 | WER 0.3409",
+  "[CS beam OLD a=0.9 b=1.5] CER 0.2349 | WER 0.4845",
+  "[EN beam OLD a=0.9 b=1.5] CER 0.0836 | WER 0.2185",
+  "[NE beam NEW a=0.9 b=1.5] CER 0.0460 | WER 0.1593",
+  "[FL beam NEW a=0.9 b=1.5] CER 0.1063 | WER 0.3183",
+  "[CS beam NEW a=0.9 b=1.5] CER 0.2056 | WER 0.4250",
+  "[EN beam NEW a=0.9 b=1.5] CER 0.0839 | WER 0.2178",
+  "[NE beam NEW a=0.6 b=1.5] CER 0.0457 | WER 0.1631",
+  "[FL beam NEW a=0.6 b=1.5] CER 0.1029 | WER 0.3163",
+  "[CS beam NEW a=0.6 b=1.5] CER 0.1965 | WER 0.4227",
+  "[EN beam NEW a=0.6 b=1.5] CER 0.0811 | WER 0.2195",
+  "ROUTING normal NE: old a09 WER 0.1576 vs lm_v3 a09 WER 0.1593 vs shipped WER 0.1610",
+  "ROUTING formal FL: old a09 WER 0.3409 vs lm_v3 a09 WER 0.3183 vs shipped WER 0.3384 vs greedy WER 0.3782",
+  "ROUTING mixed CS: lm_v3 a09 WER 0.4250 vs old a09 WER 0.4845 vs shipped WER 0.4651",
+  "ROUTING EN: old shipped WER 0.2179 vs lm_v3 a06 WER 0.2195"
+ ]
+}

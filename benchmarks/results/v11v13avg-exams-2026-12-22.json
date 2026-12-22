@@ -1,0 +1,11 @@
+{
+  "model": "Sunna V11+V13 checkpoint average (v11v13avg)",
+  "checkpoint": "sanjeebrae/53-average-v11v13 ckpt/best.pt sha256_16 747c44384523f2b6 bytes 543214965",
+  "parents": ["V11 step 10200 CER 0.05759310696672524", "V13r2 step 10696 CER 0.055325661810554955"],
+  "date": "2026-12-22",
+  "routing": {"normal_wer_old_a09": 0.1484, "formal_wer_lmv3_a09": 0.3123, "formal_wer_lmv3_a06": 0.3143, "mixed_wer_lmv3_a06": 0.4179, "english_wer_old_a06": 0.2140, "greedy_ne_cer": 0.0549},
+  "phone": {"ne_tele_cer": 0.0654, "ne_delta": 0.0037, "en_tele_cer": 0.0839, "en_delta": 0.0070, "gate": "PASS both"},
+  "digits": {"exact": 249, "of": 300, "digit_cer": 0.0729},
+  "neptel": {"canon_cer": 0.4504, "canon_wer": 0.7431, "canon_wer_full": 0.743137705769475},
+  "verdict": "passes every V14-init gate; beats or ties V11 main on every test; normal gap to Turbo 14.76% is 0.08 point"
+}

@@ -16,9 +16,6 @@
   ]
  },
  "nb52_routing": "see benchmarks/results/lm-routing-v13-2026-12-22.json",
- "pending": [
-  "NB39 NepTel"
- ],
  "nb12_phone": {
   "note": "Exact-find printed lines count 1 each, Traceback 0, reload identical. Vs V11 phone: NE tele CER 0.0665 vs 0.0694 better, delta +0.0027 vs +0.0037 better; EN tele CER 0.0867 vs 0.0868 better by 0.0001, delta +0.0058 vs +0.0075 better. Both gates PASS.",
   "notebook": "sanjeebrae/12-phone-evalc2f12609c5 V2, Successfully ran in 518.8s, CPU Accelerator None, Internet ON, Output phone_eval_results.json 655 B, inputs sudeepshresth/01-dataset-preparation-committed + sudeepshresth/06-librispeech-persistence + sanjeebrae/fork-of-notebook3a6411d0b2 only checkpoint, shared Viewer sudeepshresth + sanjeeeeprai",
@@ -81,5 +78,22 @@
    },
    "seconds": 534.1
   }
- }
+ },
+ "nb39_neptel_eval": {
+  "note": "Exact-find printed lines count 1 each, Traceback/notebookd9c031c4b5/43-batch5-selflabel counts 0, reload identical. First NEPTEL-EVAL DONE readout was misread (rounded values, seconds 1892.0); forced re-read gave full floats and seconds 87.4, keys match code, retained. Vs V11 NepTel: canon CER 0.4493 vs 0.4576 better, WER 0.7461 vs 0.7431 worse by 0.0030; nopunct CER 0.4491 vs 0.4571 better, WER 0.7467 vs 0.7441 worse. Real phone audio remains weakest area.",
+  "notebook": "sanjeebrae/notebooka26ed506e9 V1 scriptVersionId 386229018, Successfully ran in 182.5s, CPU Accelerator None, Internet ON, Output neptel_eval_results.json 72.49 kB, exactly 1 input sanjeebrae/fork-of-notebook3a6411d0b2 only checkpoint, shared Viewer sudeepshresth + sanjeeeeprai, account SanjeebRae/sanjeebrae verified, GPU quota 1h 56m available of 30h (CPU run)",
+  "dataset": "ampixa/neptel v0.2, 78 segments, 2647 reference words raw and canon, 1892.0 audio seconds, CC-BY-4.0, evaluation only, never trained on",
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sanjeebrae/fork-of-notebook3a6411d0b2/ckpt/best.pt",
+   "loaded step 10696 epoch 1 | saved best NE CER 0.055325661810554955",
+   "scored segments: 78",
+   "audio seconds: 1892.0",
+   "[NepTel canon] n=78 CER 0.4493 | WER 0.7461",
+   "[NepTel nopunct] n=78 CER 0.4491 | WER 0.7467",
+   "reference words (raw): 2647",
+   "reference words (canon): 2647",
+   "NEPTEL-EVAL DONE {\"checkpoint\": \"/kaggle/input/notebooks/sanjeebrae/fork-of-notebook3a6411d0b2/ckpt/best.pt\", \"n\": 78, \"canon_cer\": 0.44933184855233854, \"canon_wer\": 0.7461276917264829, \"nopunct_cer\": 0.44905345211581293, \"nopunct_wer\": 0.7466968667421668, \"ref_words_canon\": 2647, \"seconds\": 87.4}"
+  ]
+ },
+ "verdict": "V13 exam set complete (NB52 routing, NB21, NB12, NB38, NB39 on round 2 best.pt step 10696). Wins vs V11: NE val CER 0.0553 vs 0.0576, normal Nepali beam WER 0.1566 vs 0.1576, mixed CS WER 0.4186 vs 0.4227, formal equal 0.3163, unseen/joined/non-speech better, phone NE tele CER 0.0665 vs 0.0694 and EN tele 0.0867 vs 0.0868 both PASS, digit CER/WER better, NepTel CER 0.4493 vs 0.4576. Near-tie losses vs V11: English beam WER 0.2185 vs 0.2179, digits exact 246/300 vs 247/300, NepTel WER 0.7461 vs 0.7431, seen WER +0.0014, NE control CER worse. Normal Nepali WER 0.1566 still behind Whisper Turbo 0.1476 (gap 0.0090), so Turbo gate not met. Per Meena delegation adopt only if every test holds: strict gate NOT met, V13 not adopted as replacement on this evidence; decision for Meena whether to keep V11 main or accept V13 as best overall despite near ties, and next training should target normal Nepali WER and real phone audio."
 }

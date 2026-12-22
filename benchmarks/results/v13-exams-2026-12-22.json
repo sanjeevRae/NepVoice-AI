@@ -17,7 +17,6 @@
  },
  "nb52_routing": "see benchmarks/results/lm-routing-v13-2026-12-22.json",
  "pending": [
-  "NB38 digits",
   "NB39 NepTel"
  ],
  "nb12_phone": {
@@ -33,5 +32,54 @@
    "GATE NE: telephone CER delta +0.0027 (bar: <= +0.0500) -> PASS",
    "GATE EN: telephone CER delta +0.0058 (bar: <= +0.0500) -> PASS"
   ]
+ },
+ "nb38_digit_eval": {
+  "note": "Exact-find printed lines count 1 each, Traceback 0, reload identical, DIGIT-EVAL DONE keys match code. Vs V11 digits: NE digit exact 246/300 vs 247/300 (one row less), digit CER 0.0787 equal, NE digit CER 0.0743 vs 0.0781 and WER 0.2202 vs 0.2372 better; NE numword better both; NE control CER 0.0545 vs 0.0529 worse, WER 0.2522 equal; EN numword CER better WER slightly worse; EN control CER better WER slightly worse.",
+  "notebook": "sanjeebrae/38-digit-eval V2 scriptVersionId 386221703, Successfully ran in 626.2s, CPU Accelerator None, Internet ON, Output digit_eval_results.json 691 B, inputs sudeepshresth/01-dataset-preparation-committed + sudeepshresth/06-librispeech-persistence + sanjeebrae/fork-of-notebook3a6411d0b2 only checkpoint, shared Viewer sudeepshresth + sanjeeeeprai",
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sanjeebrae/fork-of-notebook3a6411d0b2/ckpt/best.pt",
+   "loaded step 10696 epoch 1 | saved best NE CER 0.055325661810554955",
+   "NE digit rows in full set: 451 of 7853",
+   "[NE digit] n=300 CER 0.0743 | WER 0.2202 | digit exact 246/300 = 0.8200 | digit CER 0.0787",
+   "[NE numword] n=200 CER 0.0509 | WER 0.1669",
+   "[NE control] n=200 CER 0.0545 | WER 0.2522",
+   "EN digit rows in full set: 0 of 2703",
+   "[EN digit] no rows",
+   "[EN numword] n=200 CER 0.0822 | WER 0.2727",
+   "[EN control] n=200 CER 0.0859 | WER 0.2698"
+  ],
+  "digit_eval_done": {
+   "checkpoint": "/kaggle/input/notebooks/sanjeebrae/fork-of-notebook3a6411d0b2/ckpt/best.pt",
+   "NE_digit_rows_total": 451,
+   "NE_digit": {
+    "n": 300,
+    "cer": 0.07430863415663923,
+    "wer": 0.22022022022022023,
+    "digit_exact_rate": 0.82,
+    "digit_cer": 0.0787037037037037
+   },
+   "NE_numword": {
+    "n": 200,
+    "cer": 0.05091256830601093,
+    "wer": 0.1669172932330827
+   },
+   "NE_control": {
+    "n": 200,
+    "cer": 0.054504950495049505,
+    "wer": 0.2521891399411145
+   },
+   "EN_digit_rows_total": 0,
+   "EN_numword": {
+    "n": 200,
+    "cer": 0.08221476510067113,
+    "wer": 0.2727272727272727
+   },
+   "EN_control": {
+    "n": 200,
+    "cer": 0.08591836734693876,
+    "wer": 0.2698412698412698
+   },
+   "seconds": 534.1
+  }
  }
 }

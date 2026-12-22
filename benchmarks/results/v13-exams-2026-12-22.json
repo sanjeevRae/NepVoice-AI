@@ -1,1 +1,37 @@
-{"model":"Sunna v13 best checkpoint (best.pt step 10696 epoch 1, sanjeebrae/fork-of-notebook3a6411d0b2, NE val CER 0.055325661810554955)","nb21_eval_suite":{"note":"Exact-find printed lines count 1 each, Traceback 0, reload identical. EVAL SUITE DONE json readout discarded: keys ne_seen/ne_unseen/nonspeech_produced and list values do not match notebook code (seen_text/unseen_text/nonspeech_nonempty dicts); printed lines trusted. Vs V11 NB21: FLEURS equal, seen CER better WER +0.0014, unseen better both, singles CER better WER equal, joined better both with length gap closed, non-speech 2/5 vs 5/5 better.","notebook":"sanjeebrae/21-eval-suiteb22743dd61 V2, Successfully ran in 667.4s, CPU Accelerator None, Internet ON, Output eval_suite_results.json 737 B, inputs sudeepshresth/01-dataset-preparation-committed + sanjeebrae/fork-of-notebook3a6411d0b2 only checkpoint, shared Viewer sudeepshresth + sanjeeeeprai","verbatim":["checkpoint: /kaggle/input/notebooks/sanjeebrae/fork-of-notebook3a6411d0b2/ckpt/best.pt","loaded step 10696 epoch 1 | saved best NE CER 0.055325661810554955","[FLEURS-ne test] CER 0.1146 | WER 0.3787 | pred/ref len ratio 0.99 | n 300","[NE test seen-text] CER 0.0529 | WER 0.2185 | pred/ref len ratio 1.00 | n 703","[NE test unseen-text] CER 0.0763 | WER 0.2992 | pred/ref len ratio 0.99 | n 297","[concat-source singles] CER 0.0567 | WER 0.2548 | pred/ref len ratio 0.99 | n 90","[concat joined x3] CER 0.0547 | WER 0.2395 | pred/ref len ratio 0.99 | n 30","LENGTH GAP: joined CER 0.0547 vs singles CER 0.0567","non-speech: 2/5 produced text"]},"nb52_routing":"see benchmarks/results/lm-routing-v13-2026-12-22.json","pending":["NB12 phone","NB38 digits","NB39 NepTel"]}
+{
+ "model": "Sunna v13 best checkpoint (best.pt step 10696 epoch 1, sanjeebrae/fork-of-notebook3a6411d0b2, NE val CER 0.055325661810554955)",
+ "nb21_eval_suite": {
+  "note": "Exact-find printed lines count 1 each, Traceback 0, reload identical. EVAL SUITE DONE json readout discarded: keys ne_seen/ne_unseen/nonspeech_produced and list values do not match notebook code (seen_text/unseen_text/nonspeech_nonempty dicts); printed lines trusted. Vs V11 NB21: FLEURS equal, seen CER better WER +0.0014, unseen better both, singles CER better WER equal, joined better both with length gap closed, non-speech 2/5 vs 5/5 better.",
+  "notebook": "sanjeebrae/21-eval-suiteb22743dd61 V2, Successfully ran in 667.4s, CPU Accelerator None, Internet ON, Output eval_suite_results.json 737 B, inputs sudeepshresth/01-dataset-preparation-committed + sanjeebrae/fork-of-notebook3a6411d0b2 only checkpoint, shared Viewer sudeepshresth + sanjeeeeprai",
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sanjeebrae/fork-of-notebook3a6411d0b2/ckpt/best.pt",
+   "loaded step 10696 epoch 1 | saved best NE CER 0.055325661810554955",
+   "[FLEURS-ne test] CER 0.1146 | WER 0.3787 | pred/ref len ratio 0.99 | n 300",
+   "[NE test seen-text] CER 0.0529 | WER 0.2185 | pred/ref len ratio 1.00 | n 703",
+   "[NE test unseen-text] CER 0.0763 | WER 0.2992 | pred/ref len ratio 0.99 | n 297",
+   "[concat-source singles] CER 0.0567 | WER 0.2548 | pred/ref len ratio 0.99 | n 90",
+   "[concat joined x3] CER 0.0547 | WER 0.2395 | pred/ref len ratio 0.99 | n 30",
+   "LENGTH GAP: joined CER 0.0547 vs singles CER 0.0567",
+   "non-speech: 2/5 produced text"
+  ]
+ },
+ "nb52_routing": "see benchmarks/results/lm-routing-v13-2026-12-22.json",
+ "pending": [
+  "NB38 digits",
+  "NB39 NepTel"
+ ],
+ "nb12_phone": {
+  "note": "Exact-find printed lines count 1 each, Traceback 0, reload identical. Vs V11 phone: NE tele CER 0.0665 vs 0.0694 better, delta +0.0027 vs +0.0037 better; EN tele CER 0.0867 vs 0.0868 better by 0.0001, delta +0.0058 vs +0.0075 better. Both gates PASS.",
+  "notebook": "sanjeebrae/12-phone-evalc2f12609c5 V2, Successfully ran in 518.8s, CPU Accelerator None, Internet ON, Output phone_eval_results.json 655 B, inputs sudeepshresth/01-dataset-preparation-committed + sudeepshresth/06-librispeech-persistence + sanjeebrae/fork-of-notebook3a6411d0b2 only checkpoint, shared Viewer sudeepshresth + sanjeeeeprai",
+  "verbatim": [
+   "checkpoint: /kaggle/input/notebooks/sanjeebrae/fork-of-notebook3a6411d0b2/ckpt/best.pt",
+   "loaded step 10696 epoch 1 | saved best NE CER 0.055325661810554955",
+   "[NE clean] CER 0.0638 | WER 0.2506 | pred/ref len ratio 0.99",
+   "[NE tele] CER 0.0665 | WER 0.2483 | pred/ref len ratio 0.99",
+   "[EN clean] CER 0.0809 | WER 0.2572 | pred/ref len ratio 0.99",
+   "[EN tele] CER 0.0867 | WER 0.2731 | pred/ref len ratio 0.99",
+   "GATE NE: telephone CER delta +0.0027 (bar: <= +0.0500) -> PASS",
+   "GATE EN: telephone CER delta +0.0058 (bar: <= +0.0500) -> PASS"
+  ]
+ }
+}

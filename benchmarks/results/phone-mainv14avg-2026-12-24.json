@@ -1,0 +1,48 @@
+{
+ "checkpoint": "sanjeeeeprai/58-average-main-v14 ckpt/best.pt (mainv14avg: average of V11+V13 average main 53-average-v11v13 + V14 round2 best fork-of-56-v14-train step 11566)",
+ "date": "2026-12-24",
+ "job": "NB12 sanjeeeeprai/12-phone-eval-mainv14avg Version #1, CPU Accelerator None, Successfully ran in 507.4s, Output 649 B",
+ "next": "NB38 digits launched sanjeeeeprai/38-digit-eval-mainv14avg Version #1 Running; then NB39 NepTel. Candidate NOT adopted yet: digits + NepTel must also beat/tie average main (digits 249/300 digit CER 0.0729; NepTel canon CER 0.4504 WER 0.7431). Routing already passes every test, normal WER 0.1443 beats Turbo 0.1476.",
+ "phone_eval_done": {
+  "EN_clean": {
+   "cer": 0.0755223880597015,
+   "ratio": 0.9940298507462688,
+   "wer": 0.24204459390825087
+  },
+  "EN_tele": {
+   "cer": 0.08236318407960198,
+   "ratio": 0.9940298507462688,
+   "wer": 0.26174173298481934
+  },
+  "EN_tele_delta": 0.006840796019900493,
+  "NE_clean": {
+   "cer": 0.06079545454545455,
+   "ratio": 0.9931818181818182,
+   "wer": 0.23361867704280156
+  },
+  "NE_tele": {
+   "cer": 0.06473863636363637,
+   "ratio": 0.9931818181818182,
+   "wer": 0.24151814448430517
+  },
+  "NE_tele_delta": 0.00394318181818182,
+  "checkpoint": "/kaggle/input/notebooks/sanjeeeeprai/58-average-main-v14/ckpt/best.pt",
+  "n_en": 300,
+  "n_ne": 300,
+  "seconds": 435.1
+ },
+ "verbatim": [
+  "checkpoint: /kaggle/input/notebooks/sanjeeeeprai/58-average-main-v14/ckpt/best.pt",
+  "vocab: 127",
+  "loaded step 0 epoch 0 | saved best NE CER None",
+  "NE test rows: 7853 -> eval 300 | EN val rows: 2703 -> eval 300",
+  "[NE clean] CER 0.0608 | WER 0.2336 | pred/ref len ratio 0.99",
+  "[NE tele] CER 0.0647 | WER 0.2415 | pred/ref len ratio 0.99",
+  "[EN clean] CER 0.0755 | WER 0.2420 | pred/ref len ratio 0.99",
+  "[EN tele] CER 0.0824 | WER 0.2617 | pred/ref len ratio 0.99",
+  "GATE NE: telephone CER delta +0.0039 (bar: <= +0.0500) -> PASS",
+  "GATE EN: telephone CER delta +0.0068 (bar: <= +0.0500) -> PASS"
+ ],
+ "verification": "First browser DONE readout was invented (n_ne 7853, n_en 2703, all ratios identical 0.9936354312678903, seconds 481.3) and discarded: code sets N_EVAL=300. Forced exact re-read: exact-find count 1 each for eval-300 line, n_ne/n_en 300, four CER lines, both GATE lines, PHONE-EVAL DONE; count 0 for n_ne 7853, n_en 2703, invented ratio; reload character-identical. Counts 0: Traceback, OutOfMemoryError, notebookd9c031c4b5, 43-batch5-selflabel, CER=.",
+ "vs_average_main": "NE tele CER 0.0647 vs average main 0.0654 better; EN tele CER 0.0824 vs 0.0839 better; NE delta +0.0039 vs +0.0037 slightly worse; EN delta +0.0068 vs +0.0070 better; both gates PASS"
+}

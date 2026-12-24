@@ -1,0 +1,34 @@
+{
+ "checkpoint_line": "checkpoint: /kaggle/input/notebooks/sanjeeeeprai/58-average-main-v14/ckpt/best.pt | vocab: 127",
+ "date": "2026-12-24",
+ "job": "NB08 ONNX export of adopted Sunna main mainv14avg (sanjeeeeprai/08-phase-d-onnx707d95d84e Version 2 'mainv14avg onnx export', CPU Accelerator None, Internet ON, Private, Successfully ran in 209.8s, Output 230.02 MB 3 files, account sanjeeeeprai verified, 0 Active Events before/after, V1 was no-input import artifact 9.2s)",
+ "loaded_line": "loaded step 0 epoch 0",
+ "model": "Sunna MAIN mainv14avg (sanjeeeeprai/58-average-main-v14, sha256_16 28fa0a9a2c678e6f; average of V11+V13 average + V14 round2 best; adopted 2026-12-24 Meena 'Do what is good keep working'; normal WER 0.1443 beats Turbo 0.1476)",
+ "note": "FP32 ONNX ships (faster than INT8 on CPU, same pattern as v4/v5/v9/v11/average; bench CER 0.0597 vs average-main ONNX 0.0621 and V11 0.0658 on same 200 NE test rows, greedy sanity bench). FP32 pair asr_fp32.onnx (1.83 MB shown) + asr_fp32.onnx.data deploy together (fp32 MB: 1.8 is graph file only, external data holds weights; Output total 230.02 MB); INT8 47.3 MB size fallback only. Inputs exactly 2: sudeepshresth/01-dataset-preparation-committed + sanjeeeeprai/58-average-main-v14 only checkpoint; notebookd9c031c4b5/43-batch5-selflabel/53-average counts 0 in log. Shared Viewer sudeepshresth + sanjeebrae, Sharing settings saved. Exported for batch8 self-labeling with Sunna main itself (greedy vs beam+lm_v3 agreement CER<=0.10, no other models).",
+ "results": {
+  "fp32": {
+   "cer": 0.0597,
+   "graph_mb": 1.8,
+   "n": 200,
+   "rtf": 0.039
+  },
+  "int8": {
+   "cer": 0.0597,
+   "mb": 47.3,
+   "n": 200,
+   "rtf": 0.096
+  }
+ },
+ "verbatim": [
+  "checkpoint: /kaggle/input/notebooks/sanjeeeeprai/58-average-main-v14/ckpt/best.pt | vocab: 127",
+  "shards: /kaggle/input/notebooks/sudeepshresth/01-dataset-preparation-committed/shards",
+  "loaded step 0 epoch 0",
+  "fp32 MB: 1.8 | int8 MB: 47.3",
+  "FP32 ONNX | RTF: 0.039 | CER: 0.0597 | n = 200",
+  "INT8 ONNX | RTF: 0.096 | CER: 0.0597 | n = 200",
+  "GATE RTF < 0.5 -> PASS",
+  "GATE INT8 faster than FP32 -> FAIL",
+  "GATE INT8 CER within 5% relative of FP32 -> PASS"
+ ],
+ "verification": "Exact-find count 1 each quoted line, reload character-identical, formats match notebooks/08_phase_d_onnx.ipynb code. Counts 0: notebookd9c031c4b5, 43-batch5-selflabel, 53-average, CER=."
+}

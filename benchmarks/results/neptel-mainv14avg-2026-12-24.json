@@ -1,0 +1,27 @@
+{
+ "checkpoint": "sanjeeeeprai/58-average-main-v14 ckpt/best.pt (mainv14avg: average of V11+V13 average main 53-average-v11v13 + V14 round2 best fork-of-56-v14-train step 11566)",
+ "date": "2026-12-24",
+ "full_exam_verdict": "Routing passes every test (normal WER 0.1443 vs main 0.1484, beats Turbo 0.1476; formal 0.3057 vs 0.3123; mixed 0.4158 vs 0.4179; English 0.2110/0.2120 vs 0.2140). Phone tele CER better both languages (NE 0.0647 vs 0.0654, EN 0.0824 vs 0.0839, both gates PASS; NE delta +0.0039 vs +0.0037 tiny worse). Digits WORSE (exact 247/300 vs 249/300, digit CER 0.0752 vs 0.0729). NepTel WER better, CER tiny worse. Strict every-test beat/tie gate FAILS on digits (and NepTel CER by 0.0004). Candidate NOT adopted automatically; adoption needs Meena word. If he keeps main, next lever batch8 fresh hunt + V15 from main; if he adopts candidate, ONNX export + V15 from candidate.",
+ "inputs": "ONLY sanjeeeeprai/58-average-main-v14 (shown as 58_average_main_v14, ckpt/best.pt + ckpt/manifest.json + vocab.json)",
+ "job": "NB39 sanjeeeeprai/39-neptel-eval-mainv14avg Version 2 scriptVersionId 387273938, CPU, Internet ON, Successfully ran in 181.7s, Output 72.19 kB neptel_eval_results.json, account sanjeeeeprai verified, quota 10h 14m available of 30h, 0 Active Events. V1 was Quick Save import artifact 9.7s, no cells executed.",
+ "neptel_eval_done": {
+  "canon_cer": 0.4507808855291572,
+  "canon_wer": 0.7389110320284042,
+  "n": 78,
+  "nopunct_cer": 0.45026910297877965,
+  "nopunct_wer": 0.7389110320284042,
+  "ref_words_canon": 1126,
+  "ref_words_nopunct": 1126
+ },
+ "next": "Meena decision: adopt mainv14avg as new main despite digits -2, or keep average main and train V15 from main with batch8. Do not launch V15/batch8 until decision recorded. NepTel eval-only, never train. FLEURS test exam-only.",
+ "verbatim": [
+  "checkpoint: /kaggle/input/notebooks/sanjeeeeprai/58-average-main-v14/ckpt/best.pt",
+  "vocab: 127",
+  "loaded step 0 epoch 0 | saved best NE CER None",
+  "[NepTel canon] n=78 CER 0.4508 | WER 0.7389",
+  "[NepTel nopunct] n=78 CER 0.4503 | WER 0.7389",
+  "NEPTEL-EVAL DONE {'n': 78, 'canon_cer': 0.4507808855291572, 'canon_wer': 0.7389110320284043, 'nopunct_cer': 0.45026910297877965, 'nopunct_wer': 0.7389110320284043, 'ref_words_canon': 1126, 'ref_words_nopunct': 1126}"
+ ],
+ "verification": "Exact-find count 1 each: [NepTel canon], [NepTel nopunct], NEPTEL-EVAL DONE. Counts 0: Traceback, notebookd9c031c4b5, 43-batch5-selflabel, CER=. Reload character-identical. Format matches notebooks/39_neptel_eval.ipynb code (n=78, CER not CER=).",
+ "vs_average_main": "NepTel canon WER 0.7389 vs average main 0.7431 BETTER; canon CER 0.4508 vs 0.4504 slightly worse by 0.0004. Real-call still weakest test."
+}

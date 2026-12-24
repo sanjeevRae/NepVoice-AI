@@ -1,0 +1,131 @@
+{
+ "checkpoint": "sanjeeeeprai/58-average-main-v14 ckpt/best.pt (mainv14avg: average of V11+V13 average main 53-average-v11v13 + V14 round2 best fork-of-56-v14-train step 11566; sha256_16 28fa0a9a2c678e6f)",
+ "date": "2026-12-24",
+ "job": "NB59 mainv14avg routing exam (sanjeeeeprai/59-mainv14avg-routing-exam Version #2, CPU, Successfully ran in 3607.0s, Output 1.62 kB)",
+ "note": "Routing beats/ties average main on every routed test under the same comparison used for NB57: normal old a09 WER 0.1443 vs average main 0.1484 and Turbo 0.1476 (now ahead of Turbo by 0.0033); formal lm_v3 a09 WER 0.3057 vs average lm_v3 a06 0.3123; mixed lm_v3 a09 WER 0.4158 vs average lm_v3 a06 0.4179; English old a09 WER 0.2110 / shipped old a06 0.2120 vs average old a06 0.2140. Candidate NOT adopted yet: NB12 phone, NB38 digits, NB39 NepTel on candidate still required, one launch per run. Duplicate caution resolved: NE NEW a09 rounded 0.0422/0.1498 equals NE OLD a06 rounded, full precision CER differs 0.04223116603367156 vs 0.042174479904767304, WER identical 0.1497782326850904.",
+ "routing": {
+  "english": "old LM a=0.9 b=1.5 best EN WER 0.2110 (shipped a06 0.2120)",
+  "formal_nepali": "lm_v3 a=0.9 b=1.5, FLEURS WER 0.3057",
+  "mixed": "lm_v3 a=0.9 b=1.5, CS WER 0.4158",
+  "normal_nepali": "old LM a=0.9 b=1.5, NE val WER 0.1443"
+ },
+ "routing_done": {
+  "checkpoint": "/kaggle/input/notebooks/sanjeeeeprai/58-average-main-v14/ckpt/best.pt",
+  "greedy": {
+   "CS": [
+    0.1959217910566995,
+    0.47634069400630913
+   ],
+   "EN": [
+    0.08737658945103914,
+    0.2714036706654363
+   ],
+   "FL": [
+    0.11029739362887057,
+    0.36460436937763907
+   ],
+   "NE": [
+    0.053625077943427246,
+    0.21562606618901398
+   ]
+  },
+  "new a=0.6 b=1.5": {
+   "CS": [
+    0.19156797347766172,
+    0.4182530186011095
+   ],
+   "EN": [
+    0.07740770619645806,
+    0.2125499846201169
+   ],
+   "FL": [
+    0.09949320561372244,
+    0.3106297044244538
+   ],
+   "NE": [
+    0.0429680857094269,
+    0.1531900375298533
+   ]
+  },
+  "new a=0.9 b=1.5": {
+   "CS": [
+    0.19805875656567673,
+    0.4157511149787882
+   ],
+   "EN": [
+    0.08019284699012716,
+    0.21326771249871834
+   ],
+   "FL": [
+    0.10133103141011361,
+    0.30567284743895723
+   ],
+   "NE": [
+    0.04223116603367156,
+    0.1497782326850904
+   ]
+  },
+  "old a=0.6 b=1.5": {
+   "CS": [
+    0.2029518084320265,
+    0.4529533340585228
+   ],
+   "EN": [
+    0.07679305443509661,
+    0.21203732184968727
+   ],
+   "FL": [
+    0.10637112942748941,
+    0.3291720212961263
+   ],
+   "NE": [
+    0.042174479904767304,
+    0.1497782326850904
+   ]
+  },
+  "old a=0.9 b=1.5": {
+   "CS": [
+    0.2242615486009866,
+    0.4744914608941586
+   ],
+   "EN": [
+    0.07973185816910607,
+    0.21101199630882805
+   ],
+   "FL": [
+    0.1104366228558699,
+    0.33045713236644025
+   ],
+   "NE": [
+    0.04234453829148008,
+    0.14431934493346982
+   ]
+  }
+ },
+ "verbatim": [
+  "[NE greedy] CER 0.0536 | WER 0.2156 (compare with NB11 eval for this checkpoint)",
+  "[EN greedy] CER 0.0874 | WER 0.2714",
+  "[CS greedy] CER 0.1959 | WER 0.4763 (held-out code-switched eval, 300 rows)",
+  "[FL greedy] CER 0.1103 | WER 0.3646 (FLEURS-ne test formal, n 300)",
+  "[NE beam OLD a=0.6 b=1.5] CER 0.0422 | WER 0.1498",
+  "[FL beam OLD a=0.6 b=1.5] CER 0.1064 | WER 0.3292",
+  "[CS beam OLD a=0.6 b=1.5] CER 0.2030 | WER 0.4530",
+  "[EN beam OLD a=0.6 b=1.5] CER 0.0768 | WER 0.2120",
+  "[NE beam OLD a=0.9 b=1.5] CER 0.0423 | WER 0.1443",
+  "[FL beam OLD a=0.9 b=1.5] CER 0.1104 | WER 0.3305",
+  "[CS beam OLD a=0.9 b=1.5] CER 0.2243 | WER 0.4745",
+  "[EN beam OLD a=0.9 b=1.5] CER 0.0797 | WER 0.2110",
+  "[NE beam NEW a=0.9 b=1.5] CER 0.0422 | WER 0.1498",
+  "[FL beam NEW a=0.9 b=1.5] CER 0.1013 | WER 0.3057",
+  "[CS beam NEW a=0.9 b=1.5] CER 0.1981 | WER 0.4158",
+  "[EN beam NEW a=0.9 b=1.5] CER 0.0802 | WER 0.2133",
+  "[NE beam NEW a=0.6 b=1.5] CER 0.0430 | WER 0.1532",
+  "[FL beam NEW a=0.6 b=1.5] CER 0.0995 | WER 0.3106",
+  "[CS beam NEW a=0.6 b=1.5] CER 0.1916 | WER 0.4183",
+  "[EN beam NEW a=0.6 b=1.5] CER 0.0774 | WER 0.2125",
+  "ROUTING normal NE: old a09 WER 0.1443 vs lm_v3 a09 WER 0.1498 vs shipped WER 0.1498",
+  "ROUTING formal FL: old a09 WER 0.3305 vs lm_v3 a09 WER 0.3057 vs shipped WER 0.3292 vs greedy WER 0.3646",
+  "ROUTING mixed CS: lm_v3 a09 WER 0.4158 vs old a09 WER 0.4745 vs shipped WER 0.4530",
+  "ROUTING EN: old shipped WER 0.2120 vs lm_v3 a06 WER 0.2125"
+ ]
+}

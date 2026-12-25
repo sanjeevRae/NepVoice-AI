@@ -30,7 +30,11 @@ one simultaneous call):
 
 ## 2. Staging smoke (after artifacts land per docs/deploy.md section 3)
 
-1. Verify artifacts against the manifest before starting:
+1. Pull artifacts with `python3 scripts/pull_sunna_assets.py`
+   (dry-run first; needs kaggle CLI + Meena's credentials on the box,
+   copies only the five pinned ASR files, then self-verifies), or
+   verify already-landed artifacts against the manifest before
+   starting:
    `python3 scripts/verify_sunna_assets.py --assets-dir /opt/nepvoice/assets/asr`
    must PASS (ONNX pair + size band, vocab 127 tokens, both LMs
    present/distinct/ARPA-shaped, best.pt sha256_16 28fa0a9a2c678e6f

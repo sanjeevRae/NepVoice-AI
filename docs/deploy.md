@@ -38,9 +38,17 @@ text out), POST /respond (kbContext-only), POST /synthesize (text in,
 | pawp onnx/ pairs + progress npz, config.yaml | HF Firoj112/pawp-tts-1.5m @ dfe0fd6f | assets/pawp/ (onnx/ inside) |
 | Qwen3-0.6B-Q8_0.gguf (~0.64 GB) | HF Qwen/Qwen3-0.6B-GGUF (official repo ships Q8_0 only) | assets/brain/ |
 
-Kaggle outputs are pulled through a Kaggle notebook that writes them to a
-public HF dataset repo (or via the Kaggle API with account credentials on
-the box); verify against release/sunna-v1-manifest.json before starting (`python3 scripts/verify_sunna_assets.py --assets-dir /opt/nepvoice/assets/asr` must PASS):
+Pull the four Kaggle outputs with the pinned script (needs the kaggle
+CLI plus Meena's Kaggle credentials on the box; the script only checks
+credentials exist, never reads/prints values, copies only the five
+wanted files, refuses to overwrite a differing asset without --force,
+and runs the verifier itself):
+
+    pip3 install --break-system-packages kaggle   # if CLI missing
+    python3 scripts/pull_sunna_assets.py --dry-run   # plan first
+    python3 scripts/pull_sunna_assets.py             # pull + verify
+
+Verify against release/sunna-v1-manifest.json before starting (`python3 scripts/verify_sunna_assets.py --assets-dir /opt/nepvoice/assets/asr` must PASS):
 checkpoint sha256_16 28fa0a9a2c678e6f, ONNX export output total 230.02 MB,
 FP32 RTF 0.039 / bench CER 0.0597 (n=200).
 

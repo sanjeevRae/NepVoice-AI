@@ -31,16 +31,18 @@ text out), POST /respond (kbContext-only), POST /synthesize (text in,
 
 | File(s) | Source | Destination |
 |---|---|---|
-| asr_fp32.onnx + asr_fp32.onnx.data | Kaggle NB08 final export output (epoch-18 best) | assets/asr/ |
-| vocab.json | Kaggle epoch-18 training output | assets/asr/ |
-| lm.arpa | Kaggle NB17 final output | assets/asr/ |
+| asr_fp32.onnx + asr_fp32.onnx.data | Kaggle sanjeeeeprai/08-phase-d-onnx707d95d84e V2 (Sunna V1 main export, see release/sunna-v1-manifest.json) | assets/asr/ |
+| vocab.json | Kaggle sanjeeeeprai/58-average-main-v14 output (127 tokens) | assets/asr/ |
+| lm.arpa (old LM) | Kaggle NB35 output sanjeebrae/notebookc7fa75ee9e | assets/asr/ |
+| lm_v3.arpa | Kaggle NB48 output sanjeebrae/notebook724be40b2c (formal/mixed routing; service wiring pending, see manifest) | assets/asr/ |
 | pawp onnx/ pairs + progress npz, config.yaml | HF Firoj112/pawp-tts-1.5m @ dfe0fd6f | assets/pawp/ (onnx/ inside) |
 | Qwen3-0.6B-Q8_0.gguf (~0.64 GB) | HF Qwen/Qwen3-0.6B-GGUF (official repo ships Q8_0 only) | assets/brain/ |
 
 Kaggle outputs are pulled through a Kaggle notebook that writes them to a
 public HF dataset repo (or via the Kaggle API with account credentials on
-the box); verify sizes against benchmarks/results records before starting:
-ONNX data sidecar ~181 MB, lm.arpa ~12 MB, best_cer 0.06773992404058726.
+the box); verify against release/sunna-v1-manifest.json before starting:
+checkpoint sha256_16 28fa0a9a2c678e6f, ONNX export output total 230.02 MB,
+FP32 RTF 0.039 / bench CER 0.0597 (n=200).
 
 ## 4. Brain (llama.cpp)
 
@@ -86,7 +88,7 @@ reaches the service on the same box/VPN.
 
 ## Notes
 
-- FP32 ASR ONNX ships (RTF 0.027 measured); INT8 is slower on CPU here.
+- FP32 ASR ONNX ships (V1 main RTF 0.039 measured, NB08 export); INT8 is slower on CPU here (RTF 0.096).
 - PAWP route for a mixed sentence picks the majority language's graph pair;
   code-mix quality is judged by the listening test, not assumed.
 - The PAWP voice is a fixed single speaker (no cloning on CPU). Sarita

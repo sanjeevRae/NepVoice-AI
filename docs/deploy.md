@@ -40,7 +40,7 @@ text out), POST /respond (kbContext-only), POST /synthesize (text in,
 
 Kaggle outputs are pulled through a Kaggle notebook that writes them to a
 public HF dataset repo (or via the Kaggle API with account credentials on
-the box); verify against release/sunna-v1-manifest.json before starting:
+the box); verify against release/sunna-v1-manifest.json before starting (`python3 scripts/verify_sunna_assets.py --assets-dir /opt/nepvoice/assets/asr` must PASS):
 checkpoint sha256_16 28fa0a9a2c678e6f, ONNX export output total 230.02 MB,
 FP32 RTF 0.039 / bench CER 0.0597 (n=200).
 

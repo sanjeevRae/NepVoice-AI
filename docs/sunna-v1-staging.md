@@ -30,10 +30,11 @@ one simultaneous call):
 
 ## 2. Staging smoke (after artifacts land per docs/deploy.md section 3)
 
-1. Verify artifacts against the manifest before starting: checkpoint
-   sha256_16 28fa0a9a2c678e6f lineage, ONNX export
-   sanjeeeeprai/08-phase-d-onnx707d95d84e V2, vocab 127 tokens,
-   lm.arpa (NB35) + lm_v3.arpa (NB48) both present.
+1. Verify artifacts against the manifest before starting:
+   `python3 scripts/verify_sunna_assets.py --assets-dir /opt/nepvoice/assets/asr`
+   must PASS (ONNX pair + size band, vocab 127 tokens, both LMs
+   present/distinct/ARPA-shaped, best.pt sha256_16 28fa0a9a2c678e6f
+   if pulled). It prints the NEPVOICE_* export lines on PASS.
 2. `python3 -m pytest tests/ -q` green on the box.
 3. `curl localhost:8080/health`: backends ready and `asr_modes` lists
    all four modes (normal, formal, mixed, english). Fewer than four

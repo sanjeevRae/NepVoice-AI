@@ -16,9 +16,11 @@ from src.service.brain import HANDOFF, Responder
 
 
 class StubASR:
-    def transcribe(self, wav, rate):
+    modes = ['english', 'formal', 'mixed', 'normal']
+
+    def transcribe(self, wav, rate, mode=None):
         assert rate == 16000
-        return 'नमस्ते'
+        return mode or 'नमस्ते'
 
 
 class StubTTS:
@@ -79,6 +81,18 @@ class TestHTTP(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertEqual(json.loads(body)['text'], 'नमस्ते')
 
+    def test_transcribe_mode(self):
+        code, body = self._req('POST', '/transcribe?mode=mixed',
+                               float_to_pcm16(np.zeros(1600, dtype=np.float32)))
+        self.assertEqual(code, 200)
+        self.assertEqual(json.loads(body)['text'], 'mixed')
+
+    def test_transcribe_bad_mode(self):
+        code, body = self._req('POST', '/transcribe?mode=hindi',
+                               float_to_pcm16(np.zeros(1600, dtype=np.float32)))
+        self.assertEqual(code, 400)
+        self.assertIn('unknown mode', json.loads(body)['error'])
+
     def test_respond(self):
         payload = json.dumps({'text': 'price?', 'context': {'kbContext': 'The price is Rs 15,000.'}}).encode()
         code, body = self._req('POST', '/respond', payload, 'application/json')
@@ -102,3 +116,38 @@ class ThinkStripTests(unittest.TestCase):
         self.assertEqual(_strip_think('reasoning </think>\n\nजवाफ।'), 'जवाफ।')
         self.assertEqual(_strip_think('<think>all of it'), '')
         self.assertEqual(_strip_think('plain answer'), 'plain answer')
+
+
+class TestLMRouting(unittest.TestCase):
+    def test_adopted_routes_both_lms(self):
+        from src.service.config import resolve_route
+        both = {'old', 'lm_v3'}
+        self.assertEqual(resolve_route('normal', both), ('old', 0.9, 1.0))
+        self.assertEqual(resolve_route('formal', both), ('lm_v3', 0.75, 1.0))
+        self.assertEqual(resolve_route('mixed', both), ('lm_v3', 0.75, 1.0))
+        self.assertEqual(resolve_route('english', both), ('old', 0.6, 1.0))
+
+    def test_single_lm_falls_back_to_legacy(self):
+        from src.service.config import resolve_route
+        # mixed needs lm_v3; with only old LM loaded use legacy a/b, not 0.75/1.0
+        self.assertEqual(resolve_route('mixed', {'old'}), ('old', 0.6, 1.5))
+        self.assertEqual(resolve_route('normal', {'lm_v3'}), ('lm_v3', 0.6, 1.5))
+
+    def test_no_lm_is_greedy_and_bad_mode_raises(self):
+        from src.service.config import resolve_route
+        self.assertIsNone(resolve_route('normal', set()))
+        with self.assertRaises(ValueError):
+            resolve_route('hindi', {'old'})
+
+    def test_config_env_mode_and_lm_v3(self):
+        import os
+        from unittest import mock
+        from src.service.config import Config
+        env = {'NEPVOICE_LM_V3_ARPA': '/x/lm_v3.arpa', 'NEPVOICE_ASR_MODE': 'mixed'}
+        with mock.patch.dict(os.environ, env, clear=False):
+            cfg = Config.from_env()
+        self.assertEqual(cfg.lm_v3_arpa, '/x/lm_v3.arpa')
+        self.assertEqual(cfg.asr_mode, 'mixed')
+        with mock.patch.dict(os.environ, {'NEPVOICE_ASR_MODE': 'hindi'}, clear=False):
+            with self.assertRaises(ValueError):
+                Config.from_env()

@@ -4,13 +4,15 @@ One call at a time: a single lock serialises the model stages, which matches
 the production target (one simultaneous phone call on 2 vCPU). The server is
 resident - backends load once at startup and stay loaded.
 """
+import inspect
 import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlparse
 
 from .audio import ASR_RATE, TTS_RATE, float_to_pcm16, pcm16_to_float
 from .brain import Responder
-from .config import Config
+from .config import LM_ROUTING, Config
 
 
 class Service:
@@ -25,6 +27,7 @@ class Service:
         self.status = {
             'asr': asr is not None,
             'asr_lm': bool(getattr(asr, 'lm', None)),
+            'asr_modes': list(getattr(asr, 'modes', []) or []),
             'brain_llm': bool(getattr(self.responder, 'llama_url', None)),
             'tts': tts is not None,
         }
@@ -37,7 +40,8 @@ class Service:
             try:
                 from .asr import OnnxASR
                 asr = OnnxASR(cfg.asr_onnx, cfg.vocab, threads=cfg.asr_threads,
-                              lm_path=cfg.lm_arpa, alpha=cfg.asr_alpha, beta=cfg.asr_beta)
+                              lm_path=cfg.lm_arpa, alpha=cfg.asr_alpha, beta=cfg.asr_beta,
+                              lm_v3_path=cfg.lm_v3_arpa, default_mode=cfg.asr_mode)
             except Exception as e:
                 errors['asr'] = str(e)
         if cfg.tts_dir:
@@ -73,18 +77,19 @@ def make_handler(service: Service):
             return self.rfile.read(n) if n else b''
 
         def do_GET(self):
-            if self.path == '/health':
+            if urlparse(self.path).path == '/health':
                 self._json(200, {'ok': True, 'backends': service.status})
             else:
                 self._json(404, {'error': 'not found'})
 
         def do_POST(self):
             try:
-                if self.path == '/transcribe':
+                path = urlparse(self.path).path
+                if path == '/transcribe':
                     return self._transcribe()
-                if self.path == '/respond':
+                if path == '/respond':
                     return self._respond()
-                if self.path == '/synthesize':
+                if path == '/synthesize':
                     return self._synthesize()
                 return self._json(404, {'error': 'not found'})
             except Exception as e:  # never leak a stack trace to the caller
@@ -93,9 +98,21 @@ def make_handler(service: Service):
         def _transcribe(self):
             if service.asr is None:
                 return self._json(503, {'error': 'ASR backend unavailable'})
+            mode = parse_qs(urlparse(self.path).query).get('mode', [None])[0]
+            if mode is not None and mode not in LM_ROUTING:
+                return self._json(400, {'error': f'unknown mode {mode!r}; '
+                                        f'expected one of {sorted(LM_ROUTING)}'})
             raw = self._body()
+            params = inspect.signature(service.asr.transcribe).parameters
+            supports_mode = 'mode' in params or any(
+                q.kind is inspect.Parameter.VAR_KEYWORD for q in params.values())
+            if mode is not None and not supports_mode:
+                return self._json(400, {'error': 'ASR backend has no mode support'})
             with service.lock:
-                text = service.asr.transcribe(pcm16_to_float(raw), ASR_RATE)
+                if supports_mode:
+                    text = service.asr.transcribe(pcm16_to_float(raw), ASR_RATE, mode=mode)
+                else:
+                    text = service.asr.transcribe(pcm16_to_float(raw), ASR_RATE)
             return self._json(200, {'text': text})
 
         def _respond(self):

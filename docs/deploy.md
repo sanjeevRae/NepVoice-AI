@@ -34,7 +34,7 @@ text out), POST /respond (kbContext-only), POST /synthesize (text in,
 | asr_fp32.onnx + asr_fp32.onnx.data | Kaggle sanjeeeeprai/08-phase-d-onnx707d95d84e V2 (Sunna V1 main export, see release/sunna-v1-manifest.json) | assets/asr/ |
 | vocab.json | Kaggle sanjeeeeprai/58-average-main-v14 output (127 tokens) | assets/asr/ |
 | lm.arpa (old LM) | Kaggle NB35 output sanjeebrae/notebookc7fa75ee9e | assets/asr/ |
-| lm_v3.arpa | Kaggle NB48 output sanjeebrae/notebook724be40b2c (formal/mixed routing; service wiring pending, see manifest) | assets/asr/ |
+| lm_v3.arpa | Kaggle NB48 output sanjeebrae/notebook724be40b2c (formal/mixed routing, wired in service) | assets/asr/ |
 | pawp onnx/ pairs + progress npz, config.yaml | HF Firoj112/pawp-tts-1.5m @ dfe0fd6f | assets/pawp/ (onnx/ inside) |
 | Qwen3-0.6B-Q8_0.gguf (~0.64 GB) | HF Qwen/Qwen3-0.6B-GGUF (official repo ships Q8_0 only) | assets/brain/ |
 
@@ -61,13 +61,15 @@ extractive responder if the server is down.
 
     export NEPVOICE_HOST=127.0.0.1
     export NEPVOICE_PORT=8080
-    export NEPVOICE_ASR_MODEL=/opt/nepvoice/assets/asr/asr_fp32.onnx
-    export NEPVOICE_ASR_VOCAB=/opt/nepvoice/assets/asr/vocab.json
+    export NEPVOICE_ASR_ONNX=/opt/nepvoice/assets/asr/asr_fp32.onnx
+    export NEPVOICE_VOCAB=/opt/nepvoice/assets/asr/vocab.json
     export NEPVOICE_LM_ARPA=/opt/nepvoice/assets/asr/lm.arpa
+    export NEPVOICE_LM_V3_ARPA=/opt/nepvoice/assets/asr/lm_v3.arpa
+    export NEPVOICE_ASR_MODE=normal
     export NEPVOICE_TTS_DIR=/opt/nepvoice/assets/pawp
     export NEPVOICE_PAWP_SRC=/opt/nepvoice/vendor/pawp/src
-    export NEPVOICE_LLAMA_URL=http://127.0.0.1:8090
-    export NEPVOICE_THREADS=2
+    export LLAMA_SERVER_URL=http://127.0.0.1:8090
+    export NEPVOICE_ASR_THREADS=2
     cd /opt/nepvoice && python3 -m src.service.app
 
 Run both processes under systemd units (llama-server + nepvoice), restart
@@ -80,7 +82,10 @@ reaches the service on the same box/VPN.
 2. `curl localhost:8080/health` - backends report ready.
 3. /synthesize a Nepali sentence and an English sentence with an uncommon
    word (proves espeak path) - listen to both.
-4. /transcribe a recorded 16 kHz call clip - check text sanity.
+4. /transcribe a recorded 16 kHz call clip - check text sanity. Mode is
+   caller-picked (no auto language ID yet): POST /transcribe?mode=normal
+   (default), formal, mixed, or english; /health lists asr_modes that have
+   their exact LM loaded. Both LM files must be set for all four modes.
 5. /respond with a sample kbContext - answer must use ONLY the context.
 6. Real-call audio: re-check the non-speech gate (src/service/audio.py
    thresholds were tuned on synthetic probes) - adjust only on measurement.

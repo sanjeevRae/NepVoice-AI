@@ -32,10 +32,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # (kaggle kernel slug, wanted basenames in its output, what it is)
 SOURCES = [
-    ("sanjeeeeprai/08-phase-d-onnx707d95d84e",
+    ("sanjeeeeprai/main75v15br225-onnx-export",
      ["asr_fp32.onnx", "asr_fp32.onnx.data"],
-     "Sunna V1 FP32 ONNX pair (NB08 V2, manifest onnx.kaggle)"),
-    ("sanjeeeeprai/58-average-main-v14",
+     "Sunna V1 FP32 ONNX pair (new main export V2, manifest onnx.kaggle)"),
+    ("sanjeeeeprai/71-weighted-average-main-v15br2",
      ["vocab.json"],
      "vocab, 127 tokens (frozen checkpoint output; best.pt not pulled)"),
     ("sanjeebrae/notebookc7fa75ee9e",

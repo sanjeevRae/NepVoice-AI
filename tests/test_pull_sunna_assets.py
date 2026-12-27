@@ -32,7 +32,7 @@ def test_sources_match_manifest():
     manifest = json.loads(
         (ROOT / "release" / "sunna-v1-manifest.json").read_text())
     slugs = [s for s, _n, _note in mod.SOURCES]
-    assert "sanjeeeeprai/08-phase-d-onnx707d95d84e" in slugs
+    assert "sanjeeeeprai/main75v15br225-onnx-export" in slugs
     assert manifest["onnx"]["kaggle"].startswith(slugs[0])
     assert manifest["checkpoint"]["kaggle"] in slugs
     assert WANTED == {"asr_fp32.onnx", "asr_fp32.onnx.data",
@@ -89,6 +89,6 @@ def test_dry_run_downloads_nothing(tmp_path, capsys):
                    "--work-dir", str(tmp_path / "w")])
     out = capsys.readouterr().out
     assert rc == 0
-    assert "kaggle kernels output sanjeeeeprai/58-average-main-v14" in out
+    assert "kaggle kernels output sanjeeeeprai/71-weighted-average-main-v15br2" in out
     assert not (tmp_path / "a").exists()
     assert not (tmp_path / "w").exists()

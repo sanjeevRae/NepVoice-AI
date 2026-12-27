@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-# Adopted 2026-12-25 (NB66 grid on the frozen V1 main, see
+# Adopted 2026-12-28 (NB73 grid on the weighted-average main, see
 # release/sunna-v1-manifest.json): per-language LM routing.
 # mode -> (lm key, alpha, beta). 'old' = NB35 lm.arpa, 'lm_v3' = NB48 lm_v3.arpa.
 LM_ROUTING = {

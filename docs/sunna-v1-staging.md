@@ -37,7 +37,7 @@ one simultaneous call):
    starting:
    `python3 scripts/verify_sunna_assets.py --assets-dir /opt/nepvoice/assets/asr`
    must PASS (ONNX pair + size band, vocab 127 tokens, both LMs
-   present/distinct/ARPA-shaped, best.pt sha256_16 28fa0a9a2c678e6f
+   present/distinct/ARPA-shaped, best.pt sha256_16 ef3c9f7004a651aa
    if pulled). It prints the NEPVOICE_* export lines on PASS.
 2. `python3 -m pytest tests/ -q` green on the box.
 3. `curl localhost:8080/health`: backends ready and `asr_modes` lists
@@ -51,7 +51,7 @@ one simultaneous call):
 
 ## 3. Same-audio Sunna vs Turbo benchmark (before any public claim)
 
-Current standing, honestly: Sunna normal Nepali WER 0.1430 (NB66 LM
+Current standing, honestly: Sunna normal Nepali WER 0.1419 (NB73 LM
 grid, NE val 1000, exam_style scoring) vs the recorded Turbo
 reference 0.1476. Those two numbers were NOT produced in one run on
 identical rows with identical scoring, so "beats Turbo" is not yet a
@@ -65,7 +65,7 @@ Protocol:
   never trained on); mixed = CS eval 300 rows; english = EN val 500.
   Headline set is normal; the other three are reported alongside.
 - Sunna hyps: frozen V1 candidate, routed LM per set (manifest
-  routing table), beam settings exactly as NB66.
+  routing table), beam settings exactly as NB73.
 - Turbo hyps: Whisper Large Turbo, language forced per set (ne for
   normal/formal, en for english, ne for mixed), temperature 0, no
   initial prompt, no vocabulary biasing. Record model revision,
@@ -74,7 +74,7 @@ Protocol:
   Raw outputs saved unedited; all normalisation happens in the scorer.
 - Score with benchmarks/same_audio_score.py (refuses id mismatches).
   Report all three scorings: canon_both (headline), exam_style
-  (continuity with 0.1430), punct_strip (punctuation sensitivity).
+  (continuity with 0.1419), punct_strip (punctuation sensitivity).
 - Claim rule: public beats-Turbo wording only if Sunna WER < Turbo
   WER under BOTH canon_both and punct_strip on the normal set, same
   rows, same engine. A tie or a punctuation-only win is not a claim.

@@ -7,9 +7,9 @@ Final export (NB08 on the epoch-18 best checkpoint, 2026-12-09): FP32 RTF
 0.027, INT8 again slower - FP32 confirmed.
 
 Decoder: beam search + char LM with per-language routing adopted
-2026-12-25 (NB66 grid on the frozen V1 main; config.LM_ROUTING: normal
-old-LM a=0.9 b=1.0, formal/mixed lm_v3 a=0.75 b=1.0, english old-LM
-a=0.6 b=1.0). The caller picks the mode; there is no auto language ID yet,
+2026-12-28 (NB73 grid on the weighted-average main; config.LM_ROUTING:
+normal old-LM a=0.9 b=0.5, formal/mixed lm_v3 a=0.6 b=0.5, english
+old-LM a=0.75 b=0.5). The caller picks the mode; there is no auto language ID yet,
 so the default mode is 'normal'. With only one LM loaded, modes needing
 the other LM fall back to legacy alpha/beta on the loaded LM. No LM
 configured = greedy CTC decode. Non-speech audio returns '' via the energy +

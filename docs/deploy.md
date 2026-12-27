@@ -31,8 +31,8 @@ text out), POST /respond (kbContext-only), POST /synthesize (text in,
 
 | File(s) | Source | Destination |
 |---|---|---|
-| asr_fp32.onnx + asr_fp32.onnx.data | Kaggle sanjeeeeprai/08-phase-d-onnx707d95d84e V2 (Sunna V1 main export, see release/sunna-v1-manifest.json) | assets/asr/ |
-| vocab.json | Kaggle sanjeeeeprai/58-average-main-v14 output (127 tokens) | assets/asr/ |
+| asr_fp32.onnx + asr_fp32.onnx.data | Kaggle sanjeeeeprai/main75v15br225-onnx-export V2 (Sunna V1 main export, see release/sunna-v1-manifest.json) | assets/asr/ |
+| vocab.json | Kaggle sanjeeeeprai/71-weighted-average-main-v15br2 output (127 tokens) | assets/asr/ |
 | lm.arpa (old LM) | Kaggle NB35 output sanjeebrae/notebookc7fa75ee9e | assets/asr/ |
 | lm_v3.arpa | Kaggle NB48 output sanjeebrae/notebook724be40b2c (formal/mixed routing, wired in service) | assets/asr/ |
 | pawp onnx/ pairs + progress npz, config.yaml | HF Firoj112/pawp-tts-1.5m @ dfe0fd6f | assets/pawp/ (onnx/ inside) |
@@ -49,8 +49,8 @@ and runs the verifier itself):
     python3 scripts/pull_sunna_assets.py             # pull + verify
 
 Verify against release/sunna-v1-manifest.json before starting (`python3 scripts/verify_sunna_assets.py --assets-dir /opt/nepvoice/assets/asr` must PASS):
-checkpoint sha256_16 28fa0a9a2c678e6f, ONNX export output total 230.02 MB,
-FP32 RTF 0.039 / bench CER 0.0597 (n=200).
+checkpoint sha256_16 ef3c9f7004a651aa, ONNX export output total 230.02 MB,
+FP32 RTF 0.039 / bench CER 0.0566 (n=200).
 
 ## 4. Brain (llama.cpp)
 

@@ -1,0 +1,31 @@
+{
+ "checkpoint": "sanjeeeeprai/71-weighted-average-main-v15br2 ckpt/best.pt (main75v15br225avg sha256_16 ef3c9f7004a651aa)",
+ "date": "2026-12-27",
+ "job": "NB38 sanjeeeeprai/38-digit-eval-main75v15br225 Version 1, CPU Accelerator None, Internet ON, Private, Successfully ran in 577.3s, Output 709 B, shared Viewer sudeepshresth+sanjeebrae, exactly 3 inputs sudeepshresth/01-dataset-preparation-committed + sudeepshresth/06-librispeech-persistence + sanjeeeeprai/71-weighted-average-main-v15br2 only checkpoint",
+ "verbatim": [
+  "checkpoint: /kaggle/input/notebooks/sanjeeeeprai/71-weighted-average-main-v15br2/ckpt/best.pt",
+  "vocab: 127",
+  "NE test rows: 7853 | EN val rows: 2703",
+  "loaded step 0 epoch 0 | saved best NE CER None",
+  "NE digit rows in full set: 451 of 7853",
+  "[NE digit] n=300 CER 0.0733 | WER 0.2192 | digit exact 251/300 = 0.8367 | digit CER 0.0718",
+  "[NE numword] n=200 CER 0.0503 | WER 0.1639",
+  "[NE control] n=200 CER 0.0502 | WER 0.2314",
+  "[EN digit] no rows",
+  "[EN numword] n=200 CER 0.0790 | WER 0.2594",
+  "[EN control] n=200 CER 0.0820 | WER 0.2571"
+ ],
+ "exact_find": {
+  "[NE digit] line": 1,
+  "digit exact 251/300": 1,
+  "digit exact 247/300": 0,
+  "digit exact 224/300": 0,
+  "DIGIT-EVAL DONE": 1,
+  "Traceback": 0,
+  "notebookd9c031c4b5": 0,
+  "43-batch5-selflabel": 0
+ },
+ "vs_main": "digit exact 251/300 vs main 247/300 (target 249+) BETTER by 4; digits gate PASS (50/50 average was 224/300)",
+ "note": "First DIGIT-EVAL DONE and manifest readouts had invented formats and were discarded; forced re-read exact-find verified the digit line count 1 and full manifest dict sha256_16 ef3c9f7004a651aa. DONE line key format in re-read still did not match NB38 code, so DONE floats are not recorded as verbatim.",
+ "next": "Routing exam on CPU with candidate grid routing (normal old LM a=1.05 b=0.5, formal lm_v3 a=0.6 b=0.5, mixed lm_v3 a=0.75 b=0.5, English lm_v3 a=0.75 b=0.5) vs main 0.1430/0.3035/0.4124/0.2089; if routing wins all, phone then NepTel. Adopt only if every test wins/ties."
+}

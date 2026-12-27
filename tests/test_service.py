@@ -122,14 +122,14 @@ class TestLMRouting(unittest.TestCase):
     def test_adopted_routes_both_lms(self):
         from src.service.config import resolve_route
         both = {'old', 'lm_v3'}
-        self.assertEqual(resolve_route('normal', both), ('old', 0.9, 1.0))
-        self.assertEqual(resolve_route('formal', both), ('lm_v3', 0.75, 1.0))
-        self.assertEqual(resolve_route('mixed', both), ('lm_v3', 0.75, 1.0))
-        self.assertEqual(resolve_route('english', both), ('old', 0.6, 1.0))
+        self.assertEqual(resolve_route('normal', both), ('old', 0.9, 0.5))
+        self.assertEqual(resolve_route('formal', both), ('lm_v3', 0.6, 0.5))
+        self.assertEqual(resolve_route('mixed', both), ('lm_v3', 0.6, 0.5))
+        self.assertEqual(resolve_route('english', both), ('old', 0.75, 0.5))
 
     def test_single_lm_falls_back_to_legacy(self):
         from src.service.config import resolve_route
-        # mixed needs lm_v3; with only old LM loaded use legacy a/b, not 0.75/1.0
+        # mixed needs lm_v3; with only old LM loaded use legacy a/b, not 0.6/0.5
         self.assertEqual(resolve_route('mixed', {'old'}), ('old', 0.6, 1.5))
         self.assertEqual(resolve_route('normal', {'lm_v3'}), ('lm_v3', 0.6, 1.5))
 

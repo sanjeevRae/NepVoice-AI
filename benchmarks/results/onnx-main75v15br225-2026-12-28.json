@@ -1,0 +1,35 @@
+{
+ "checkpoint_line": "checkpoint: /kaggle/input/notebooks/sanjeeeeprai/71-weighted-average-main-v15br2/ckpt/best.pt | voca (log cell truncates; vocab: 127 not visible as text)",
+ "date": "2026-12-28",
+ "job": "NB08 ONNX export of adopted Sunna new main main75v15br225avg (sanjeeeeprai/main75v15br225-onnx-export Version 2 'main75v15br225 onnx export', scriptVersionId 389169756, CPU Accelerator None, Internet ON, Private, Successfully ran in 190.8s, Output 230.02 MB 3 files asr_fp32.onnx + asr_fp32.onnx.data + asr_int8.onnx, account sanjeeeeprai verified, V1 was import placeholder 8.3s)",
+ "loaded_line": "loaded step 0 epoch 0",
+ "model": "Sunna NEW MAIN main75v15br225avg (sanjeeeeprai/71-weighted-average-main-v15br2, sha256_16 ef3c9f7004a651aa; weighted 0.75 old main 28fa0a9a2c678e6f + 0.25 V15b round2 step 12636; adopted 2026-12-28 under delegated every-test rule, all 8 tests win: normal 0.1419 formal 0.3020 mixed 0.4075 English 0.2060 digits 251/300 phone tele NE 0.0644 EN 0.0818 NepTel WER 0.7378)",
+ "note": "FP32 ONNX ships (faster than INT8 on CPU; bench CER 0.0566 vs old main ONNX 0.0597 same 200 NE test rows). FP32 pair asr_fp32.onnx (1.8 MB graph) + asr_fp32.onnx.data deploy together; INT8 47.3 MB size fallback only. Inputs exactly 2: sudeepshresth/01-dataset-preparation-committed + sanjeeeeprai/71-weighted-average-main-v15br2 only checkpoint; notebookd9c031c4b5/43-batch5-selflabel counts 0. Shared Viewer sudeepshresth + sanjeebrae, Sharing settings saved. Queued V15b round3 GPU copies undisturbed, still Queued after launch. Service LM routing updated same day to normal old a0.9 b0.5 / formal lm_v3 a0.6 b0.5 / mixed lm_v3 a0.6 b0.5 / english old a0.75 b0.5.",
+ "results": {
+  "fp32": {
+   "cer": 0.0566,
+   "graph_mb": 1.8,
+   "n": 200,
+   "rtf": 0.039
+  },
+  "int8": {
+   "cer": 0.056,
+   "mb": 47.3,
+   "n": 200,
+   "rtf": 0.082
+  }
+ },
+ "verbatim": [
+  "checkpoint: /kaggle/input/notebooks/sanjeeeeprai/71-weighted-average-main-v15br2/ckpt/best.pt | voca",
+  "shards: /kaggle/input/notebooks/sudeepshresth/01-dataset-preparation-committed/shards",
+  "params: 45.2M",
+  "loaded step 0 epoch 0",
+  "fp32 MB: 1.8 | int8 MB: 47.3",
+  "FP32 ONNX | RTF: 0.039 | CER: 0.0566 | n = 200",
+  "INT8 ONNX | RTF: 0.082 | CER: 0.056 | n = 200",
+  "GATE RTF < 0.5 -> PASS",
+  "GATE INT8 faster than FP32 -> FAIL",
+  "GATE INT8 CER within 5% relative of FP32 -> PASS"
+ ],
+ "verification": "First readout invented-format (GATE size/cer/rtf, dev files shards, CER 0.1180) discarded, never quote. Forced exact-find re-reads reload-identical, code-format lines count 1 each. Counts 0: notebookd9c031c4b5, 43-batch5-selflabel, GATE size, GATE cer, dev files."
+}

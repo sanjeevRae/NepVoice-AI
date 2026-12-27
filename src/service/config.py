@@ -8,10 +8,10 @@ from pathlib import Path
 # release/sunna-v1-manifest.json): per-language LM routing.
 # mode -> (lm key, alpha, beta). 'old' = NB35 lm.arpa, 'lm_v3' = NB48 lm_v3.arpa.
 LM_ROUTING = {
-    'normal': ('old', 0.9, 1.0),    # normal Nepali WER 0.1430
-    'formal': ('lm_v3', 0.75, 1.0),  # formal Nepali (FLEURS) WER 0.3035
-    'mixed': ('lm_v3', 0.75, 1.0),   # code-switch WER 0.4124
-    'english': ('old', 0.6, 1.0),    # English WER 0.2089
+    'normal': ('old', 0.9, 0.5),    # normal Nepali WER 0.1419
+    'formal': ('lm_v3', 0.6, 0.5),   # formal Nepali (FLEURS) WER 0.3020
+    'mixed': ('lm_v3', 0.6, 0.5),    # code-switch WER 0.4075
+    'english': ('old', 0.75, 0.5),   # English WER 0.2060
 }
 DEFAULT_MODE = 'normal'
 

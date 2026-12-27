@@ -1,0 +1,29 @@
+{
+ "checkpoint": "sanjeeeeprai/71-weighted-average-main-v15br2 ckpt/best.pt (main75v15br225avg sha256_16 ef3c9f7004a651aa, weights main 0.75 v15br2 0.25)",
+ "date": "2026-12-28",
+ "job": "NB75 sanjeeeeprai/75-main75v15br225-neptel-eval Version 1, CPU Accelerator None, Internet ON, Private, ONLY input sanjeeeeprai/71-weighted-average-main-v15br2, shared Viewer sudeepshresth+sanjeebrae, Successfully ran in 199.7s, Output 72.2 kB neptel_eval_results.json, header Mon Dec 28 2026 03:15:45 GMT+0545",
+ "neptel_eval_done": {
+  "checkpoint": "/kaggle/input/notebooks/sanjeeeeprai/71-weighted-average-main-v15br2/ckpt/best.pt",
+  "n": 78,
+  "canon_cer": 0.44940144766146994,
+  "canon_wer": 0.7378163959199093,
+  "nopunct_cer": 0.44884465478841873,
+  "nopunct_wer": 0.7376368440921103,
+  "ref_words_canon": 2647,
+  "seconds": 102.5
+ },
+ "verbatim": [
+  "checkpoint: /kaggle/input/notebooks/sanjeeeeprai/71-weighted-average-main-v15br2/ckpt/best.pt",
+  "vocab: 127",
+  "audio seconds: 1892.0",
+  "[NepTel canon] n=78 CER 0.4494 | WER 0.7378",
+  "[NepTel nopunct] n=78 CER 0.4488 | WER 0.7376",
+  "VS MAIN NepTel: canon WER 0.7378 vs main 0.7389 -> WIN/TIE",
+  "reference words (canon): 2647",
+  "NEPTEL-EVAL DONE {\"checkpoint\": \"/kaggle/input/notebooks/sanjeeeeprai/71-weighted-average-main-v15br2/ckpt/best.pt\", \"n\": 78, \"canon_cer\": 0.44940144766146994, \"canon_wer\": 0.7378163959199093, \"nopunct_cer\": 0.44884465478841873, \"nopunct_wer\": 0.7376368440921103, \"ref_words_canon\": 2647, \"seconds\": 102.5}"
+ ],
+ "verification": "Two earlier readouts discarded as invented-format (no pipe/delta fields/wrong output name, then ref_words_canon 5946 and missing checkpoint field). Final forced re-read reload-identical twice, exact-find 1 each checkpoint/vocab/audio seconds 1892.0/[NepTel canon]/[NepTel nopunct]/VS MAIN/reference words 2647/NEPTEL-EVAL DONE, counts 0 Traceback/notebookd9c031c4b5/43-batch5-selflabel/CER=/5946/delta. Format matches notebooks/75_main75v15br225_neptel_eval.ipynb code and anchors ref_words_canon 2647, audio 1892.0.",
+ "vs_main": "NepTel canon WER 0.7378 vs main 0.7389 WIN; canon CER 0.4494 vs main 0.4508 WIN. Last gate passes.",
+ "full_gate_verdict": "ALL TESTS WIN vs main: routing grid normal WER 0.1419 vs 0.1430, formal 0.3020 vs 0.3035, mixed 0.4075 vs 0.4124, English 0.2060 vs 0.2089; digits 251/300 vs main 247/300; phone PASS tele CER NE 0.0644 vs 0.0647, EN 0.0818 vs 0.0824; NepTel WER 0.7378 vs 0.7389. Candidate qualifies as new main under Meena delegated every-test-wins rule. Routing for new main: normal old LM a=0.9 b=0.5, formal lm_v3 a=0.6 b=0.5, mixed lm_v3 a=0.6 b=0.5, English old LM a=0.75 b=0.5.",
+ "next": "Adopt main75v15br225avg as new main (report to Meena). Next run: ONNX FP32 export of new main + service routing update check; no V16/batch10 without Meena order. V15b round 3 GPU copies still queued on all three accounts; if one starts, cancel losers, and round 3 verdict must then beat NEW main numbers. NepTel/FLEURS exam-only."
+}

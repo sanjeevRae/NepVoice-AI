@@ -1,0 +1,13 @@
+{
+ "model": "Sunna weighted average 0.75 main + 0.25 V15b-round2 (sanjeeeeprai/71-weighted-average-main-v15br2 ckpt/best.pt, run main75v15br225avg, sha256_16 ef3c9f7004a651aa, weights main 0.75 / v15br2 0.25)",
+ "exam_notebook": "sanjeeeeprai/73-main75v15br225-lm-grid Version 1, Successfully ran in 8578.0s, CPU Accelerator None, Output 4.97 kB (grid_results.json), header Mon Dec 28 2026 00:02:46 GMT+0545",
+ "readout_warning": "First completion readout invented EN WER 0.0742 vs main 0.0758 and a GRID DONE summary dict; discarded, never quote. Earlier 02:11 partial CS line (a=0.5, WER 0.4025 vs main 0.4029) also impossible in code (CS alphas 0.6/0.75/0.9, main 0.4124); discarded. Lines below from forced exact-find re-read, reload-identical, formats match notebook code.",
+ "verbatim": [
+  "#45 2944.2s GRID BEST NE OLD a=0.9 b=0.5 CER 0.0417 WER 0.1419 vs main 0.1430 | WIN",
+  "#58 4823.0s GRID BEST FL NEW a=0.6 b=0.5 CER 0.0987 WER 0.3020 vs main 0.3035 | WIN",
+  "#71 6685.3s GRID BEST CS NEW a=0.6 b=0.5 CER 0.1896 WER 0.4075 vs main 0.4124 | WIN",
+  "#84 8560.6s GRID BEST EN OLD a=0.75 b=0.5 CER 0.0775 WER 0.2060 vs main 0.2089 | WIN"
+ ],
+ "routing": "normal old LM a=0.9 b=0.5, formal lm_v3 a=0.6 b=0.5, mixed lm_v3 a=0.6 b=0.5, English old LM a=0.75 b=0.5",
+ "vs_main": "Grid wins all four vs main (normal 0.1419 vs 0.1430, formal 0.3020 vs 0.3035, mixed 0.4075 vs 0.4124, English 0.2060 vs 0.2089). Digits already PASS 251/300. Phone then NepTel follow; no adoption unless every test wins. V15b round 3 still queued on all three accounts at 2026-12-28 02:43 NPT."
+}

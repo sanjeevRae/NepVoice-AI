@@ -1,0 +1,19 @@
+{
+ "model": "Sunna weighted average 0.75 main + 0.25 V15b-round2 (sanjeeeeprai/71-weighted-average-main-v15br2 ckpt/best.pt, run main75v15br225avg, sha256_16 ef3c9f7004a651aa, weights main 0.75 / v15br2 0.25)",
+ "exam_notebook": "sanjeeeeprai/74-main75v15br225-phone-eval Version 2, Successfully ran in 521.2s, CPU Accelerator None, Internet ON, Private, Output 646 B (phone_eval_results.json), header Mon Dec 28 2026 02:50:15 GMT+0545, shared Viewer sudeepshresth+sanjeebrae. Version 1 auto-ran on import before inputs attached and failed in 12.7s on notebook JSON validation (outputs required); Version 2 is the scored run.",
+ "inputs": "exactly 3: sudeepshresth/01-dataset-preparation-committed, sudeepshresth/06-librispeech-persistence, sanjeeeeprai/71-weighted-average-main-v15br2 only checkpoint",
+ "readout_warning": "PHONE-EVAL DONE readout format did not match notebook code (code prints full results dict with cer/wer/ratio per condition); DONE line discarded, not quoted. Lines below exact-find count 1 each, reload-identical, formats match NB12/NB74 code.",
+ "verbatim": [
+  "checkpoint: /kaggle/input/notebooks/sanjeeeeprai/71-weighted-average-main-v15br2/ckpt/best.pt",
+  "vocab: 127",
+  "[NE clean] CER 0.0597 | WER 0.2291 | pred/ref len ratio 0.99",
+  "[NE tele] CER 0.0644 | WER 0.2393 | pred/ref len ratio 0.99",
+  "[EN clean] CER 0.0753 | WER 0.2400 | pred/ref len ratio 0.99",
+  "[EN tele] CER 0.0818 | WER 0.2594 | pred/ref len ratio 0.99",
+  "GATE NE: telephone CER delta +0.0046 (bar: <= +0.0500) -> PASS",
+  "GATE EN: telephone CER delta +0.0065 (bar: <= +0.0500) -> PASS",
+  "VS MAIN NE: tele CER 0.0644 vs main 0.0647 -> WIN/TIE",
+  "VS MAIN EN: tele CER 0.0818 vs main 0.0824 -> WIN/TIE"
+ ],
+ "vs_main": "Phone PASS both languages; tele CER beats main NE 0.0644 vs 0.0647 and EN 0.0818 vs 0.0824. Grid already won all four, digits PASS 251/300. NepTel is the last exam; no adoption unless NepTel WER <= 0.7389. V15b round 3 still queued on all three accounts at 2026-12-28 02:59 NPT."
+}

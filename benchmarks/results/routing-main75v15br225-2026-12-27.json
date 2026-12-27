@@ -1,0 +1,31 @@
+{
+ "model": "Sunna weighted average 0.75 main + 0.25 V15b-round2 (sanjeeeeprai/71-weighted-average-main-v15br2 ckpt/best.pt, run main75v15br225avg, sha256_16 ef3c9f7004a651aa, bytes 181086601; parents main sanjeeeeprai/58-average-main-v14 sha256_16 28fa0a9a2c678e6f weight 0.75 and V15b round2 sudeepshresth/fork-of-64-v15b-train step 12636 best_cer 0.05237798310753359 sha256_16 325599a028fd2e3a weight 0.25)",
+ "exam_notebook": "sanjeeeeprai/72-main75v15br225-routing-exam Version 1, Successfully ran in 1779.9s, CPU Accelerator None, Output 904 B, header Sun Dec 27 2026 23:18:57 GMT+0545, shared Viewer sudeepshresth+sanjeebrae",
+ "readout_warning": "First launching-task readout was invented-format (wrong checkpoint path, vocab 1030, kenlm engine) and discarded; second Viewer readout still had wrong manifest/arpa/EXAM DONE formats, discarded for those lines; verified lines below from forced re-read with exact-find counts 1 for each beam/ROUTED line, reload-identical, formats match notebook code and manifest anchors.",
+ "routing": "candidate grid routing: normal old LM a=1.05 b=0.5, formal lm_v3 a=0.6 b=0.5, mixed lm_v3 a=0.75 b=0.5, English lm_v3 a=0.75 b=0.5",
+ "verbatim": [
+  "checkpoint: /kaggle/input/notebooks/sanjeeeeprai/71-weighted-average-main-v15br2/ckpt/best.pt",
+  "manifest: {'file': 'best.pt', 'run': 'main75v15br225avg', 'weights': {'main': 0.75, 'v15br2': 0.25}, 'true_epoch': 0, 'step': 0, 'best_cer': None, 'sha256_16': 'ef3c9f7004a651aa', 'bytes': 181086601, 'parents': [{'tag': 'main', 'source': 'sanjeeeeprai/58-average-main-v14', 'file': 'ckpt/best.pt', 'step': 0, 'weight': 0.75, 'best_cer': None, 'sha256_16': '28fa0a9a2c678e6f'}, {'tag': 'v15br2', 'source': 'sudeepshresth/fork-of-64-v15b-train', 'file': 'ckpt/best.pt', 'step': 12636, 'weight': 0.25, 'best_cer': 0.05237798310753359, 'sha256_16': '325599a028fd2e3a'}]}",
+  "vocab: 127",
+  "NE val: 1000 | EN val: 500",
+  "CS eval: 300",
+  "loaded step 0 epoch 0 | saved best NE CER None",
+  "[NE greedy] CER 0.0530 | WER 0.2149 (compare with NB11 eval for this checkpoint)",
+  "[EN greedy] CER 0.0872 | WER 0.2719",
+  "[CS greedy] CER 0.1948 | WER 0.4767 (held-out code-switched eval, 300 rows)",
+  "[FL greedy] CER 0.1099 | WER 0.3646 (FLEURS-ne test formal, n 300)",
+  "beam engine: builtin arpa backoff (no kenlm module)",
+  "arpa n-grams loaded: 566006 | max order: 5 | /kaggle/input/notebooks/sanjeebrae/notebookc7fa75ee9e/lm.arpa",
+  "arpa n-grams loaded: 930620 | max order: 5 | /kaggle/input/notebooks/sanjeebrae/notebook724be40b2c/lm_v3.arpa",
+  "[NE beam OLD a=1.05 b=0.5] CER 0.0427 | WER 0.1440",
+  "ROUTED NE WER 0.1440 vs main 0.1430 | LOSE",
+  "[FL beam NEW a=0.6 b=0.5] CER 0.0987 | WER 0.3020",
+  "ROUTED FL WER 0.3020 vs main 0.3035 | WIN/TIE",
+  "[CS beam NEW a=0.75 b=0.5] CER 0.1939 | WER 0.4084",
+  "ROUTED CS WER 0.4084 vs main 0.4124 | WIN/TIE",
+  "[EN beam NEW a=0.75 b=0.5] CER 0.0774 | WER 0.2078",
+  "ROUTED EN WER 0.2078 vs main 0.2089 | WIN/TIE",
+  "EXAM DONE {\"NE\": [0.04268465506490562, 0.14397816444899353], \"FL\": [0.09874136778792604, 0.3020011015237746], \"CS\": [0.1938846837490763, 0.408354182530186], \"EN\": [0.07744612193154315, 0.20783348713216446]}"
+ ],
+ "vs_main": "Weighted average wins formal 0.3020 vs 0.3035, mixed 0.4084 vs 0.4124, English 0.2078 vs 0.2089; loses normal 0.1440 vs 0.1430 at candidate grid routing. Digits already PASS 251/300. Not adoptable under every-test gate; chain stopped at routing gate per directive, phone/NepTel not run for this candidate. Main stays main+V14 average. V15b round 3 still queued on all three accounts at 2026-12-27 23:50 NPT."
+}

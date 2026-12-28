@@ -36,7 +36,7 @@
    "record": "benchmarks/results/neptel-main75v15br225-2026-12-28.json",
    "wer": 0.7378
   },
-  "turbo_reference": "Whisper Large Turbo normal Nepali WER 0.1476 (benchmark reference only, never training/labeling). Same-audio Sunna vs Turbo benchmark still required before any public beats-Turbo claim."
+  "turbo_reference": "Same-audio NB76 2026-12-28 (sanjeebrae/76-same-audio-turbo V2, Turbo revision 41f01f3fe87f28c78e2fbf8b568835947dd65ed9, greedy, language forced): normal Nepali n=1000 Sunna WER 0.1419 vs Turbo WER 1.2552 canon_both, Sunna 0.1396 vs Turbo 1.2522 punct_strip, CLAIM RULE PASS. Formal Sunna 0.3020 vs Turbo 0.8999, mixed 0.4075 vs 1.3552, english Sunna 0.2060 vs Turbo 0.1066 (Turbo wins english). Record benchmarks/results/same-audio-2026-12-28.json. Benchmark reference only, never training/labeling."
  },
  "frozen": "2026-12-28",
  "language_models": {
@@ -84,11 +84,9 @@
   "ship": "FP32 pair asr_fp32.onnx + asr_fp32.onnx.data, deploy together (graph 1.8 MB, weights in .data; output total 230.02 MB)"
  },
  "pending_before_production": [
-  "V15b round 3 verdict (last training cycle; three GPU copies queued since 2026-12-26/27 on sudeepshresth/sanjeebrae/sanjeeeeprai, first starter wins, cancel losers; round3 candidate must beat new main numbers on every test)",
   "Staging smoke test of wired LM routing with real ONNX + both LM files (all 4 modes)",
   "Staging deploy with VPS resource check first; never disturb BLA/OpenWA/Khata/OneWay",
-  "Real-voice smoke test (Meena recording or test call) passes",
-  "Same-audio Sunna vs Turbo benchmark before public claim"
+  "Real-voice smoke test (Meena recording or test call) passes"
  ],
  "release": "Sunna V1 release candidate (ASR CTC)",
  "status": "Frozen candidate, replaced old main 2026-12-28 after winning all 8 tests. V15b round 3 is the last training trial; its candidate replaces this manifest only if it beats/ties new main on every exam. No V16/batch10 without a new Meena order."

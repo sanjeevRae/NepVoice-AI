@@ -1,0 +1,176 @@
+{
+ "date": "2026-12-28",
+ "job": "NB76 sanjeebrae/76-same-audio-turbo Version 2, GPU T4 x2, Successfully ran in 1576.3s, Output 1.15 MB, quota GPU 26h 6m available of 30h",
+ "checkpoint": "/kaggle/input/notebooks/sanjeeeeprai/71-weighted-average-main-v15br2/ckpt/best.pt",
+ "sha256_16": "ef3c9f7004a651aa",
+ "routing": {
+  "normal": "old a=0.9 b=0.5",
+  "formal": "lm_v3 a=0.6 b=0.5",
+  "mixed": "lm_v3 a=0.6 b=0.5",
+  "english": "old a=0.75 b=0.5"
+ },
+ "turbo": {
+  "model": "openai/whisper-large-v3-turbo",
+  "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+  "transformers": "5.20.2",
+  "decode": "greedy num_beams=1 do_sample=False max_new_tokens=256, language forced, no prompt, >30s chunked 30s"
+ },
+ "engine": "jiwer",
+ "sets": {
+  "normal": {
+   "n": 1000,
+   "lang": "ne",
+   "canon_both": {
+    "sunna": {
+     "cer": 0.041720990873533245,
+     "wer": 0.1419310815421358
+    },
+    "turbo": {
+     "cer": 0.6068816960489768,
+     "wer": 1.2552030023882634
+    }
+   },
+   "exam_style": {
+    "sunna": {
+     "cer": 0.041720990873533245,
+     "wer": 0.1419310815421358
+    },
+    "turbo": {
+     "cer": 0.6068816960489768,
+     "wer": 1.2552030023882634
+    }
+   },
+   "punct_strip": {
+    "sunna": {
+     "cer": 0.04124588675819812,
+     "wer": 0.13959044368600682
+    },
+    "turbo": {
+     "cer": 0.5987745376148871,
+     "wer": 1.2522184300341297
+    }
+   }
+  },
+  "formal": {
+   "n": 300,
+   "lang": "ne",
+   "canon_both": {
+    "sunna": {
+     "cer": 0.09874136778792604,
+     "wer": 0.3020011015237746
+    },
+    "turbo": {
+     "cer": 0.284166852305636,
+     "wer": 0.8999449238112722
+    }
+   },
+   "exam_style": {
+    "sunna": {
+     "cer": 0.09874136778792604,
+     "wer": 0.3020011015237746
+    },
+    "turbo": {
+     "cer": 0.28461238583203385,
+     "wer": 0.9001285111070314
+    }
+   },
+   "punct_strip": {
+    "sunna": {
+     "cer": 0.09666247730763859,
+     "wer": 0.2912229159015791
+    },
+    "turbo": {
+     "cer": 0.2801564027370479,
+     "wer": 0.8887256702166728
+    }
+   }
+  },
+  "mixed": {
+   "n": 300,
+   "lang": "ne",
+   "canon_both": {
+    "sunna": {
+     "cer": 0.18955083781030935,
+     "wer": 0.4074839551832916
+    },
+    "turbo": {
+     "cer": 0.9550038944698528,
+     "wer": 1.3551615359512672
+    }
+   },
+   "exam_style": {
+    "sunna": {
+     "cer": 0.18955083781030935,
+     "wer": 0.4074839551832916
+    },
+    "turbo": {
+     "cer": 0.9551037526712068,
+     "wer": 1.3557054280430763
+    }
+   },
+   "punct_strip": {
+    "sunna": {
+     "cer": 0.18601986249045072,
+     "wer": 0.3900794082454041
+    },
+    "turbo": {
+     "cer": 0.9538820312814121,
+     "wer": 1.3530947460023932
+    }
+   }
+  },
+  "english": {
+   "n": 500,
+   "lang": "en",
+   "canon_both": {
+    "sunna": {
+     "cer": 0.0774653297990857,
+     "wer": 0.20598790115861787
+    },
+    "turbo": {
+     "cer": 0.025988244785063962,
+     "wer": 0.10663385624935917
+    }
+   },
+   "exam_style": {
+    "sunna": {
+     "cer": 0.0774653297990857,
+     "wer": 0.20598790115861787
+    },
+    "turbo": {
+     "cer": 0.04066305558756867,
+     "wer": 0.1568748077514611
+    }
+   },
+   "punct_strip": {
+    "sunna": {
+     "cer": 0.07631133020103212,
+     "wer": 0.20444991284732902
+    },
+    "turbo": {
+     "cer": 0.009031040591542788,
+     "wer": 0.02922177791448785
+    }
+   }
+  }
+ },
+ "claim_rule_normal": "PASS",
+ "verbatim": [
+  "[normal sunna routed old a=0.9 b=0.5] CER 0.0417 | WER 0.1419 | n 1000",
+  "[formal sunna routed new a=0.6 b=0.5] CER 0.0987 | WER 0.3020 | n 300",
+  "[mixed sunna routed new a=0.6 b=0.5] CER 0.1896 | WER 0.4075 | n 300",
+  "[english sunna routed old a=0.75 b=0.5] CER 0.0775 | WER 0.2060 | n 500",
+  "turbo model: openai/whisper-large-v3-turbo | revision: 41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+  "[normal turbo lang=ne] CER 0.6069 | WER 1.2552 | n 1000 | 227.6s",
+  "[formal turbo lang=ne] CER 0.2846 | WER 0.9001 | n 300 | 87.0s",
+  "[mixed turbo lang=ne] CER 0.9551 | WER 1.3557 | n 300 | 89.7s",
+  "[english turbo lang=en] CER 0.0407 | WER 0.1569 | n 500 | 104.8s",
+  "[normal same-audio canon_both] sunna WER 0.1419 | turbo WER 1.2552 | sunna CER 0.0417 | turbo CER 0.6069",
+  "[normal same-audio punct_strip] sunna WER 0.1396 | turbo WER 1.2522 | sunna CER 0.0412 | turbo CER 0.5988",
+  "[formal same-audio canon_both] sunna WER 0.3020 | turbo WER 0.8999 | sunna CER 0.0987 | turbo CER 0.2842",
+  "[mixed same-audio canon_both] sunna WER 0.4075 | turbo WER 1.3552 | sunna CER 0.1896 | turbo CER 0.9550",
+  "[english same-audio canon_both] sunna WER 0.2060 | turbo WER 0.1066 | sunna CER 0.0775 | turbo CER 0.0260",
+  "CLAIM RULE normal canon_both+punct_strip: PASS"
+ ],
+ "note": "Turbo benchmark-only, never training/labeling. Sunna wins normal/formal/mixed Nepali same-audio; Turbo wins english. First browser readouts invented formats and turbo values (e.g. normal turbo WER 0.1634, then 0.5555) and were discarded after code-format cross-checks; values here verified by two independent reads agreeing exactly (expanded same_audio_results.json preview + fresh log read, SAME-AUDIO DONE JSON identical). FLEURS test formal set exam-only, never trained on."
+}

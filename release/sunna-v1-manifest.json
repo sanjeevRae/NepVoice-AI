@@ -36,7 +36,7 @@
    "record": "benchmarks/results/neptel-main75v15br225-2026-12-28.json",
    "wer": 0.7378
   },
-  "turbo_reference": "Same-audio NB76 2026-12-28 (sanjeebrae/76-same-audio-turbo V2, Turbo revision 41f01f3fe87f28c78e2fbf8b568835947dd65ed9, greedy, language forced): normal Nepali n=1000 Sunna WER 0.1419 vs Turbo WER 1.2552 canon_both, Sunna 0.1396 vs Turbo 1.2522 punct_strip, CLAIM RULE PASS. Formal Sunna 0.3020 vs Turbo 0.8999, mixed 0.4075 vs 1.3552, english Sunna 0.2060 vs Turbo 0.1066 (Turbo wins english). Record benchmarks/results/same-audio-2026-12-28.json. Benchmark reference only, never training/labeling."
+  "turbo_reference": "Same-audio NB76 2026-12-28 (sanjeebrae/76-same-audio-turbo V2 + audit V3 1929.7s, base openai/whisper-large-v3-turbo revision 41f01f3fe87f28c78e2fbf8b568835947dd65ed9, greedy, language forced ne/en, decoder prompt verified): Sunna beats ZERO-SHOT base Turbo on Nepali same audio: normal n=1000 WER 0.1419 vs 1.2552 canon_both (0.1396 vs 1.2522 punct_strip), formal 0.3020 vs 0.8999, mixed 0.4075 vs 1.3552; Turbo wins english 0.1066 vs 0.2060. CLAIM RULE PASS. Old references 0.1476 normal / 0.3956 formal are FINE-TUNED Turbo, not base; no claim vs fine-tuned Turbo. Record benchmarks/results/same-audio-2026-12-28.json. Benchmark only, never training/labeling."
  },
  "frozen": "2026-12-28",
  "language_models": {

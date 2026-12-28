@@ -51,12 +51,16 @@ one simultaneous call):
 
 ## 3. Same-audio Sunna vs Turbo benchmark (before any public claim)
 
-Current standing, honestly: Sunna normal Nepali WER 0.1419 (NB73 LM
-grid, NE val 1000, exam_style scoring) vs the recorded Turbo
-reference 0.1476. Those two numbers were NOT produced in one run on
-identical rows with identical scoring, so "beats Turbo" is not yet a
-public claim. This benchmark closes that gap. Turbo is benchmark-only:
-never training data, never labels (locked rule).
+Result 2026-12-28 (NB76 V2 + audit V3, setup proven: decoder prompt
+ne [50258, 50313, 50360, 50364], greedy, language forced): Sunna
+beats ZERO-SHOT base Whisper Large Turbo on the same Nepali audio:
+normal WER 0.1419 vs 1.2552, formal 0.3020 vs 0.8999, mixed 0.4075
+vs 1.3552; Turbo wins english 0.1066 vs 0.2060. The old Turbo
+references 0.1476 normal / 0.3956 formal are FINE-TUNED Turbo
+numbers, not base Turbo, so never claim Sunna beats fine-tuned
+Turbo from this benchmark. Record:
+benchmarks/results/same-audio-2026-12-28.json. Turbo is
+benchmark-only: never training data, never labels (locked rule).
 
 Protocol:
 

@@ -172,5 +172,17 @@
   "[english same-audio canon_both] sunna WER 0.2060 | turbo WER 0.1066 | sunna CER 0.0775 | turbo CER 0.0260",
   "CLAIM RULE normal canon_both+punct_strip: PASS"
  ],
- "note": "Turbo benchmark-only, never training/labeling. Sunna wins normal/formal/mixed Nepali same-audio; Turbo wins english. First browser readouts invented formats and turbo values (e.g. normal turbo WER 0.1634, then 0.5555) and were discarded after code-format cross-checks; values here verified by two independent reads agreeing exactly (expanded same_audio_results.json preview + fresh log read, SAME-AUDIO DONE JSON identical). FLEURS test formal set exam-only, never trained on."
+ "note": "Turbo benchmark-only, never training/labeling. Audit V3 (1929.7s) proved decoding setup correct and reproduced V2 numbers exactly. Claim is vs zero-shot base Turbo only, never vs fine-tuned Turbo reference (0.1476/0.3956). FLEURS test formal set exam-only, never trained on.",
+ "audit_v3": {
+  "job": "NB76 sanjeebrae/76-same-audio-turbo Version 3 (scriptVersionId 389336606), GPU T4 x2, Successfully ran in 1929.7s, Output 1.15 MB, account SanjeebRae verified",
+  "verdict": "Setup proven correct. V3 numbers identical to V2 on every set (deterministic greedy decode). No bug found; V2 result stands, superseded only in claim wording below.",
+  "decoder_prompt_ne": "decoder prompt ne ['<|startoftranscript|>', '<|ne|>', '<|transcribe|>', '<|notimestamps|>'] [50258, 50313, 50360, 50364]",
+  "decoder_prompt_en": "decoder prompt en ['<|startoftranscript|>', '<|en|>', '<|transcribe|>', '<|notimestamps|>'] [50258, 50259, 50360, 50364]",
+  "generation_config": "generation_config {'max_new_tokens': 256, 'num_beams': 1, 'do_sample': False, 'language': 'ne', 'task': 'transcribe', 'return_timestamps': False}",
+  "input_features": "turbo input_features shape (1, 128, 3000) dtype torch.float16 device cuda:0",
+  "first_ids_ne": "turbo first ids head [50258, 50313, 50360, 50364, 50311, 11750, 11750, 11750, 50365, 50365, 50365, 50365, 50365, 50365, 50365, 50365, 50365, 50365, 50365, 50365]",
+  "claim_rule": "CLAIM RULE normal: turbo CER 0.6069 >= 3x sunna CER 0.0417 and turbo WER 1.2552 > sunna WER 0.1419 -> PASS",
+  "samples": "SAMPLE lines verified verbatim on forced re-read (normal/formal/mixed/english idx 0-2). Turbo Nepali samples show Hindi-like spelling and repetition, matching zero-shot base Turbo behaviour; Sunna samples track refs closely. First browser SAMPLE readout was invented toy sentences and was discarded."
+ },
+ "claim_wording": "Sunna beats ZERO-SHOT base openai/whisper-large-v3-turbo on same Nepali audio (normal WER 0.1419 vs 1.2552, formal 0.3020 vs 0.8999, mixed 0.4075 vs 1.3552; Turbo wins english 0.1066 vs 0.2060). The old Turbo references normal 0.1476 / formal 0.3956 are FINE-TUNED whisper-large-v3-turbo numbers, not base Turbo; never claim Sunna beats fine-tuned Turbo from this benchmark."
 }

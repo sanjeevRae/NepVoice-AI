@@ -1,0 +1,13 @@
+{
+  "notebook": "sanjeebrae/87-batch10-selflabel Version 2",
+  "status": "Successfully ran in 4084.6s",
+  "accelerator": "None",
+  "output": "2.46 GB",
+  "clips_in": 9782,
+  "stat": "STAT podcast-cc: clips 9782 | accepted 4651 | hours 7.02",
+  "accepted": 4651,
+  "hours": 7.02,
+  "packed": "PACKED: 4651 rows | shards: 5 | GB: 0.452",
+  "labeler": "Sunna V1 itself (sanjeeeeprai/main75v15br225-onnx-export/asr_fp32.onnx), greedy vs beam+lm_v3 a=0.9 b=1.5, CER <= 0.10",
+  "next": "NB88 V16b training from V1, batch10 repeat 1, gate NE CER 0.0530"
+}

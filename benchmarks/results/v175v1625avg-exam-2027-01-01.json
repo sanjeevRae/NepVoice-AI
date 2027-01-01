@@ -1,0 +1,84 @@
+{
+ "date": "2027-01-01",
+ "notebook": "sanjeebrae/82-v175-v1625-avg-exam Version 2 scriptVersionId 391300526",
+ "runtime_s": 2742.4,
+ "accelerator": "None CPU",
+ "candidate": {
+  "run": "v175v1625avg",
+  "sha256_16": "890f736091b65abd",
+  "bytes": 181086601,
+  "weights": {
+   "v1": 0.75,
+   "v16": 0.25
+  }
+ },
+ "greedy": {
+  "NE": [
+   0.0529,
+   0.2143
+  ],
+  "EN": [
+   0.0864,
+   0.2699
+  ],
+  "CS": [
+   0.1943,
+   0.4742
+  ],
+  "FL": [
+   0.1094,
+   0.3637
+  ]
+ },
+ "routed_vs_v1": {
+  "normal_wer": [
+   0.1399,
+   0.1419,
+   "WIN/TIE"
+  ],
+  "formal_wer": [
+   0.3029,
+   0.302,
+   "LOSE"
+  ],
+  "mixed_wer": [
+   0.4089,
+   0.4075,
+   "LOSE"
+  ],
+  "english_wer": [
+   0.2061,
+   0.206,
+   "LOSE"
+  ]
+ },
+ "digits_exact": [
+  247,
+  251,
+  "LOSE"
+ ],
+ "phone_ne_cer": [
+  0.0631,
+  0.0644,
+  "WIN/TIE"
+ ],
+ "phone_en_cer": [
+  0.0811,
+  0.0818,
+  "WIN/TIE"
+ ],
+ "neptel": {
+  "wer": [
+   0.7291,
+   0.7378,
+   "WIN/TIE"
+  ],
+  "cer": [
+   0.4387,
+   0.4494,
+   "WIN/TIE"
+  ]
+ },
+ "all_win_tie": false,
+ "verdict": "not adopted; NB85 LM grid next for routed losses, digits loss stands, V1 frozen"
+}
